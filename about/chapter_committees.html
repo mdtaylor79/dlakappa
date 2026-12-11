@@ -47,6 +47,19 @@
     display: block;
   }
 
+  .cc-photos {
+    display: flex;
+    justify-content: center;
+    gap: .75rem;
+  }
+
+  /* Second chair line on cards with two chairs */
+  .committee-card .cc-chair + .cc-chair {
+    border-top: none;
+    padding-top: .15rem;
+    margin-top: 0;
+  }
+
   .committee-card h3 {
     font-family: 'Cinzel', serif;
     font-size: .88rem;
@@ -262,24 +275,31 @@
 
       <!-- Fundraising / Planning & Events -->
       <div class="committee-card">
-        <div class="cc-photo"><img src="/img/omari_souza.png" alt="Omari Souza"></div>
+        <div class="cc-photo"><img src="/img/colen_skinner.png" alt="Colen Skinner"></div>
         <h3>Fundraising, Planning &amp; Events</h3>
         <p>Plans and executes chapter events including Founders' Day, the Achievement Scholarship Gala, fellowship gatherings, and leads annual fundraising campaigns throughout the fraternal year.</p>
         <div class="cc-chair">
           <svg width="8" height="8" viewBox="0 0 8 8"><path d="M4 0L8 4L4 8L0 4Z" fill="#c69a3f"/></svg>
-          Chair: <span>Omari Souza</span>
+          Chair: <span>Colen Skinner</span>
         </div>
         <a href="mailto:fundraising@dlakappa.org" class="cc-contact-btn">Contact Committee</a>
       </div>
 
       <!-- Kappa League -->
       <div class="committee-card">
-        <div class="cc-photo"><img src="/img/omari_souza.png" alt="Omari Souza"></div>
+        <div class="cc-photos">
+          <div class="cc-photo"><img src="/img/julian_dozier.png" alt="Julian Dozier"></div>
+          <div class="cc-photo"><img src="/img/lee_glenn.png" alt="Lee Glenn"></div>
+        </div>
         <h3>Kappa League</h3>
         <p>Oversees the chapter's Kappa League youth mentorship program — college prep workshops, career development, life skills, and the DLA Guide Right initiative for young men in Denton County.</p>
         <div class="cc-chair">
           <svg width="8" height="8" viewBox="0 0 8 8"><path d="M4 0L8 4L4 8L0 4Z" fill="#c69a3f"/></svg>
-          Chair: <span>Omari Souza</span>
+          Chair (H.S.): <span>Julian Dozier</span>
+        </div>
+        <div class="cc-chair">
+          <svg width="8" height="8" viewBox="0 0 8 8"><path d="M4 0L8 4L4 8L0 4Z" fill="#c69a3f"/></svg>
+          Chair (M.S.): <span>Lee Glenn</span>
         </div>
         <a href="mailto:kappaleague@dlakappa.org" class="cc-contact-btn">Contact Committee</a>
       </div>
