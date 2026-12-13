@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Committee Reports — DLA Admin</title>
+<link rel="icon" href="/portal/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Poppins:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{
+  --crimson:#70110C; --crimson-lift:#8A1A13; --maroon:#2A0604; --gold:#C69A3F;
+  --ground:#F4EFE7; --surface:#FFFFFF; --surface-2:#FBF8F2; --ink:#1E1613; --ink-2:#5D4F49;
+  --rule:#DFD5C6; --rule-soft:#EDE6DA; --ok:#1E6B2A; --ok-bg:#E8F4E9; --warn:#8A5A00; --warn-bg:#FBF1DC;
+  --bad:#9B1C13; --bad-bg:#FBEAE8; --shadow:0 1px 2px rgba(30,22,19,.06),0 8px 24px -12px rgba(30,22,19,.18);
+}
+@media (prefers-color-scheme:dark){
+  :root{ --ground:#171210; --surface:#1F1815; --surface-2:#261E1A; --ink:#F4EDE3; --ink-2:#B4A296;
+    --rule:#3B2E28; --rule-soft:#2E2320; --ok:#9BD3A2; --ok-bg:#16301A; --warn:#E9C27A; --warn-bg:#352812;
+    --bad:#F2A49B; --bad-bg:#3A1A17; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font:15px/1.5 "Source Sans 3",Arial,sans-serif}
+button,input,select{font:inherit;color:inherit}
+a{color:var(--crimson)}
+.eyebrow{font-family:Oswald,Arial,sans-serif;text-transform:uppercase;letter-spacing:.14em;font-size:11px;color:var(--ink-2)}
+.topbar{background:linear-gradient(135deg,var(--crimson),var(--maroon));color:#F2EBD7;padding:20px 24px}
+.topbar .inner{max-width:1180px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.topbar .eyebrow{color:var(--gold)}
+.topbar h1{margin:2px 0 0;font:700 24px/1.2 Poppins,Arial,sans-serif}
+.topbar a{color:#F2EBD7;font-family:Oswald,Arial,sans-serif;font-size:12px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;border:1px solid rgba(198,154,63,.5);padding:6px 12px;border-radius:2px}
+.topbar a:hover{background:rgba(0,0,0,.2)}
+main{max-width:1180px;margin:0 auto;padding:22px 20px 60px}
+.panel{background:var(--surface);border:1px solid var(--rule);box-shadow:var(--shadow);margin-bottom:18px}
+.panel-head{padding:14px 18px 12px;border-bottom:1px solid var(--rule-soft);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.panel-head h2{margin:0;font:700 17px/1.2 Poppins,Arial,sans-serif}
+.panel-body{padding:16px 18px}
+.row{display:flex;gap:10px;align-items:end;flex-wrap:wrap}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-family:Oswald,Arial,sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.12em;font-size:10.5px;color:var(--ink-2)}
+input[type=date],select{background:var(--surface-2);border:1px solid var(--rule);border-radius:3px;padding:7px 10px;min-height:36px}
+button{cursor:pointer;border:1px solid var(--rule);background:var(--surface-2);border-radius:3px;padding:7px 13px;font-weight:600;font-size:13.5px}
+button:hover{border-color:var(--ink-2);background:var(--surface)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.primary{background:var(--crimson);border-color:var(--crimson);color:#FFF8EE}
+button.primary:hover{background:var(--crimson-lift)}
+button.ghost{background:none;border-color:transparent;padding:5px 8px}
+button.ghost:hover{border-color:var(--rule)}
+button.danger{color:var(--bad)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.stat{background:var(--surface);border:1px solid var(--rule);padding:14px 16px;box-shadow:var(--shadow)}
+.stat .num{font:700 28px/1 Poppins,Arial,sans-serif;color:var(--crimson);font-variant-numeric:tabular-nums}
+.stat .lbl{margin-top:6px}
+@media (max-width:760px){ .stats{grid-template-columns:1fr 1fr} }
+.table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;min-width:820px}
+th{font-family:Oswald,Arial,sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.1em;font-size:10.5px;color:var(--ink-2);text-align:left;padding:8px 10px;border-bottom:1px solid var(--rule)}
+td{padding:9px 10px;border-bottom:1px solid var(--rule-soft);vertical-align:middle;font-size:14px}
+td .sub{font-size:12px;color:var(--ink-2)}
+tr.missing td{color:var(--ink-2)}
+.chip{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok)} .chip.warn{background:var(--warn-bg);color:var(--warn)}
+.chip.bad{background:var(--bad-bg);color:var(--bad)} .chip.mute{background:var(--surface-2);color:var(--ink-2);border:1px solid var(--rule)}
+.actions{display:flex;gap:2px;flex-wrap:nowrap}
+.order{display:flex;gap:2px}
+.order button{padding:2px 7px}
+.empty{padding:26px;text-align:center;color:var(--ink-2)}
+.note{font-size:13px;color:var(--ink-2);margin:10px 0 0}
+.meet-list{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+.meet-list li{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:7px 10px;border:1px solid var(--rule-soft);background:var(--surface-2);border-radius:3px;font-size:14px}
+.meet-list li .when{flex:1;min-width:180px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--ink);color:var(--surface);padding:10px 16px;border-radius:3px;font-size:14px;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;z-index:50;max-width:90vw}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-bg{position:fixed;inset:0;background:rgba(20,12,10,.55);display:none;align-items:flex-start;justify-content:center;padding:40px 14px;overflow:auto;z-index:40}
+.modal-bg.open{display:flex}
+.modal{background:var(--surface);max-width:820px;width:100%;border:1px solid var(--rule);box-shadow:var(--shadow)}
+.modal-head{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--rule-soft)}
+.modal-head h3{margin:0;font:700 18px/1.2 Poppins,Arial,sans-serif}
+.modal-body{padding:16px 18px}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:640px){ .quad{grid-template-columns:1fr} }
+.quad .box{border:1px solid var(--rule);padding:10px 12px;background:var(--surface-2)}
+.quad h4{margin:0 0 6px;font-family:Oswald,Arial,sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.1em;font-size:11.5px;color:var(--crimson)}
+.quad ul{margin:0;padding-left:18px;font-size:14px}
+.quad .none{color:var(--ink-2);font-size:13px}
+.files{margin:14px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.files li{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:14px;padding:6px 10px;border:1px solid var(--rule-soft);border-radius:3px}
+.err{color:var(--bad);font-size:13px;margin-top:10px}
+#gate{max-width:520px;margin:60px auto;text-align:center;color:var(--ink-2)}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="inner">
+    <div>
+      <div class="eyebrow">Denton&#8211;Lewisville (TX) Alumni Chapter &middot; Chapter Admin</div>
+      <h1>Committee Reports</h1>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a href="/portal/committee-report-builder.html">Report builder</a>
+      <a href="/portal/admin.html">Admin</a>
+      <a href="/portal/dashboard.html">Portal</a>
+    </div>
+  </div>
+</header>
+
+<div id="gate">Checking your access&hellip;</div>
+
+<main id="app" hidden>
+  <section class="panel">
+    <div class="panel-head">
+      <h2>Meeting</h2>
+      <span class="eyebrow" id="dueLine"></span>
+    </div>
+    <div class="panel-body">
+      <div class="row">
+        <div class="field" style="flex:1;min-width:240px">
+          <label for="meetingSel">Show reports for</label>
+          <select id="meetingSel"></select>
+        </div>
+        <button class="primary" id="btnDeck">Build deck (.pptx)</button>
+        <button id="btnZipAll">Download all files (.zip)</button>
+        <button id="btnRefresh" class="ghost">Refresh</button>
+      </div>
+      <p class="note">The deck uses the order below. Use the arrows to set the order you'll present in; it's saved for everyone.</p>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="stat"><div class="num" id="stSubmitted">0</div><div class="lbl eyebrow">Submitted</div></div>
+    <div class="stat"><div class="num" id="stMissing">0</div><div class="lbl eyebrow">Standing committees missing</div></div>
+    <div class="stat"><div class="num" id="stReceived">0</div><div class="lbl eyebrow">Marked received</div></div>
+    <div class="stat"><div class="num" id="stFailed">0</div><div class="lbl eyebrow">Emails failed</div></div>
+  </div>
+
+  <section class="panel">
+    <div class="panel-head"><h2>Reports</h2><span class="eyebrow" id="countLine"></span></div>
+    <div class="table-scroll">
+      <table>
+        <thead><tr>
+          <th style="width:70px">Order</th><th>Committee</th><th>Reporting brother</th><th>Submitted</th>
+          <th>Files</th><th>Email</th><th>Review</th><th style="width:1%">Actions</th>
+        </tr></thead>
+        <tbody id="rows"><tr><td colspan="8" class="empty">Loading&hellip;</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head"><h2>Reporting meetings</h2><span class="eyebrow">Chairs can only pick open meetings</span></div>
+    <div class="panel-body">
+      <div class="row">
+        <div class="field"><label for="newMeeting">Meeting date</label><input type="date" id="newMeeting"></div>
+        <div class="field"><label for="newDue">Reports due</label><input type="date" id="newDue"></div>
+        <button class="primary" id="btnAddMeeting">Add meeting</button>
+      </div>
+      <ul class="meet-list" id="meetList"></ul>
+    </div>
+  </section>
+</main>
+
+<div class="modal-bg" id="modalBg" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <div class="modal-head"><h3 id="modalTitle">Report</h3><button class="ghost" id="modalClose" aria-label="Close">&#10005;</button></div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/supabase-client.js"></script>
+<script src="../assets/js/committee-reports.js"></script>
+<script>
+(function(){
+  "use strict";
+  var DR = window.DLAReports, sb = dlaSupabase;
+  var $ = function(id){ return document.getElementById(id); };
+  var meetings = [], reports = [], current = "", imgsPromise = null;
+
+  function toast(msg){
+    var t = $("toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(toast._t); toast._t = setTimeout(function(){ t.classList.remove("show"); }, 2800);
+  }
+  function el(tag, attrs, text){
+    var e = document.createElement(tag);
+    if(attrs) Object.keys(attrs).forEach(function(k){
+      if(k === "class") e.className = attrs[k]; else if(k === "html") e.innerHTML = attrs[k]; else e.setAttribute(k, attrs[k]);
+    });
+    if(text != null) e.textContent = text;
+    return e;
+  }
+  function fmtDate(d){
+    var dt = new Date(d + "T12:00:00");
+    return isNaN(dt) ? d : dt.toLocaleDateString(undefined, {weekday:"short", month:"short", day:"numeric", year:"numeric"});
+  }
+  function fmtWhen(iso){
+    var d = new Date(iso);
+    return isNaN(d) ? "" : d.toLocaleDateString(undefined, {month:"short", day:"numeric"}) + " " + d.toLocaleTimeString(undefined, {hour:"numeric", minute:"2-digit"});
+  }
+  function fmtSize(b){ b = b || 0; return b < 1024*1024 ? Math.max(1, Math.round(b/1024)) + " KB" : (b/1024/1024).toFixed(1) + " MB"; }
+  function saveBlob(name, blob){
+    var url = URL.createObjectURL(blob), a = el("a", {href:url, download:name});
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); }, 1500);
+  }
+  function download(path){
+    return sb.storage.from(DR.BUCKET).download(path).then(function(r){ if(r.error) throw r.error; return r.data; });
+  }
+
+  /* ---------- access ---------- */
+  (async function gate(){
+    var s = await sb.auth.getSession();
+    var session = s.data && s.data.session;
+    if(!session){ window.location.href = "/portal/login.html"; return; }
+    var m = await sb.from("members").select("is_admin").eq("id", session.user.id).maybeSingle();
+    if(!m.data || !m.data.is_admin){ window.location.href = "/portal/dashboard.html"; return; }
+    $("gate").hidden = true; $("app").hidden = false;
+    await loadMeetings();
+    pickDefaultMeeting();
+    await loadReports();
+  })();
+
+  /* ---------- meetings ---------- */
+  async function loadMeetings(){
+    var m = await sb.from("committee_report_meetings").select("*").order("meeting_date", {ascending:false});
+    meetings = m.data || [];
+    // include any date chairs reported against that isn't a listed meeting
+    var r = await sb.from("committee_reports").select("meeting_date");
+    var extra = {};
+    (r.data || []).forEach(function(x){
+      if(!meetings.some(function(mm){ return mm.meeting_date === x.meeting_date; })) extra[x.meeting_date] = true;
+    });
+    var sel = $("meetingSel"), keep = sel.value;
+    sel.innerHTML = "";
+    var all = meetings.map(function(mm){ return {date:mm.meeting_date, label:fmtDate(mm.meeting_date) + (mm.is_open ? "" : " (closed)")}; })
+      .concat(Object.keys(extra).map(function(d){ return {date:d, label:fmtDate(d) + " (not a listed meeting)"}; }))
+      .sort(function(a, b){ return a.date < b.date ? 1 : -1; });
+    if(!all.length) sel.appendChild(el("option", {value:""}, "No meetings yet — add one below"));
+    all.forEach(function(o){ sel.appendChild(el("option", {value:o.date}, o.label)); });
+    if(keep && all.some(function(o){ return o.date === keep; })) sel.value = keep;
+    renderMeetList();
+  }
+  function pickDefaultMeeting(){
+    var today = new Date().toISOString().slice(0, 10);
+    var upcoming = meetings.filter(function(m){ return m.meeting_date >= today; })
+      .sort(function(a, b){ return a.meeting_date < b.meeting_date ? -1 : 1; })[0];
+    if(upcoming) $("meetingSel").value = upcoming.meeting_date;
+    current = $("meetingSel").value;
+  }
+  function renderMeetList(){
+    var ul = $("meetList"); ul.innerHTML = "";
+    if(!meetings.length){ ul.appendChild(el("li", null, "No meetings listed. Chairs can still type a date in the builder.")); return; }
+    meetings.forEach(function(m){
+      var li = el("li");
+      li.appendChild(el("span", {class:"when"}, fmtDate(m.meeting_date) + (m.due_date ? " · reports due " + fmtDate(m.due_date) : "")));
+      li.appendChild(el("span", {class:"chip " + (m.is_open ? "ok" : "mute")}, m.is_open ? "Open" : "Closed"));
+      var tg = el("button", {class:"ghost"}, m.is_open ? "Close" : "Reopen");
+      tg.addEventListener("click", async function(){
+        var r = await sb.from("committee_report_meetings").update({is_open:!m.is_open}).eq("id", m.id);
+        if(r.error){ toast(r.error.message); return; } await loadMeetings();
+      });
+      var del = el("button", {class:"ghost danger"}, "Delete");
+      del.addEventListener("click", async function(){
+        if(!confirm("Delete the " + fmtDate(m.meeting_date) + " meeting? Reports already filed for it stay.")) return;
+        var r = await sb.from("committee_report_meetings").delete().eq("id", m.id);
+        if(r.error){ toast(r.error.message); return; } await loadMeetings();
+      });
+      li.appendChild(tg); li.appendChild(del); ul.appendChild(li);
+    });
+  }
+  $("btnAddMeeting").addEventListener("click", async function(){
+    var d = $("newMeeting").value, due = $("newDue").value || null;
+    if(!d){ toast("Pick the meeting date."); return; }
+    var r = await sb.from("committee_report_meetings").insert([{meeting_date:d, due_date:due, is_open:true}]);
+    if(r.error){ toast(r.error.code === "23505" ? "That meeting is already listed." : r.error.message); return; }
+    $("newMeeting").value = ""; $("newDue").value = "";
+    await loadMeetings(); $("meetingSel").value = d; current = d; await loadReports();
+    toast("Meeting added — chairs can pick it now");
+  });
+  $("meetingSel").addEventListener("change", function(){ current = this.value; loadReports(); });
+  $("btnRefresh").addEventListener("click", async function(){ await loadMeetings(); current = $("meetingSel").value; loadReports(); });
+
+  /* ---------- reports ---------- */
+  async function loadReports(){
+    var tbody = $("rows");
+    if(!current){ reports = []; render(); return; }
+    tbody.innerHTML = '<tr><td colspan="8" class="empty">Loading…</td></tr>';
+    var r = await sb.from("committee_reports").select("*").eq("meeting_date", current)
+      .order("sort_order", {ascending:true, nullsFirst:false}).order("created_at", {ascending:true});
+    if(r.error){ tbody.innerHTML = ""; tbody.appendChild(el("tr")).appendChild(el("td", {colspan:"8", class:"empty"}, "Could not load reports: " + r.error.message)); return; }
+    reports = r.data || [];
+    render();
+  }
+
+  function emailChip(r){
+    if(r.email_status === "sent") return el("span", {class:"chip ok"}, "Sent");
+    if(r.email_status === "failed"){ var c = el("span", {class:"chip bad", title:r.email_error || ""}, "Failed"); return c; }
+    return el("span", {class:"chip warn"}, "Pending");
+  }
+
+  function render(){
+    var tbody = $("rows"); tbody.innerHTML = "";
+    var m = meetings.filter(function(x){ return x.meeting_date === current; })[0];
+    $("dueLine").textContent = m && m.due_date ? "Reports due " + fmtDate(m.due_date) : "";
+    var have = {}; reports.forEach(function(r){ have[r.committee] = true; });
+    var missing = DR.COMMITTEES.filter(function(c){ return !have[c]; });
+    $("stSubmitted").textContent = reports.length;
+    $("stMissing").textContent = current ? missing.length : 0;
+    $("stReceived").textContent = reports.filter(function(r){ return r.status === "received"; }).length;
+    $("stFailed").textContent = reports.filter(function(r){ return r.email_status === "failed"; }).length;
+    $("countLine").textContent = current ? reports.length + " of " + DR.COMMITTEES.length + " standing committees" : "";
+    $("btnDeck").disabled = !reports.length; $("btnZipAll").disabled = !reports.length;
+
+    if(!current){ tbody.appendChild(el("tr")).appendChild(el("td", {colspan:"8", class:"empty"}, "Add a reporting meeting below to start tracking.")); return; }
+
+    reports.forEach(function(r, i){
+      var tr = el("tr");
+      var ord = el("div", {class:"order"});
+      var up = el("button", {class:"ghost", "aria-label":"Move " + r.committee + " up"}, "↑"); up.disabled = i === 0;
+      var dn = el("button", {class:"ghost", "aria-label":"Move " + r.committee + " down"}, "↓"); dn.disabled = i === reports.length - 1;
+      up.addEventListener("click", function(){ move(i, -1); }); dn.addEventListener("click", function(){ move(i, 1); });
+      ord.appendChild(up); ord.appendChild(dn);
+      tr.appendChild(el("td")).appendChild(ord);
+
+      var c = el("td"); c.appendChild(el("div", {style:"font-weight:700"}, r.committee));
+      if(DR.COMMITTEES.indexOf(r.committee) < 0) c.appendChild(el("div", {class:"sub"}, "Ad hoc committee"));
+      tr.appendChild(c);
+      var who = el("td"); who.appendChild(el("div", null, r.reporter_name || "—"));
+      if(r.reporter_email) who.appendChild(el("div", {class:"sub"}, r.reporter_email));
+      tr.appendChild(who);
+      var when = el("td"); when.appendChild(el("div", null, fmtWhen(r.created_at)));
+      if(r.updated_at && Math.abs(new Date(r.updated_at) - new Date(r.created_at)) > 60000) when.appendChild(el("div", {class:"sub"}, "updated " + fmtWhen(r.updated_at)));
+      tr.appendChild(when);
+      var nf = (r.attachments || []).length;
+      tr.appendChild(el("td", null, (r.slide_path ? "Slide" : "No slide") + (nf ? " + " + nf : "")));
+      tr.appendChild(el("td")).appendChild(emailChip(r));
+
+      var st = el("select", {"aria-label":"Review status for " + r.committee});
+      [["submitted","Submitted"],["received","Received"],["returned","Returned to chair"]].forEach(function(o){
+        var op = el("option", {value:o[0]}, o[1]); if(r.status === o[0]) op.selected = true; st.appendChild(op);
+      });
+      st.addEventListener("change", async function(){
+        var res = await sb.from("committee_reports").update({status:st.value}).eq("id", r.id);
+        if(res.error){ toast(res.error.message); st.value = r.status; return; }
+        r.status = st.value; render();
+        toast(st.value === "returned" ? "Returned — the chair can edit and resubmit" : "Marked " + st.value);
+      });
+      tr.appendChild(el("td")).appendChild(st);
+
+      var act = el("div", {class:"actions"});
+      var pv = el("button", {class:"ghost"}, "View"); pv.addEventListener("click", function(){ preview(r); });
+      var fz = el("button", {class:"ghost"}, "Files"); fz.addEventListener("click", function(){ zipReports([r], DR.slug(r.committee) + "-" + r.meeting_date + ".zip", false); });
+      var rs = el("button", {class:"ghost"}, "Resend"); rs.addEventListener("click", function(){ resend(r, rs); });
+      var dl = el("button", {class:"ghost danger"}, "Delete"); dl.addEventListener("click", function(){ removeReport(r); });
+      [pv, fz, rs, dl].forEach(function(b){ act.appendChild(b); });
+      tr.appendChild(el("td")).appendChild(act);
+      tbody.appendChild(tr);
+    });
+
+    missing.forEach(function(cname){
+      var tr = el("tr", {class:"missing"});
+      tr.appendChild(el("td"));
+      tr.appendChild(el("td", null, cname));
+      var td = el("td", {colspan:"6"}); td.appendChild(el("span", {class:"chip mute"}, "Not submitted"));
+      tr.appendChild(td);
+      tbody.appendChild(tr);
+    });
+  }
+
+  async function move(i, d){
+    var j = i + d; if(j < 0 || j >= reports.length) return;
+    var t = reports[i]; reports[i] = reports[j]; reports[j] = t;
+    render();
+    var results = await Promise.all(reports.map(function(r, k){
+      r.sort_order = k + 1;
+      return sb.from("committee_reports").update({sort_order:k + 1}).eq("id", r.id);
+    }));
+    var bad = results.filter(function(x){ return x.error; })[0];
+    if(bad) toast("Could not save the order: " + bad.error.message);
+  }
+
+  async function resend(r, btn){
+    btn.disabled = true; btn.textContent = "Sending…";
+    var res = await sb.functions.invoke(DR.EMAIL_FUNCTION, {body:{report_id:r.id}});
+    btn.disabled = false; btn.textContent = "Resend";
+    if(res.error){
+      var msg = res.error.message;
+      try{ var j = await res.error.context.json(); if(j && j.error) msg = j.error; }catch(e){}
+      toast("Email failed: " + msg);
+    } else toast("Email sent for " + r.committee);
+    loadReports();
+  }
+
+  async function removeReport(r){
+    if(!confirm("Delete the " + r.committee + " report and its files? This can't be undone.")) return;
+    var paths = [r.slide_path].concat((r.attachments || []).map(function(a){ return a.path; })).filter(Boolean);
+    if(paths.length) await sb.storage.from(DR.BUCKET).remove(paths);
+    var res = await sb.from("committee_reports").delete().eq("id", r.id);
+    if(res.error){ toast(res.error.message); return; }
+    toast("Deleted " + r.committee); loadReports();
+  }
+
+  /* ---------- preview ---------- */
+  function preview(r){
+    var body = $("modalBody"); body.innerHTML = "";
+    $("modalTitle").textContent = r.committee + " · " + fmtDate(r.meeting_date);
+    var meta = el("p", {class:"note", style:"margin:0 0 12px"},
+      "From " + (r.reporter_name || "—") + (r.reporter_email ? " (" + r.reporter_email + ")" : "") +
+      " · sent to " + ((r.recipients || []).join(", ") || "—") + (r.cc_email ? " · copy to " + r.cc_email : ""));
+    body.appendChild(meta);
+    var q = el("div", {class:"quad"});
+    DR.BOXES.forEach(function(b){
+      var box = el("div", {class:"box"}); box.appendChild(el("h4", null, b.label));
+      var items = DR.lines(r[b.key]);
+      if(!items.length) box.appendChild(el("div", {class:"none"}, "Nothing entered"));
+      else { var ul = el("ul"); items.forEach(function(t){ ul.appendChild(el("li", null, t)); }); box.appendChild(ul); }
+      q.appendChild(box);
+    });
+    body.appendChild(q);
+    var files = [];
+    if(r.slide_path) files.push({name:r.slide_path.split("/").pop(), path:r.slide_path, size:null});
+    (r.attachments || []).forEach(function(a){ files.push(a); });
+    var ul = el("ul", {class:"files"});
+    if(!files.length) ul.appendChild(el("li", null, "No files"));
+    files.forEach(function(f){
+      var li = el("li"); li.appendChild(el("span", null, f.name + (f.size ? " · " + fmtSize(f.size) : "")));
+      var b = el("button", {class:"ghost"}, "Download");
+      b.addEventListener("click", async function(){
+        try{ saveBlob(f.name, await download(f.path)); }catch(e){ toast("Could not download " + f.name); }
+      });
+      li.appendChild(b); ul.appendChild(li);
+    });
+    body.appendChild(ul);
+    if(r.email_status === "failed" && r.email_error) body.appendChild(el("div", {class:"err"}, "Last email error: " + r.email_error));
+    $("modalBg").classList.add("open");
+  }
+  $("modalClose").addEventListener("click", function(){ $("modalBg").classList.remove("open"); });
+  $("modalBg").addEventListener("click", function(e){ if(e.target === this) this.classList.remove("open"); });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape") $("modalBg").classList.remove("open"); });
+
+  /* ---------- deck + zip ---------- */
+  function images(){ return imgsPromise || (imgsPromise = DR.loadImages("/portal/assets/")); }
+  function deckBlob(list){
+    return images().then(function(imgs){ return DR.buildDeckBlob(list.map(DR.fromRow), imgs, {attachmentIndex:true}); });
+  }
+  $("btnDeck").addEventListener("click", async function(){
+    var b = this; b.disabled = true;
+    try{ saveBlob("dla-committee-reports-" + current + ".pptx", await deckBlob(reports)); toast("Deck built — " + reports.length + " reports"); }
+    catch(e){ toast("Could not build the deck: " + (e.message || e)); }
+    b.disabled = false;
+  });
+
+  async function zipReports(list, filename, withDeck){
+    if(typeof JSZip === "undefined"){ toast("Zip export is unavailable — reload the page."); return; }
+    toast("Gathering files…");
+    var zip = new JSZip(), failed = [];
+    if(withDeck){ try{ zip.file("dla-committee-reports-" + current + ".pptx", await deckBlob(list)); }catch(e){ failed.push("deck"); } }
+    for(var i = 0; i < list.length; i++){
+      var r = list[i], folder = list.length > 1 ? zip.folder(String(i + 1).padStart(2, "0") + "-" + DR.slug(r.committee)) : zip;
+      var files = [];
+      if(r.slide_path) files.push({name:r.slide_path.split("/").pop(), path:r.slide_path});
+      (r.attachments || []).forEach(function(a){ files.push({name:a.name, path:a.path}); });
+      for(var k = 0; k < files.length; k++){
+        try{ folder.file(files[k].name, await download(files[k].path)); }catch(e){ failed.push(r.committee + ": " + files[k].name); }
+      }
+    }
+    saveBlob(filename, await zip.generateAsync({type:"blob"}));
+    toast(failed.length ? "Downloaded, but missing: " + failed.join(", ") : "Downloaded");
+  }
+  $("btnZipAll").addEventListener("click", function(){ zipReports(reports, "dla-committee-reports-" + current + ".zip", true); });
+})();
+</script>
+</body>
+</html>

@@ -40,6 +40,57 @@
   }
   .portal-link:hover{background:#5a0d09; color:#e8c650}
   .portal-link svg{flex-shrink:0}
+
+  /* ── reporter copy email ── */
+  .copy-row{display:flex;flex-direction:column;gap:5px;margin-top:12px}
+  .copy-row label{font-family:Oswald,Arial,sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.12em;font-size:10.5px;color:var(--ink-2)}
+  input[type=email]{width:100%;box-sizing:border-box;background:var(--surface-2);color:var(--ink);border:1px solid var(--rule);border-radius:3px;padding:8px 10px}
+  input[type=email]:focus{border-color:var(--crimson);background:var(--surface);outline:none}
+  input[type=email].bad{border-color:#B3261E}
+
+  /* ── attachments ── */
+  .att-drop{border:1px dashed var(--rule);border-radius:3px;padding:14px;text-align:center;background:var(--surface-2);color:var(--ink-2);font-size:13.5px;cursor:pointer;transition:border-color .15s,background .15s}
+  .att-drop:hover,.att-drop.over{border-color:var(--crimson);background:var(--surface)}
+  .att-drop b{color:var(--ink)}
+  .att-list{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+  .att-list li{display:flex;align-items:center;gap:10px;padding:7px 10px;border:1px solid var(--rule-soft);border-radius:3px;background:var(--surface-2);font-size:13.5px}
+  .att-list .att-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .att-list .att-size{color:var(--ink-2);font-size:12px;white-space:nowrap}
+  .att-list button{padding:3px 9px;font-size:12px}
+  .att-total{font-size:12.5px;color:var(--ink-2);margin-top:8px}
+
+  /* ── account bar ── */
+  .auth-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    padding:10px 14px;margin-bottom:16px;border:1px solid var(--rule);border-left:3px solid var(--crimson);
+    background:var(--surface);font-size:13.5px;color:var(--ink-2)}
+  .auth-bar b{color:var(--ink)}
+  .auth-bar a{color:var(--crimson);font-weight:600}
+
+  /* ── validation ── */
+  .invalid, select.invalid, input.invalid, textarea.invalid{border-color:#B3261E!important;box-shadow:0 0 0 1px #B3261E inset}
+  .checklist{margin:10px 0 0;padding:10px 14px 10px 30px;border:1px solid #E7B9B4;background:#FBEDEB;color:#7A1D15;font-size:13px;border-radius:3px}
+  .checklist:empty{display:none}
+  @media (prefers-color-scheme:dark){ .checklist{background:#3A1A17;border-color:#6B2C25;color:#F2C6C0} }
+
+  /* ── submit status ── */
+  .submit-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+  .submit-row .primary{white-space:nowrap}
+  .linkish{background:none!important;border:none!important;color:var(--ink-2);text-decoration:underline;padding:6px 4px;font-size:13px}
+  .submit-status{margin-top:10px;font-size:13.5px;padding:9px 12px;border-radius:3px;border:1px solid var(--rule);background:var(--surface-2)}
+  .submit-status:empty{display:none}
+  .submit-status.ok{border-color:#9BC59D;background:#EEF7EE;color:#1E5A22}
+  .submit-status.err{border-color:#E7B9B4;background:#FBEDEB;color:#7A1D15}
+  @media (prefers-color-scheme:dark){
+    .submit-status.ok{background:#16301A;border-color:#2F5E35;color:#BFE3C1}
+    .submit-status.err{background:#3A1A17;border-color:#6B2C25;color:#F2C6C0}
+  }
+  .lib-row .mv{padding:3px 8px;min-width:0}
+  #committeeOther, #meeting.alt{margin-top:6px}
+  @media (max-width:560px){
+    .lib-row{grid-auto-flow:row!important;grid-template-columns:1fr 1fr 1fr!important}
+    .lib-row > div:first-child{grid-column:1/-1}
+    .send-row .fmt-toggle{order:3}
+  }
 </style>
 </head>
 <body>
@@ -252,7 +303,7 @@ button[disabled]{opacity:.45; cursor:not-allowed}
 /* ---------- library ---------- */
 .lib-list{display:flex; flex-direction:column; border-top:1px solid var(--rule-soft)}
 .lib-row{
-  display:grid; grid-template-columns:1fr auto auto; gap:10px; align-items:center;
+  display:grid; grid-template-columns:minmax(0,1fr); grid-auto-flow:column; grid-auto-columns:auto; gap:10px; align-items:center;
   padding:10px 4px; border-bottom:1px solid var(--rule-soft);
 }
 .lib-row .name{font-weight:600; font-size:14.5px}
@@ -300,7 +351,7 @@ button[disabled]{opacity:.45; cursor:not-allowed}
   </div>
   <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
     <div class="motto">Brotherhood First</div>
-    <a href="#" class="portal-link" id="portalLink">
+    <a href="/portal/dashboard.html" class="portal-link" id="portalLink">
       <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M6.5 1L2.5 5L6.5 9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       Portal
     </a>
@@ -310,6 +361,7 @@ button[disabled]{opacity:.45; cursor:not-allowed}
 <div class="wrap">
   <!-- ============ LEFT: the form ============ -->
   <div class="col-left">
+    <div class="auth-bar no-print" id="authBar">Checking your portal sign-in&hellip;</div>
     <section class="panel">
       <div class="panel-head">
         <h2>Report header</h2>
@@ -317,26 +369,12 @@ button[disabled]{opacity:.45; cursor:not-allowed}
       </div>
       <div class="panel-body">
         <div class="field">
-          <label for="committee">Committee name</label>
-          <input type="text" id="committee" list="committees" placeholder="Guide Right" autocomplete="off">
-          <datalist id="committees">
-            <option value="Guide Right"></option>
-            <option value="Kappa League"></option>
-            <option value="Membership &amp; Reclamation"></option>
-            <option value="Scholarship"></option>
-            <option value="Social Action"></option>
-            <option value="Health &amp; Wellness"></option>
-            <option value="Media &amp; Communications"></option>
-            <option value="Fundraising &amp; Development"></option>
-            <option value="Finance &amp; Budget"></option>
-            <option value="Bylaws &amp; Policy"></option>
-            <option value="Founders Day"></option>
-            <option value="Brotherhood &amp; Social"></option>
-            <option value="Achievement &amp; Awards"></option>
-            <option value="Strategic Planning"></option>
-            <option value="Nominating"></option>
-            <option value="Audit"></option>
-          </datalist>
+          <label for="committeeSel">Committee name</label>
+          <select id="committeeSel" aria-describedby="committeeHelp">
+            <option value="">— Choose your committee —</option>
+          </select>
+          <input type="text" id="committeeOther" placeholder="Ad hoc committee name" autocomplete="off" hidden>
+          <input type="hidden" id="committee">
         </div>
         <div class="row two">
           <div class="field">
@@ -344,7 +382,8 @@ button[disabled]{opacity:.45; cursor:not-allowed}
             <input type="text" id="chair" placeholder="Committee chair" autocomplete="off">
           </div>
           <div class="field">
-            <label for="meeting">Chapter meeting date</label>
+            <label for="meeting" id="meetingLabel">Chapter meeting date</label>
+            <select id="meetingSel" hidden></select>
             <input type="date" id="meeting">
           </div>
         </div>
@@ -379,6 +418,23 @@ button[disabled]{opacity:.45; cursor:not-allowed}
           <textarea id="days" placeholder="Oct 18 &ndash; Kappa League orientation&#10;Nov 8 &ndash; Site walk-through with the MLK Center"></textarea>
           <div class="hint"><span>Lead each line with a date</span><span class="count" data-for="days"></span></div>
         </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Attachments</h2>
+        <span class="eyebrow" id="attCount">None</span>
+      </div>
+      <div class="panel-body">
+        <div class="att-drop" id="attDrop" role="button" tabindex="0" aria-label="Add attachments to this report">
+          <b>Add files</b> or drop them here &mdash; flyers, sign-in sheets, budgets, photos
+        </div>
+        <input type="file" id="attInput" multiple hidden>
+        <ul class="att-list" id="attList"></ul>
+        <div class="att-total" id="attTotal"></div>
+        <p class="note">Attachments stay off the slide. They ride inside this report&rsquo;s <b>report file</b> (.json) and
+        in the chapter deck, so the Keeper of Records gets them with the report. Up to 4&nbsp;MB per file, 8&nbsp;MB per report.</p>
       </div>
     </section>
 
@@ -448,29 +504,42 @@ button[disabled]{opacity:.45; cursor:not-allowed}
       </div>
       <div class="btns no-print" style="margin-top:14px">
         <button class="primary" id="btnPptx">Download PowerPoint</button>
-        <button id="btnPng">Download image</button>
-        <button id="btnPrint">Print / Save PDF</button>
+        <button id="btnPng">Download PNG</button>
+        <button id="btnJpg">Download JPG</button>
+        <button id="btnPdf">Download PDF</button>
+        <button class="ghost" id="btnPrint">Print</button>
         <button id="btnJson">Save report file</button>
+        <button id="btnZip">Download everything (.zip)</button>
       </div>
       <p class="note no-print" style="margin-top:10px">
-        Email the <b>report file</b> (.json) to the Keeper of Records and your slide drops straight into the chapter deck &mdash;
-        no reformatting, no version drift.
+        <b>Submit report</b> files your slide and attachments with the chapter and emails them, already attached, to the
+        address you pick. You get a copy at your email. Not signed in? <b>Email it myself</b> downloads the files and opens your email app.
       </p>
+      <div class="copy-row no-print">
+        <label for="reporterEmail">Your email &mdash; receive a copy</label>
+        <input type="email" id="reporterEmail" placeholder="you@example.com" autocomplete="email">
+      </div>
       <div class="send-row no-print" style="align-items:center;flex-wrap:wrap;gap:8px">
-        <select id="slideRecipient" style="flex:1;min-width:180px">
+        <select id="slideRecipient" class="recipient-select" style="flex:1;min-width:180px">
           <option value="">— Select recipient —</option>
-          <option value="committee_reports@dlakappa.org">Chapter Records (committee_reports@dlakappa.org)</option>
         </select>
         <div class="fmt-toggle" role="group" aria-label="File format">
           <input type="radio" name="slideFmt" id="fmtPptx" value="pptx" checked>
           <label for="fmtPptx">PPTX</label>
           <input type="radio" name="slideFmt" id="fmtPng"  value="png">
           <label for="fmtPng">PNG</label>
+          <input type="radio" name="slideFmt" id="fmtJpg"  value="jpg">
+          <label for="fmtJpg">JPG</label>
           <input type="radio" name="slideFmt" id="fmtPdf"  value="pdf">
           <label for="fmtPdf">PDF</label>
         </div>
-        <button class="send-btn" id="btnEmailSlide">Email this slide &#8594;</button>
       </div>
+      <ul class="checklist no-print" id="checklist" aria-live="polite"></ul>
+      <div class="submit-row no-print">
+        <button class="primary" id="btnSubmit">Submit report &#8594;</button>
+        <button class="linkish" id="btnEmailSlide">Email it myself instead</button>
+      </div>
+      <div class="submit-status no-print" id="submitStatus" role="status" aria-live="polite"></div>
     </section>
 
     <section class="panel lib" style="margin-top:20px">
@@ -491,9 +560,8 @@ button[disabled]{opacity:.45; cursor:not-allowed}
           <button class="ghost" id="btnClearLib">Empty the deck</button>
         </div>
         <div class="send-row">
-          <select id="deckRecipient">
+          <select id="deckRecipient" class="recipient-select">
             <option value="">— Select recipient —</option>
-            <option value="committee_reports@dlakappa.org">Chapter Records (committee_reports@dlakappa.org)</option>
           </select>
           <button class="send-btn" id="btnEmailDeck">Email full deck &#8594;</button>
         </div>
@@ -508,6 +576,10 @@ button[disabled]{opacity:.45; cursor:not-allowed}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/supabase-client.js"></script>
+<script src="../assets/js/committee-reports.js"></script>
 <script>
 (function(){
   "use strict";
@@ -528,17 +600,28 @@ button[disabled]{opacity:.45; cursor:not-allowed}
   var MAX_LINES = 6;
   var $ = function(id){ return document.getElementById(id); };
 
+  /* recipients — edit this one list and both dropdowns follow */
+  var DR = window.DLAReports;
+  var RECIPIENTS = DR.RECIPIENTS;
+  var sb = null; // stays null when the portal scripts could not load (offline)
+  try{ sb = dlaSupabase; }catch(e){}
+  var session = null, member = null, meetings = [];
+  var IMGS = function(){ return {icons:ICONS, logo:LOGO}; };
+  var LS_EMAIL = "dla.report.reporterEmail.v1";
+  var ATT_MAX_FILE = 4 * 1024 * 1024, ATT_MAX_TOTAL = 8 * 1024 * 1024;
+  var EMAIL_RE = /^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/;
+
   /* ---------- state ---------- */
   function blank(){
     return {committee:"", chair:"", meeting:"", titleFont:"Poppins", titleCase:"as",
-            actions:"", celebrations:"", asks:"", days:""};
+            actions:"", celebrations:"", asks:"", days:"", attachments:[]};
   }
   var state = blank();
   var library = [];
   var isExample = false;
 
   function safeGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
-  function safeSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+  function safeSet(k,v){ try{ localStorage.setItem(k,v); return true; }catch(e){ return false; } }
 
   function lines(str){
     return String(str||"").split("\n").map(function(s){ return s.trim(); }).filter(Boolean);
@@ -561,6 +644,7 @@ button[disabled]{opacity:.45; cursor:not-allowed}
   }
   function writeForm(){
     FIELDS.forEach(function(f){ var el = $(f); if(el) el.value = state[f] || ""; });
+    if(typeof syncCommitteeUI === "function"){ syncCommitteeUI(); syncMeetingUI(); }
   }
 
   /* ---------- render the slide ---------- */
@@ -649,70 +733,11 @@ button[disabled]{opacity:.45; cursor:not-allowed}
     });
   }
 
-  /* ---------- PowerPoint ---------- */
-  var PX = 96; // 1280x720 px maps to 13.333x7.5 in
-  function inches(px){ return px / PX; }
-  function pt(px){ return Math.round(px * 0.75 * 10) / 10; }
-
-  function addSlide(pptx, st){
-    var s = pptx.addSlide();
-    s.background = {color:"FFFFFF"};
-
-    s.addText(titleText(st), {
-      x:inches(22), y:inches(34), w:inches(1236), h:inches(56),
-      fontFace:st.titleFont || "Poppins", fontSize:pt(44), bold:true,
-      color:"000000", align:"center", valign:"middle", fit:"shrink"
-    });
-    s.addShape(pptx.ShapeType.rect, {x:inches(22), y:inches(98), w:inches(1236), h:inches(2), fill:{color:"70110C"}, line:{width:0}});
-    s.addShape(pptx.ShapeType.rect, {x:inches(22), y:inches(657), w:inches(1236), h:inches(2), fill:{color:"70110C"}, line:{width:0}});
-
-    var geo = [
-      {x:22,  y:114}, {x:649, y:114},
-      {x:22,  y:388}, {x:649, y:388}
-    ];
-    BOXES.forEach(function(b, i){
-      var g = geo[i], got = lines(st[b.key]), empty = got.length === 0;
-      var items = empty ? PLACEHOLDER[b.key] : got;
-      var n = items.length;
-      var body = n <= 4 ? 21 : (n === 5 ? 19 : 17);
-
-      s.addShape(pptx.ShapeType.rect, {
-        x:inches(g.x), y:inches(g.y), w:inches(609), h:inches(262),
-        fill:{color:"FFFFFF"}, line:{color:"000000", width:1}
-      });
-      s.addText(b.label, {
-        x:inches(g.x), y:inches(g.y + 8), w:inches(609), h:inches(30),
-        fontFace:"Arial", fontSize:pt(22), bold:true, color:"000000", align:"center"
-      });
-      s.addText(items.map(function(t, idx){
-        return {text:t, options:{bullet:true, breakLine:idx < n - 1}};
-      }), {
-        x:inches(g.x + 14), y:inches(g.y + 44), w:inches(581), h:inches(206),
-        fontFace:"Arial", fontSize:pt(body), color:empty ? "9A9A9A" : "000000",
-        align:"left", valign:"top", lineSpacingMultiple:1.35, fit:"shrink"
-      });
-    });
-
-    s.addImage({data:ICONS, x:inches(22), y:inches(667), h:inches(47), w:inches(140)});
-    s.addText("www.dlakappa.org", {
-      x:inches(190), y:inches(676), w:inches(900), h:inches(30),
-      fontFace:"Arial", fontSize:pt(21), bold:true, color:"000000", align:"center", valign:"middle"
-    });
-    s.addImage({data:LOGO, x:inches(1198), y:inches(660), h:inches(62), w:inches(59.6)});
-    return s;
-  }
-
-  function buildDeck(reports, filename){
-    if(typeof PptxGenJS === "undefined"){ toast("PowerPoint export is unavailable — reload the page."); return; }
-    var pptx = new PptxGenJS();
-    pptx.defineLayout({name:"DLA16x9", width:13.333, height:7.5});
-    pptx.layout = "DLA16x9";
-    pptx.author = "Denton-Lewisville (TX) Alumni Chapter";
-    pptx.company = "Kappa Alpha Psi Fraternity, Inc.";
-    pptx.title = "Committee Reports";
-    reports.forEach(function(r){ addSlide(pptx, r); });
-    return pptx.write({outputType:"blob"}).then(function(blob){ return saveFile(filename, blob); })
-      .catch(function(){ toast("Could not build the deck."); });
+  /* ---------- PowerPoint (slide layout lives in /assets/js/committee-reports.js) ---------- */
+  function deckBlob(reports, opts){ return DR.buildDeckBlob(reports, IMGS(), opts); }
+  function buildDeck(reports, filename, opts){
+    return deckBlob(reports, opts).then(function(blob){ return saveFile(filename, blob); })
+      .catch(function(){ toast("Could not build the deck. Reload the page and try again."); });
   }
 
   /* ---------- library ---------- */
@@ -720,7 +745,11 @@ button[disabled]{opacity:.45; cursor:not-allowed}
     try{ library = JSON.parse(safeGet(LS_LIB) || "[]"); }catch(e){ library = []; }
     if(!Array.isArray(library)) library = [];
   }
-  function saveLib(){ safeSet(LS_LIB, JSON.stringify(library)); renderLib(); }
+  function saveLib(){
+    if(!safeSet(LS_LIB, JSON.stringify(library)))
+      toast("The deck is too big for this browser to keep — export the deck data before you close the page.");
+    renderLib();
+  }
 
   function fmtWhen(iso){
     if(!iso) return "";
@@ -755,6 +784,8 @@ button[disabled]{opacity:.45; cursor:not-allowed}
       var bits = [];
       if(r.chair) bits.push(r.chair);
       if(r.meeting) bits.push("meeting " + r.meeting);
+      var na = (r.attachments || []).length;
+      if(na) bits.push(na + (na === 1 ? " attachment" : " attachments"));
       bits.push("added " + fmtWhen(r.savedAt));
       mt.textContent = bits.join(" · ");
       left.appendChild(nm); left.appendChild(mt);
@@ -763,7 +794,7 @@ button[disabled]{opacity:.45; cursor:not-allowed}
       open.className = "ghost"; open.textContent = "Open";
       open.addEventListener("click", function(){
         state = Object.assign(blank(), r); isExample = false;
-        writeForm(); render(); persistDraft();
+        writeForm(); render(); renderAtt(); persistDraft();
         window.scrollTo({top:0, behavior:"smooth"});
         toast("Loaded " + (r.committee || "report"));
       });
@@ -775,14 +806,39 @@ button[disabled]{opacity:.45; cursor:not-allowed}
         library.splice(i, 1); saveLib(); toast("Removed from the deck");
       });
 
-      row.appendChild(left); row.appendChild(open); row.appendChild(del);
+      row.appendChild(left);
+      if(na){
+        var files = document.createElement("button");
+        files.className = "ghost"; files.textContent = "Files";
+        files.setAttribute("aria-label", "Download attachments for " + (r.committee || "report"));
+        files.addEventListener("click", function(){ downloadAttachments(r.attachments); });
+        row.appendChild(files);
+      }
+      var up = document.createElement("button");
+      up.className = "ghost mv"; up.textContent = "\u2191"; up.disabled = i === 0;
+      up.setAttribute("aria-label", "Move " + (r.committee || "report") + " up");
+      up.addEventListener("click", function(){ move(i, -1); });
+      var dn = document.createElement("button");
+      dn.className = "ghost mv"; dn.textContent = "\u2193"; dn.disabled = i === library.length - 1;
+      dn.setAttribute("aria-label", "Move " + (r.committee || "report") + " down");
+      dn.addEventListener("click", function(){ move(i, 1); });
+      row.appendChild(up); row.appendChild(dn);
+      row.appendChild(open); row.appendChild(del);
       list.appendChild(row);
     });
+  }
+
+  function move(i, d){
+    var j = i + d;
+    if(j < 0 || j >= library.length) return;
+    var t = library[i]; library[i] = library[j]; library[j] = t;
+    saveLib();
   }
 
   function toRecord(st){
     var r = {};
     FIELDS.forEach(function(f){ r[f] = st[f] || ""; });
+    r.attachments = (st.attachments || []).slice();
     r.savedAt = new Date().toISOString();
     r.format = "dla-committee-report/1";
     return r;
@@ -792,7 +848,10 @@ button[disabled]{opacity:.45; cursor:not-allowed}
   var draftTimer;
   function persistDraft(){
     clearTimeout(draftTimer);
-    draftTimer = setTimeout(function(){ safeSet(LS_DRAFT, JSON.stringify(state)); }, 250);
+    draftTimer = setTimeout(function(){
+      if(!safeSet(LS_DRAFT, JSON.stringify(state)))
+        toast("Attachments are too large to keep in the draft — save the report file before closing.");
+    }, 250);
   }
 
   /* ---------- wiring ---------- */
@@ -804,7 +863,7 @@ button[disabled]{opacity:.45; cursor:not-allowed}
   });
 
   $("btnReset").addEventListener("click", function(){
-    state = blank(); isExample = false; writeForm(); render(); persistDraft(); toast("Form cleared");
+    state = blank(); isExample = false; writeForm(); render(); renderAtt(); persistDraft(); toast("Form cleared");
   });
 
   $("btnExample").addEventListener("click", function(){
@@ -817,7 +876,7 @@ button[disabled]{opacity:.45; cursor:not-allowed}
       days:"Oct 18 – Fall session block opens\nNov 8 – College tour, three campuses\nDec 31 – Fall iGrad modules due\nJan 17 – Spring planning kickoff"
     });
     isExample = true;
-    writeForm(); render(); persistDraft();
+    writeForm(); render(); renderAtt(); persistDraft();
     toast("Example loaded — invented content, clear it before you file");
   });
 
@@ -826,20 +885,145 @@ button[disabled]{opacity:.45; cursor:not-allowed}
     buildDeck([state], slug(state.committee) + "-committee-report.pptx");
   });
 
-  $("btnPng").addEventListener("click", function(){
-    if(typeof html2canvas === "undefined"){ toast("Image export is unavailable — reload the page."); return; }
+  /* ---------- image + PDF export (shared) ---------- */
+  function renderCanvas(){
+    if(typeof html2canvas === "undefined") return Promise.reject(new Error("no html2canvas"));
     var el = $("slide"), inner = $("stageInner"), prior = inner.style.transform;
     inner.style.transform = "scale(1)";
-    html2canvas(el, {scale:2, backgroundColor:"#FFFFFF", width:1280, height:720, useCORS:true, logging:false})
-      .then(function(canvas){
-        inner.style.transform = prior;
-        canvas.toBlob(function(blob){
-          if(!blob){ toast("Could not render the image."); return; }
-          saveFile(slug(state.committee) + "-committee-report.png", blob);
-        }, "image/png");
-      })
-      .catch(function(){ inner.style.transform = prior; toast("Could not render the image."); });
+    return html2canvas(el, {scale:2, backgroundColor:"#FFFFFF", width:1280, height:720, useCORS:true, logging:false})
+      .then(function(c){ inner.style.transform = prior; return c; },
+            function(e){ inner.style.transform = prior; throw e; });
+  }
+  function canvasBlob(canvas, type, q){
+    return new Promise(function(res, rej){
+      canvas.toBlob(function(b){ b ? res(b) : rej(new Error("blob")); }, type, q);
+    });
+  }
+  // A one-page PDF wrapping the slide as a JPEG — a real file you can attach, no print dialog.
+  function pdfFromJpeg(jpegBytes, pxW, pxH){
+    var W = 960, H = 540; // 13.333 x 7.5 in at 72 pt/in
+    var enc = function(s){ var a = new Uint8Array(s.length); for(var i=0;i<s.length;i++) a[i] = s.charCodeAt(i) & 255; return a; };
+    var parts = [], offsets = [], len = 0;
+    function push(p){ var b = typeof p === "string" ? enc(p) : p; parts.push(b); len += b.length; }
+    function obj(n){ offsets[n] = len; }
+    var content = "q " + W + " 0 0 " + H + " 0 0 cm /Im0 Do Q";
+    push("%PDF-1.4\n%\xE2\xE3\xCF\xD3\n");
+    obj(1); push("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+    obj(2); push("2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n");
+    obj(3); push("3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 " + W + " " + H + "] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n");
+    obj(4); push("4 0 obj\n<< /Type /XObject /Subtype /Image /Width " + pxW + " /Height " + pxH +
+                 " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + jpegBytes.length + " >>\nstream\n");
+    push(jpegBytes); push("\nendstream\nendobj\n");
+    obj(5); push("5 0 obj\n<< /Length " + content.length + " >>\nstream\n" + content + "\nendstream\nendobj\n");
+    var xref = len, x = "xref\n0 6\n0000000000 65535 f \n";
+    for(var n=1;n<=5;n++) x += ("0000000000" + offsets[n]).slice(-10) + " 00000 n \n";
+    push(x + "trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n" + xref + "\n%%EOF\n");
+    return new Blob(parts, {type:"application/pdf"});
+  }
+  // fmt: "pptx" | "png" | "jpg" | "pdf" — resolves to the slide as a Blob
+  function slideBlob(fmt){
+    if(fmt === "pptx") return deckBlob([state]);
+    return renderCanvas().then(function(canvas){
+      if(fmt === "png") return canvasBlob(canvas, "image/png");
+      return canvasBlob(canvas, "image/jpeg", 0.92).then(function(b){
+        if(fmt === "jpg") return b;
+        return b.arrayBuffer().then(function(buf){ return pdfFromJpeg(new Uint8Array(buf), canvas.width, canvas.height); });
+      });
+    });
+  }
+  function slideName(fmt){ return slug(state.committee) + "-committee-report." + fmt; }
+  // resolves once the file has been handed off
+  function exportImage(fmt){
+    return slideBlob(fmt).then(function(b){ return saveFile(slideName(fmt), b); })
+      .catch(function(e){ toast("Could not render the " + fmt.toUpperCase() + ". Reload the page and try again."); throw e; });
+  }
+
+  $("btnPng").addEventListener("click", function(){ readForm(); exportImage("png").catch(function(){}); });
+  $("btnJpg").addEventListener("click", function(){ readForm(); exportImage("jpg").catch(function(){}); });
+  $("btnPdf").addEventListener("click", function(){ readForm(); exportImage("pdf").catch(function(){}); });
+
+  /* ---------- attachments ---------- */
+  function fmtSize(b){
+    if(b < 1024) return b + " B";
+    if(b < 1024*1024) return Math.round(b/1024) + " KB";
+    return (b/1024/1024).toFixed(1) + " MB";
+  }
+  function attTotal(list){ return (list || []).reduce(function(s, a){ return s + (a.size || 0); }, 0); }
+  function renderAtt(){
+    var list = $("attList"), atts = state.attachments || [];
+    list.innerHTML = "";
+    atts.forEach(function(a, i){
+      var li = document.createElement("li");
+      var nm = document.createElement("span"); nm.className = "att-name"; nm.textContent = a.name; nm.title = a.name;
+      var sz = document.createElement("span"); sz.className = "att-size"; sz.textContent = fmtSize(a.size || 0);
+      var dl = document.createElement("button"); dl.className = "ghost"; dl.textContent = "Save";
+      dl.setAttribute("aria-label", "Download " + a.name);
+      dl.addEventListener("click", function(){ downloadAttachments([a]); });
+      var rm = document.createElement("button"); rm.className = "ghost"; rm.textContent = "Remove";
+      rm.setAttribute("aria-label", "Remove " + a.name);
+      rm.addEventListener("click", function(){
+        state.attachments.splice(i, 1); renderAtt(); persistDraft(); toast("Removed " + a.name);
+      });
+      li.appendChild(nm); li.appendChild(sz); li.appendChild(dl); li.appendChild(rm);
+      list.appendChild(li);
+    });
+    $("attCount").textContent = atts.length ? atts.length + (atts.length === 1 ? " file" : " files") : "None";
+    $("attTotal").textContent = atts.length ? fmtSize(attTotal(atts)) + " of " + fmtSize(ATT_MAX_TOTAL) + " used" : "";
+  }
+  function addFiles(fileList){
+    var files = Array.prototype.slice.call(fileList || []);
+    if(!files.length) return;
+    if(!Array.isArray(state.attachments)) state.attachments = [];
+    var total = attTotal(state.attachments), skipped = [], queue = [];
+    files.forEach(function(f){
+      if(f.size > ATT_MAX_FILE){ skipped.push(f.name + " (over 4 MB)"); return; }
+      if(total + f.size > ATT_MAX_TOTAL){ skipped.push(f.name + " (report limit)"); return; }
+      total += f.size; queue.push(f);
+    });
+    var pending = queue.length;
+    if(!pending){ toast("Not added: " + skipped.join(", ")); return; }
+    queue.forEach(function(f){
+      var fr = new FileReader();
+      fr.onload = function(){
+        state.attachments.push({name:f.name, type:f.type || "application/octet-stream", size:f.size, data:fr.result});
+        done();
+      };
+      fr.onerror = function(){ skipped.push(f.name + " (unreadable)"); done(); };
+      fr.readAsDataURL(f);
+    });
+    function done(){
+      if(--pending) return;
+      isExample = false; renderAtt(); render(); persistDraft();
+      var n = queue.length - skipped.filter(function(s){ return /unreadable/.test(s); }).length;
+      toast("Attached " + n + (n === 1 ? " file" : " files") + (skipped.length ? " · not added: " + skipped.join(", ") : ""));
+    }
+  }
+  function dataUrlToBlob(url, type){
+    var comma = url.indexOf(","), meta = url.slice(0, comma), raw = url.slice(comma + 1);
+    if(/;base64/.test(meta)){
+      var bin = atob(raw), arr = new Uint8Array(bin.length);
+      for(var i=0;i<bin.length;i++) arr[i] = bin.charCodeAt(i);
+      return new Blob([arr], {type:type});
+    }
+    return new Blob([decodeURIComponent(raw)], {type:type});
+  }
+  // one at a time — the save prompt only allows one open at once
+  function downloadAttachments(list){
+    return (list || []).reduce(function(p, a){
+      return p.then(function(){ return saveFile(a.name, dataUrlToBlob(a.data, a.type)); });
+    }, Promise.resolve());
+  }
+
+  $("attDrop").addEventListener("click", function(){ $("attInput").click(); });
+  $("attDrop").addEventListener("keydown", function(e){ if(e.key === "Enter" || e.key === " "){ e.preventDefault(); $("attInput").click(); } });
+  $("attInput").addEventListener("change", function(e){ addFiles(e.target.files); e.target.value = ""; });
+  ["dragenter","dragover"].forEach(function(t){
+    $("attDrop").addEventListener(t, function(e){ e.preventDefault(); $("attDrop").classList.add("over"); });
   });
+  ["dragleave","drop"].forEach(function(t){
+    $("attDrop").addEventListener(t, function(e){ e.preventDefault(); $("attDrop").classList.remove("over"); });
+  });
+  $("attDrop").addEventListener("drop", function(e){ addFiles(e.dataTransfer && e.dataTransfer.files); });
 
   $("btnPrint").addEventListener("click", function(){
     try{ window.print(); }
@@ -877,6 +1061,7 @@ button[disabled]{opacity:.45; cursor:not-allowed}
           recs.forEach(function(r){
             if(!r || typeof r !== "object") { bad++; return; }
             var rec = Object.assign(blank(), r);
+            if(!Array.isArray(rec.attachments)) rec.attachments = [];
             rec.savedAt = r.savedAt || new Date().toISOString();
             var key = slug(rec.committee) + "|" + (rec.meeting || "");
             var at = -1;
@@ -899,7 +1084,7 @@ button[disabled]{opacity:.45; cursor:not-allowed}
   $("btnDeck").addEventListener("click", function(){
     if(!library.length) return;
     var d = library[0].meeting || new Date().toISOString().slice(0,10);
-    buildDeck(library, "dla-committee-reports-" + d + ".pptx");
+    buildDeck(library, "dla-committee-reports-" + d + ".pptx", {attachmentIndex:true});
   });
 
   $("btnExportAll").addEventListener("click", function(){
@@ -916,79 +1101,356 @@ button[disabled]{opacity:.45; cursor:not-allowed}
   window.addEventListener("resize", fitStage);
 
 
+  /* ── recipients + mail ── */
+  var fillRecipients = DR.fillRecipientSelect, resolveRecipients = DR.resolveRecipients;
+  function reporterCopy(){
+    var el = $("reporterEmail"), v = (el.value || "").trim();
+    el.classList.remove("bad");
+    if(!v) return "";
+    if(!EMAIL_RE.test(v)){ el.classList.add("bad"); return null; }
+    return v;
+  }
+  function openMail(to, cc, subject, body){
+    var url = "mailto:" + to.join(",") + "?";
+    if(cc) url += "cc=" + encodeURIComponent(cc) + "&";
+    url += "subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    window.location.href = url;
+  }
+  function attachLines(atts){
+    if(!atts || !atts.length) return "";
+    return "\nReport attachments (" + atts.length + "):\n" +
+      atts.map(function(a){ return "  • " + a.name + " (" + fmtSize(a.size || 0) + ")"; }).join("\n") + "\n";
+  }
+
+  $("reporterEmail").addEventListener("input", function(){
+    this.classList.remove("bad"); safeSet(LS_EMAIL, this.value.trim());
+  });
+
   /* ── email slide ── */
   $("btnEmailSlide").addEventListener("click", function(){
-    var recipient = $("slideRecipient").value;
-    if(!recipient){ toast("Select a recipient first."); return; }
+    if(!readyToSend()) return;
+    var to = resolveRecipients($("slideRecipient").value);
+    if(!to.length){ toast("Select a recipient first."); return; }
+    var cc = reporterCopy();
+    if(cc === null){ toast("Check your email address — it doesn't look complete."); $("reporterEmail").focus(); return; }
     readForm();
     var fmt = document.querySelector('input[name="slideFmt"]:checked').value;
     var committee = (state.committee || "Committee").trim();
     var meeting   = state.meeting || "";
-    var extLabel  = fmt === "png" ? ".png image" : fmt === "pdf" ? "PDF" : ".pptx";
-    var subject = encodeURIComponent(
-      "Committee Report — " + committee + (meeting ? " (" + meeting + ")" : "")
-    );
-    var body = encodeURIComponent(
+    var base      = slug(state.committee) + "-committee-report";
+    var atts      = state.attachments || [];
+    var subject = "Committee Report — " + committee + (meeting ? " (" + meeting + ")" : "");
+    var body =
       "Hello,\n\n" +
       "Please find the " + committee + " committee report slide attached (" + fmt.toUpperCase() + ").\n" +
-      "(Attach the downloaded " + extLabel + " file from your Downloads folder before sending.)\n\n" +
-      "Submitted via DLA Committee Report Builder."
-    );
-    // trigger the matching download, then open mail client
-    if(fmt === "pptx"){
-      buildDeck([state], slug(state.committee) + "-committee-report.pptx");
-      setTimeout(function(){ window.location.href = "mailto:" + recipient + "?subject=" + subject + "&body=" + body; }, 800);
-    } else if(fmt === "png"){
-      if(typeof html2canvas === "undefined"){ toast("Image export unavailable — reload the page."); return; }
-      var el = $("slide"), inner = $("stageInner"), prior = inner.style.transform;
-      inner.style.transform = "scale(1)";
-      html2canvas(el, {scale:2, backgroundColor:"#FFFFFF", width:1280, height:720, useCORS:true, logging:false})
-        .then(function(canvas){
-          inner.style.transform = prior;
-          canvas.toBlob(function(blob){
-            if(!blob){ toast("Could not render the image."); return; }
-            saveFile(slug(state.committee) + "-committee-report.png", blob);
-            setTimeout(function(){ window.location.href = "mailto:" + recipient + "?subject=" + subject + "&body=" + body; }, 1000);
-          }, "image/png");
-        })
-        .catch(function(){ inner.style.transform = prior; toast("Could not render the image."); });
-    } else {
-      // PDF via print dialog
-      setTimeout(function(){ window.location.href = "mailto:" + recipient + "?subject=" + subject + "&body=" + body; }, 400);
-      try{ window.print(); } catch(e){ toast("Print blocked — use your browser's print dialog."); }
-    }
+      (state.chair ? "Reporting brother: " + state.chair + "\n" : "") +
+      attachLines(atts) +
+      "\nBefore sending, attach from your Downloads folder:\n" +
+      "  • " + base + "." + fmt + "\n" +
+      atts.map(function(a){ return "  • " + a.name + "\n"; }).join("") +
+      (cc ? "\nA copy of this email goes to " + cc + ".\n" : "") +
+      "\nSubmitted via DLA Committee Report Builder.";
+
+    var make = exportImage(fmt);
+    Promise.resolve(make)
+      .then(function(){ return downloadAttachments(atts); })
+      .then(function(){ setTimeout(function(){ openMail(to, cc, subject, body); }, 500); })
+      .catch(function(){});
   });
 
   /* ── email full deck ── */
   $("btnEmailDeck").addEventListener("click", function(){
-    var recipient = $("deckRecipient").value;
-    if(!recipient){ toast("Select a recipient first."); return; }
+    var to = resolveRecipients($("deckRecipient").value);
+    if(!to.length){ toast("Select a recipient first."); return; }
     if(!library.length){ toast("The deck is empty — add reports first."); return; }
-    // trigger download first
+    var cc = reporterCopy();
+    if(cc === null){ toast("Check your email address — it doesn't look complete."); $("reporterEmail").focus(); return; }
     var d = library[0].meeting || new Date().toISOString().slice(0,10);
-    buildDeck(library, "dla-committee-reports-" + d + ".pptx");
-    var count   = library.length;
-    var subject = encodeURIComponent("DLA Committee Reports — " + d);
-    var body = encodeURIComponent(
+    var count = library.length;
+    var withAtt = library.filter(function(r){ return (r.attachments || []).length; });
+    var body =
       "Hello,\n\n" +
       "Please find the full committee report deck attached (" +
       count + " report" + (count !== 1 ? "s" : "") + ").\n" +
-      "(Attach the downloaded .pptx file from your Downloads folder before sending.)\n\n" +
-      "Submitted via DLA Committee Report Builder."
-    );
-    setTimeout(function(){
-      window.location.href = "mailto:" + recipient + "?subject=" + subject + "&body=" + body;
-    }, 800);
+      (withAtt.length ? "\nReports with attachments:\n" + withAtt.map(function(r){
+        return "  • " + (r.committee || "Untitled") + ": " + r.attachments.map(function(a){ return a.name; }).join(", ");
+      }).join("\n") + "\n" : "") +
+      "\nBefore sending, attach dla-committee-reports-" + d + ".pptx from your Downloads folder" +
+      (withAtt.length ? ", plus the attachment files listed above" : "") + ".\n" +
+      (cc ? "\nA copy of this email goes to " + cc + ".\n" : "") +
+      "\nSubmitted via DLA Committee Report Builder.";
+    Promise.resolve(buildDeck(library, "dla-committee-reports-" + d + ".pptx", {attachmentIndex:true}))
+      .then(function(){
+        return withAtt.reduce(function(p, r){ return p.then(function(){ return downloadAttachments(r.attachments); }); }, Promise.resolve());
+      })
+      .then(function(){ setTimeout(function(){ openMail(to, cc, "DLA Committee Reports — " + d, body); }, 500); });
   });
+
+  /* ---------- committee + meeting pickers ---------- */
+  function setupCommittee(){
+    var sel = $("committeeSel");
+    DR.COMMITTEES.forEach(function(c){
+      var o = document.createElement("option"); o.value = c; o.textContent = c; sel.appendChild(o);
+    });
+    var other = document.createElement("option"); other.value = "__other"; other.textContent = "Other / ad hoc committee\u2026";
+    sel.appendChild(other);
+    function apply(){
+      var isOther = sel.value === "__other";
+      $("committeeOther").hidden = !isOther;
+      $("committee").value = isOther ? $("committeeOther").value.trim() : sel.value;
+      isExample = false; readForm(); render(); persistDraft(); refreshChecklist();
+    }
+    sel.addEventListener("change", function(){ apply(); if(sel.value === "__other") $("committeeOther").focus(); });
+    $("committeeOther").addEventListener("input", apply);
+  }
+  function syncCommitteeUI(){
+    var v = state.committee || "", sel = $("committeeSel");
+    if(!v){ sel.value = ""; $("committeeOther").hidden = true; return; }
+    if(DR.COMMITTEES.indexOf(v) >= 0){ sel.value = v; $("committeeOther").hidden = true; }
+    else { sel.value = "__other"; $("committeeOther").hidden = false; $("committeeOther").value = v; }
+  }
+  function fmtMeeting(d){
+    var dt = new Date(d + "T12:00:00");
+    return isNaN(dt) ? d : dt.toLocaleDateString(undefined, {weekday:"short", month:"long", day:"numeric", year:"numeric"});
+  }
+  function renderMeetingPicker(){
+    var sel = $("meetingSel"), date = $("meeting");
+    if(!meetings.length){ sel.hidden = true; date.hidden = false; date.classList.remove("alt"); return; }
+    sel.innerHTML = "";
+    var ph = document.createElement("option"); ph.value = ""; ph.textContent = "— Choose the meeting —"; sel.appendChild(ph);
+    meetings.forEach(function(m){
+      var o = document.createElement("option"); o.value = m.meeting_date;
+      o.textContent = fmtMeeting(m.meeting_date) + (m.due_date ? " · due " + fmtMeeting(m.due_date).replace(/^\w+, /, "") : "");
+      sel.appendChild(o);
+    });
+    var other = document.createElement("option"); other.value = "__other"; other.textContent = "A different date\u2026"; sel.appendChild(other);
+    sel.hidden = false; $("meetingLabel").setAttribute("for", "meetingSel");
+    syncMeetingUI();
+  }
+  function syncMeetingUI(){
+    var sel = $("meetingSel"), date = $("meeting"), v = state.meeting || "";
+    if(sel.hidden) return;
+    var known = meetings.some(function(m){ return m.meeting_date === v; });
+    sel.value = !v ? "" : (known ? v : "__other");
+    date.hidden = sel.value !== "__other"; date.classList.add("alt");
+  }
+  $("meetingSel").addEventListener("change", function(){
+    var v = this.value, date = $("meeting");
+    if(v === "__other"){ date.hidden = false; date.focus(); return; }
+    date.hidden = true; date.value = v;
+    isExample = false; readForm(); render(); persistDraft(); refreshChecklist();
+  });
+
+  /* ---------- checks before anything goes out ---------- */
+  function problems(){
+    var out = [], mark = [];
+    if(!(state.committee || "").trim()){ out.push("Choose your committee."); mark.push("committeeSel"); }
+    if(!state.meeting){ out.push("Pick the chapter meeting this report is for."); mark.push($("meetingSel").hidden ? "meeting" : "meetingSel"); }
+    if(!BOXES.some(function(b){ return lines(state[b.key]).length; })){ out.push("Fill in at least one of the four boxes."); }
+    BOXES.forEach(function(b){
+      var n = lines(state[b.key]).length;
+      if(n > MAX_LINES){ out.push(b.label + " has " + n + " lines — trim to " + MAX_LINES + " so it fits the slide."); mark.push(b.key); }
+    });
+    if(isExample){ out.push("The example content is still loaded — clear it and enter your committee's report."); }
+    var cc = ($("reporterEmail").value || "").trim();
+    if(cc && !EMAIL_RE.test(cc)){ out.push("Your copy email doesn't look complete."); mark.push("reporterEmail"); }
+    return {list:out, mark:mark};
+  }
+  var checklistShown = false;
+  function refreshChecklist(){
+    if(!checklistShown) return;
+    showChecklist(problems());
+  }
+  function showChecklist(p){
+    ["committeeSel","meetingSel","meeting","reporterEmail"].concat(BOXES.map(function(b){ return b.key; }))
+      .forEach(function(id){ var el = $(id); if(el) el.classList.remove("invalid"); });
+    p.mark.forEach(function(id){ var el = $(id); if(el) el.classList.add("invalid"); });
+    var ul = $("checklist"); ul.innerHTML = "";
+    p.list.forEach(function(t){ var li = document.createElement("li"); li.textContent = t; ul.appendChild(li); });
+  }
+  function readyToSend(){
+    readForm();
+    var p = problems();
+    checklistShown = true; showChecklist(p);
+    if(p.list.length){ toast(p.list[0]); return false; }
+    return true;
+  }
+  FIELDS.forEach(function(f){ var el = $(f); if(el) el.addEventListener("input", refreshChecklist); });
+
+  /* ---------- zip of everything ---------- */
+  function zipEverything(){
+    readForm();
+    if(typeof JSZip === "undefined"){ toast("Zip export is unavailable — reload the page."); return Promise.resolve(); }
+    var zip = new JSZip(), base = slug(state.committee) + "-committee-report";
+    return deckBlob([state]).then(function(pptx){
+      zip.file(base + ".pptx", pptx);
+      zip.file(base + ".json", JSON.stringify(toRecord(state), null, 2));
+      (state.attachments || []).forEach(function(a){
+        if(a.data) zip.folder("attachments").file(a.name, dataUrlToBlob(a.data, a.type));
+      });
+      return zip.generateAsync({type:"blob"});
+    }).then(function(blob){ return saveFile(base + ".zip", blob); })
+      .catch(function(){ toast("Could not build the zip."); });
+  }
+  $("btnZip").addEventListener("click", zipEverything);
+
+  /* ---------- submit to the chapter ---------- */
+  function setStatus(msg, kind){
+    var el = $("submitStatus"); el.textContent = msg; el.className = "submit-status no-print" + (kind ? " " + kind : "");
+  }
+  function safeName(n){ return String(n || "file").replace(/[^A-Za-z0-9._-]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 80) || "file"; }
+  function fnError(err){
+    if(err && err.context && typeof err.context.json === "function"){
+      return err.context.json().then(function(j){ return (j && j.error) || err.message; }, function(){ return err.message; });
+    }
+    return Promise.resolve((err && err.message) || "Unknown error");
+  }
+
+  async function submitReport(){
+    if(!readyToSend()) return;
+    if(!sb){ toast("The portal connection didn't load — use Email it myself."); return; }
+    if(!session){ setStatus("Sign in to the portal to submit, or use Email it myself.", "err"); return; }
+    var to = resolveRecipients($("slideRecipient").value);
+    if(!to.length){ toast("Select a recipient first."); $("slideRecipient").classList.add("invalid"); return; }
+    $("slideRecipient").classList.remove("invalid");
+    var cc = reporterCopy();
+    if(cc === null){ toast("Check your email address — it doesn't look complete."); return; }
+    var fmt = document.querySelector('input[name="slideFmt"]:checked').value;
+    var btn = $("btnSubmit"); btn.disabled = true;
+    var uid = session.user.id;
+    try{
+      setStatus("Saving your report\u2026");
+      var row = {
+        reporter_id: uid,
+        reporter_name: (state.chair || "").trim() || null,
+        reporter_email: session.user.email || null,
+        committee: state.committee.trim(), meeting_date: state.meeting,
+        title_font: state.titleFont || "Poppins", title_case: state.titleCase || "as",
+        actions: state.actions || "", celebrations: state.celebrations || "", asks: state.asks || "", days: state.days || "",
+        recipients: to, cc_email: cc || null, slide_format: fmt
+      };
+      var found = await sb.from("committee_reports").select("id,status")
+        .eq("committee", row.committee).eq("meeting_date", row.meeting_date).maybeSingle();
+      if(found.error) throw found.error;
+      var id;
+      if(found.data){
+        if(found.data.status === "received") throw new Error("The Keeper of Records already marked this report received. Ask him to return it if you need to change it.");
+        var up = await sb.from("committee_reports").update(row).eq("id", found.data.id).select("id").single();
+        if(up.error) throw up.error;
+        id = up.data.id;
+      } else {
+        var ins = await sb.from("committee_reports").insert([row]).select("id").single();
+        if(ins.error){
+          if(ins.error.code === "23505") throw new Error("Another brother already submitted the " + row.committee + " report for this meeting. Ask the Keeper of Records to return it, or have him resubmit.");
+          throw ins.error;
+        }
+        id = ins.data.id;
+      }
+
+      var folder = uid + "/" + id + "/";
+      var store = sb.storage.from(DR.BUCKET);
+      setStatus("Uploading the slide\u2026");
+      var blob = await slideBlob(fmt);
+      var slidePath = folder + slideName(fmt);
+      var su = await store.upload(slidePath, blob, {upsert:true, contentType: blob.type || "application/octet-stream"});
+      if(su.error) throw su.error;
+
+      var atts = state.attachments || [], meta = [], keep = {};
+      keep[slideName(fmt)] = true;
+      for(var i = 0; i < atts.length; i++){
+        var a = atts[i];
+        if(!(a.path && a.path.indexOf(folder) === 0)){
+          if(!a.data) throw new Error(a.name + " is missing its file data — remove it and attach it again.");
+          setStatus("Uploading " + a.name + " (" + (i + 1) + " of " + atts.length + ")\u2026");
+          var p = folder + "att-" + Date.now().toString(36) + "-" + i + "-" + safeName(a.name);
+          var au = await store.upload(p, dataUrlToBlob(a.data, a.type), {upsert:true, contentType: a.type || "application/octet-stream"});
+          if(au.error) throw au.error;
+          a.path = p;
+        }
+        keep[a.path.slice(folder.length)] = true;
+        meta.push({name:a.name, type:a.type, size:a.size, path:a.path});
+      }
+      // tidy files from an earlier submission that were removed since
+      var ls = await store.list(uid + "/" + id);
+      if(!ls.error && ls.data){
+        var stale = ls.data.filter(function(o){ return o.name && !keep[o.name]; }).map(function(o){ return folder + o.name; });
+        if(stale.length) await store.remove(stale);
+      }
+      var fin = await sb.from("committee_reports").update({slide_path: slidePath, attachments: meta}).eq("id", id);
+      if(fin.error) throw fin.error;
+      persistDraft();
+
+      setStatus("Sending the email\u2026");
+      var res = await sb.functions.invoke(DR.EMAIL_FUNCTION, {body:{report_id:id}});
+      if(res.error){
+        var why = await fnError(res.error);
+        setStatus("Your report is saved with the chapter, but the email didn't go out: " + why + " The Keeper of Records can still see it on the tracker.", "err");
+        return;
+      }
+      setStatus("Submitted. Emailed to " + to.join(", ") + (cc ? " with a copy to " + cc : "") +
+        " — the slide and " + meta.length + (meta.length === 1 ? " attachment" : " attachments") + " are attached.", "ok");
+      toast("Report submitted");
+    }catch(e){
+      setStatus("Not submitted: " + (e.message || e) , "err");
+    }finally{
+      btn.disabled = false;
+    }
+  }
+  $("btnSubmit").addEventListener("click", submitReport);
+
+  /* ---------- portal sign-in ---------- */
+  async function connect(){
+    var bar = $("authBar");
+    if(!sb){ bar.innerHTML = "Working offline &mdash; you can build and download, but <b>Submit report</b> needs the portal."; return; }
+    try{
+      var s = await sb.auth.getSession();
+      session = s.data && s.data.session;
+    }catch(e){ session = null; }
+    if(!session){
+      bar.innerHTML = "";
+      var t = document.createElement("span");
+      t.innerHTML = "You're not signed in. You can build and download, but <b>Submit report</b> needs your portal login.";
+      var a = document.createElement("a"); a.href = "/portal/login.html"; a.textContent = "Sign in \u2192";
+      bar.appendChild(t); bar.appendChild(a);
+      $("btnSubmit").disabled = true;
+      return;
+    }
+    var email = session.user.email || "";
+    try{
+      var m = await sb.from("members").select("first_name,last_name").eq("id", session.user.id).maybeSingle();
+      member = m.data || null;
+    }catch(e){}
+    var name = member ? [member.first_name, member.last_name].filter(Boolean).join(" ") : "";
+    bar.innerHTML = "";
+    var who = document.createElement("span");
+    who.appendChild(document.createTextNode("Signed in as "));
+    var b = document.createElement("b"); b.textContent = name || email; who.appendChild(b);
+    bar.appendChild(who);
+    if(name && !(state.chair || "").trim()){ state.chair = name; $("chair").value = name; persistDraft(); }
+    if(email && !$("reporterEmail").value){ $("reporterEmail").value = email; safeSet(LS_EMAIL, email); }
+    try{
+      var mt = await sb.from("committee_report_meetings").select("meeting_date,due_date")
+        .eq("is_open", true).order("meeting_date");
+      meetings = (mt.data || []);
+    }catch(e){ meetings = []; }
+    renderMeetingPicker();
+  }
 
   /* ---------- boot ---------- */
   (function boot(){
     var saved = safeGet(LS_DRAFT);
     if(saved){ try{ state = Object.assign(blank(), JSON.parse(saved)); }catch(e){} }
+    if(!Array.isArray(state.attachments)) state.attachments = [];
+    document.querySelectorAll(".recipient-select").forEach(fillRecipients);
+    setupCommittee();
+    $("reporterEmail").value = safeGet(LS_EMAIL) || "";
     writeForm();
     loadLib();
     renderLib();
     render();
+    renderAtt();
+    syncCommitteeUI();
+    connect();
     setTimeout(fitStage, 300); // once webfonts settle
   })();
 })();
