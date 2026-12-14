@@ -1,6 +1,8 @@
 /* ============================================================
    DLA portal header — one file for every portal page.
    Edit this file to change the header on all pages at once.
+   Style: the light "topbar" header (white bar, chapter name,
+   motto with a crimson rule, crimson Portal button, cream breadcrumb).
 
    Use: put this as the FIRST thing inside <body>:
 
@@ -11,8 +13,8 @@
      data-crumbs  Extra breadcrumb steps before the page, "Label|/url;Label|/url"
                   e.g. data-crumbs="Admin|/portal/admin.html"
      data-back    Where the Portal button goes (default /portal/dashboard.html)
-     data-width   Content width in px, to line up with the page (default 1100)
 
+   The chapter name links to the home page (dlakappa.org).
    It also adds the chapter favicon if the page doesn't have one.
    ============================================================ */
 (function () {
@@ -33,41 +35,47 @@
     document.head.appendChild(ic);
   }
 
-  // ── Header font (Cinzel), once ──
-  if (!document.querySelector('link[data-dlaph-font]')) {
+  // ── Header fonts, once ──
+  if (!document.querySelector("link[data-dlaph-font]")) {
     var f = document.createElement("link");
     f.rel = "stylesheet"; f.setAttribute("data-dlaph-font", "");
-    f.href = "https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&display=swap";
+    f.href = "https://fonts.googleapis.com/css2?family=Oswald:wght@500&family=Poppins:wght@700&family=Source+Sans+3:wght@400;600&display=swap";
     document.head.appendChild(f);
   }
 
   // ── Styles: every class starts with dlaph- so page CSS can't clash ──
-  var width = parseInt(d.width, 10) || 1100;
   if (!document.getElementById("dlaph-style")) {
+    var light = "--dlaph-crimson:#70110C;--dlaph-crimson-lift:#8E1912;--dlaph-gold:#D4AA35;--dlaph-gold-lift:#f0d060;" +
+      "--dlaph-surface:#FFFFFF;--dlaph-surface-2:#FBF8F2;--dlaph-ink:#1E1613;--dlaph-ink-2:#5D4F49;--dlaph-rule:#DFD5C6;--dlaph-rule-soft:#EDE6DA;";
+    var dark = "--dlaph-crimson:#D1584E;--dlaph-crimson-lift:#E8776C;--dlaph-gold:#E0BA55;--dlaph-gold-lift:#f0d060;" +
+      "--dlaph-surface:#1F1815;--dlaph-surface-2:#261E1A;--dlaph-ink:#F4EDE3;--dlaph-ink-2:#B4A296;--dlaph-rule:#3B2E28;--dlaph-rule-soft:#2E2320;";
     var st = document.createElement("style");
     st.id = "dlaph-style";
     st.textContent =
-      ".dlaph{--dlaph-w:" + width + "px;font-family:'Source Sans 3','Segoe UI',Arial,sans-serif;line-height:1.4;}" +
+      ".dlaph{" + light + "font-family:'Source Sans 3','Segoe UI',Helvetica,Arial,sans-serif;line-height:1.5;color:var(--dlaph-ink);}" +
+      "@media (prefers-color-scheme:dark){:root:not([data-theme=\"light\"]) .dlaph{" + dark + "}}" +
+      ":root[data-theme=\"dark\"] .dlaph{" + dark + "}" +
       ".dlaph *{box-sizing:border-box;}" +
-      ".dlaph-band{background:linear-gradient(135deg,#70110c 0%,#2a0604 100%);color:#f2ebd7;padding:0 24px;box-shadow:0 3px 16px rgba(0,0,0,.35);}" +
-      ".dlaph-inner{max-width:var(--dlaph-w);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;}" +
-      ".dlaph-band .dlaph-inner{padding:16px 0;}" +
-      ".dlaph-brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit;min-width:0;}" +
-      ".dlaph-brand img{width:46px;height:auto;flex-shrink:0;}" +
-      ".dlaph-chapter{font-family:Cinzel,Georgia,serif;font-weight:700;font-size:17px;letter-spacing:.05em;text-transform:uppercase;color:#c69a3f;margin:0;line-height:1.2;}" +
-      ".dlaph-frat{font-size:12.5px;color:rgba(242,235,215,.75);margin:3px 0 0;letter-spacing:.03em;}" +
-      ".dlaph-motto{font-style:italic;font-size:11.5px;color:#c69a3f;opacity:.9;margin:4px 0 0;}" +
-      ".dlaph-portal{display:inline-flex;align-items:center;gap:6px;flex-shrink:0;padding:7px 14px;border:1px solid rgba(198,154,63,.55);border-radius:3px;" +
-        "color:#c69a3f;text-decoration:none;font-family:Cinzel,Georgia,serif;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;transition:background .15s;}" +
-      ".dlaph-portal:hover{background:rgba(255,255,255,.08);}" +
-      ".dlaph-portal:focus-visible{outline:2px solid #c69a3f;outline-offset:2px;}" +
-      ".dlaph-crumbs{background:#2a0604;padding:0 24px;font-size:12.5px;color:rgba(242,235,215,.65);}" +
-      ".dlaph-crumbs .dlaph-inner{padding:7px 0;justify-content:flex-start;gap:6px;}" +
-      ".dlaph-crumbs a{color:#c69a3f;text-decoration:none;}" +
+      ".dlaph p,.dlaph h1{margin:0;}" +
+      ".dlaph-top{border-bottom:1px solid var(--dlaph-rule);background:var(--dlaph-surface);padding:16px 24px 14px;" +
+        "display:flex;flex-wrap:wrap;gap:16px 28px;align-items:flex-end;justify-content:space-between;}" +
+      ".dlaph-brand{display:block;text-decoration:none;color:inherit;}" +
+      ".dlaph-brand:hover .dlaph-title{color:var(--dlaph-crimson);}" +
+      ".dlaph-title{font-family:Poppins,'Segoe UI',Arial,sans-serif;font-weight:700;font-size:18px;letter-spacing:-.01em;line-height:1.2;color:var(--dlaph-ink);transition:color .15s;}" +
+      ".dlaph-sub{color:var(--dlaph-ink-2);font-size:13px;margin-top:2px !important;}" +
+      ".dlaph-motto{font-family:Oswald,Arial,sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.18em;font-size:11px;" +
+        "color:var(--dlaph-crimson);border-left:2px solid var(--dlaph-crimson);padding-left:10px;margin-top:4px !important;}" +
+      ".dlaph-portal{display:inline-flex;align-items:center;gap:6px;padding:5px 14px 5px 10px;background:var(--dlaph-crimson);" +
+        "border:1px solid transparent;color:var(--dlaph-gold);font-family:Oswald,Arial,sans-serif;font-size:11px;font-weight:500;" +
+        "text-transform:uppercase;letter-spacing:.18em;text-decoration:none;border-radius:2px;transition:background .15s,color .15s;flex-shrink:0;}" +
+      ".dlaph-portal:hover{background:var(--dlaph-crimson-lift);color:var(--dlaph-gold-lift);}" +
+      ".dlaph a:focus-visible{outline:2px solid var(--dlaph-crimson);outline-offset:2px;border-radius:2px;}" +
+      ".dlaph-crumbs{padding:8px 24px;border-bottom:1px solid var(--dlaph-rule-soft);background:var(--dlaph-surface-2);" +
+        "font-size:12px;color:var(--dlaph-ink-2);display:flex;align-items:center;gap:6px;flex-wrap:wrap;}" +
+      ".dlaph-crumbs a{color:var(--dlaph-crimson);text-decoration:none;}" +
       ".dlaph-crumbs a:hover{text-decoration:underline;}" +
       ".dlaph-crumbs .dlaph-sep{opacity:.5;}" +
-      ".dlaph-crumbs [aria-current]{color:#f2ebd7;}" +
-      "@media (max-width:560px){.dlaph-band,.dlaph-crumbs{padding:0 14px;}.dlaph-chapter{font-size:14px;}.dlaph-brand img{width:38px;}.dlaph-motto{display:none;}}" +
+      "@media (max-width:480px){.dlaph-top,.dlaph-crumbs{padding-left:16px;padding-right:16px;}.dlaph-motto{letter-spacing:.12em;}}" +
       "@media print{.dlaph{display:none;}}";
     document.head.appendChild(st);
   }
@@ -87,16 +95,17 @@
   var back = d.back || "/portal/dashboard.html";
   var html =
     '<div class="dlaph">' +
-      '<header class="dlaph-band"><div class="dlaph-inner">' +
+      '<header class="dlaph-top">' +
         '<a class="dlaph-brand" href="/" aria-label="Denton-Lewisville Alumni Chapter home page">' +
-          '<img src="/portal/assets/dla-logo-small.png" alt="" width="46" height="48">' +
-          '<span><p class="dlaph-chapter">Denton-Lewisville (TX) Alumni Chapter</p>' +
-          '<p class="dlaph-frat">Kappa Alpha Psi Fraternity, Inc.</p>' +
-          '<p class="dlaph-motto">&ldquo;Achievement in Every Field of Human Endeavor&rdquo;</p></span>' +
+          '<p class="dlaph-title">Denton-Lewisville (TX) Alumni Chapter</p>' +
+          '<p class="dlaph-sub">Kappa Alpha Psi Fraternity, Inc.</p>' +
+          '<p class="dlaph-motto">Achievement in Every Field of Human Endeavor</p>' +
         "</a>" +
-        '<a class="dlaph-portal" href="' + esc(back) + '"><span aria-hidden="true">&larr;</span> Portal</a>' +
-      "</div></header>" +
-      '<nav class="dlaph-crumbs" aria-label="Breadcrumb"><div class="dlaph-inner">' + trail + "</div></nav>" +
+        '<a class="dlaph-portal" href="' + esc(back) + '">' +
+          '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M9 11L5 7l4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+          "Portal</a>" +
+      "</header>" +
+      '<nav class="dlaph-crumbs" aria-label="Breadcrumb">' + trail + "</nav>" +
     "</div>";
 
   me.insertAdjacentHTML("beforebegin", html);
