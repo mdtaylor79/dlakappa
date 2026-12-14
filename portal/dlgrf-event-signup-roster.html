@@ -25,15 +25,11 @@
     body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
 
     /* ── Header ── */
-    .banner {
-      background: linear-gradient(135deg, var(--crimson) 0%, var(--crimson-dark) 100%);
-      color: #fff; padding: 1.25rem 2rem;
-      box-shadow: 0 3px 16px rgba(0,0,0,.4);
-    }
-    .banner-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-    .banner-left h1 { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; letter-spacing: .08em; color: var(--cream); line-height: 1; }
-    .banner-left p { font-size: .75rem; color: rgba(242,235,215,.65); margin-top: .2rem; letter-spacing: .04em; }
-    .banner-badge { background: var(--gold); color: var(--crimson-dark); font-family: 'Bebas Neue', sans-serif; font-size: .85rem; letter-spacing: .1em; padding: .35rem 1rem; border-radius: 20px; }
+    .banner { background: #fff; color: var(--text); padding: .85rem 2rem; border-bottom: 1px solid var(--border); }
+    .banner-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .banner-left h1 { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; letter-spacing: .08em; color: var(--crimson); line-height: 1; }
+    .banner-left p { font-size: .75rem; color: var(--text-muted); margin-top: .2rem; letter-spacing: .04em; }
+    .banner-badge { background: var(--crimson); color: var(--gold); font-family: 'Bebas Neue', sans-serif; font-size: .85rem; letter-spacing: .1em; padding: .3rem 1rem; border-radius: 20px; }
 
     /* ── Top bar ── */
     .topbar { background: var(--surface); border-bottom: 1px solid var(--border); padding: .85rem 2rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem; }
@@ -169,6 +165,7 @@
 <body>
 
 <!-- ── Banner ── -->
+<script src="/assets/js/portal-header.js" data-page="Event Sign Up Roster" data-crumbs="Admin|/portal/admin.html"></script>
 <header class="banner">
   <div class="banner-inner">
     <div class="banner-left">
