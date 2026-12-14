@@ -88,7 +88,7 @@
   var html =
     '<div class="dlaph">' +
       '<header class="dlaph-band"><div class="dlaph-inner">' +
-        '<a class="dlaph-brand" href="/portal/dashboard.html">' +
+        '<a class="dlaph-brand" href="/" aria-label="Denton-Lewisville Alumni Chapter home page">' +
           '<img src="/portal/assets/dla-logo-small.png" alt="" width="46" height="48">' +
           '<span><p class="dlaph-chapter">Denton-Lewisville (TX) Alumni Chapter</p>' +
           '<p class="dlaph-frat">Kappa Alpha Psi Fraternity, Inc.</p>' +

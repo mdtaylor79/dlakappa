@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex,nofollow">
+  <title>My Training Records — Denton-Lewisville Alumni Chapter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600&family=Poppins:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+  <style>
+    :root {
+      --crimson:#70110C; --gold:#D4AA35; --ground:#F4F0E8; --surface:#FFFFFF; --surface-2:#FBF8F2;
+      --ink:#1E1613; --ink-2:#5D4F49; --rule:#DFD5C6; --rule-soft:#EDE6DA;
+      --ok:#1E6B2A; --ok-bg:#E6F3E8; --warn:#8A5A00; --warn-bg:#FBF1DC; --bad:#9B1C13; --bad-bg:#FBEAE8;
+      --shadow:0 1px 2px rgba(30,22,19,.06), 0 12px 30px -18px rgba(30,22,19,.35);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --crimson:#D1584E; --gold:#E0BA55; --ground:#15100E; --surface:#1F1815; --surface-2:#261E1A;
+        --ink:#F4EDE3; --ink-2:#B4A296; --rule:#3B2E28; --rule-soft:#2E2320;
+        --ok:#9BD3A2; --ok-bg:#16301A; --warn:#E9C27A; --warn-bg:#352812; --bad:#F2A49B; --bad-bg:#3A1A17; }
+    }
+    *, *::before, *::after { box-sizing:border-box; }
+    body { margin:0; font-family:"Source Sans 3","Segoe UI",Arial,sans-serif; font-size:15px; line-height:1.5;
+      background:var(--ground); color:var(--ink); min-height:100vh; display:flex; flex-direction:column; }
+    .page-bar { background:var(--surface); border-bottom:1px solid var(--rule); padding:12px 24px; }
+    .page-bar .inner { max-width:1100px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+    .page-bar h1 { margin:0; font:700 17px/1.2 Poppins,Arial,sans-serif; }
+    .page-bar a { color:var(--crimson); font-weight:600; font-size:14px; }
+    main { flex:1; padding:24px 16px 48px; }
+    .shell { max-width:1100px; margin:0 auto; display:flex; flex-direction:column; gap:20px; }
+    .stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+    @media (max-width:640px) { .stats { grid-template-columns:1fr; } }
+    .stat { background:var(--surface); border:1px solid var(--rule); border-radius:4px; box-shadow:var(--shadow); padding:14px 16px; }
+    .stat .num { font:700 26px/1 Poppins,Arial,sans-serif; color:var(--crimson); }
+    .stat .lbl { margin-top:6px; font-family:Oswald,Arial,sans-serif; text-transform:uppercase; letter-spacing:.12em; font-size:11px; color:var(--ink-2); }
+    .panel { background:var(--surface); border:1px solid var(--rule); border-radius:4px; box-shadow:var(--shadow); overflow:hidden; }
+    .panel-head { padding:12px 18px; background:var(--crimson); display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+    .panel-head h2 { margin:0; font-family:Oswald,Arial,sans-serif; font-weight:500; font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--gold); }
+    .panel-head span { font-size:12px; color:rgba(255,248,238,.75); }
+    .panel-note { padding:10px 18px 0; color:var(--ink-2); font-size:13.5px; margin:0; }
+    .scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; }
+    table { width:100%; border-collapse:collapse; min-width:560px; }
+    th { text-align:left; font-family:Oswald,Arial,sans-serif; font-weight:500; text-transform:uppercase; letter-spacing:.1em; font-size:11px;
+      color:var(--ink-2); padding:10px 14px; border-bottom:1px solid var(--rule); }
+    td { padding:10px 14px; border-bottom:1px solid var(--rule-soft); font-size:14px; vertical-align:top; }
+    tr:last-child td { border-bottom:none; }
+    .badge { display:inline-block; padding:2px 10px; border-radius:999px; font-size:12px; font-weight:700; white-space:nowrap; }
+    .badge.ok { background:var(--ok-bg); color:var(--ok); } .badge.warn { background:var(--warn-bg); color:var(--warn); }
+    .badge.bad { background:var(--bad-bg); color:var(--bad); }
+    .empty { padding:22px 18px; color:var(--ink-2); }
+    .empty a { color:var(--crimson); font-weight:600; }
+    .error { padding:14px 18px; background:var(--bad-bg); color:var(--bad); font-weight:600; }
+    .muted { color:var(--ink-2); font-size:12.5px; }
+    footer { background:var(--surface); border-top:1px solid var(--rule); color:var(--ink-2); text-align:center;
+      font-family:Oswald,Arial,sans-serif; font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; padding:14px 24px; }
+  </style>
+</head>
+<body>
+<script src="/assets/js/portal-header.js" data-page="My Training Records"></script>
+
+<div class="page-bar"><div class="inner">
+  <h1>My Training Records</h1>
+  <a href="/portal/training.html">Browse courses &rarr;</a>
+</div></div>
+
+<main><div class="shell">
+  <div class="stats">
+    <div class="stat"><div class="num" id="stComplete">—</div><div class="lbl">Completed</div></div>
+    <div class="stat"><div class="num" id="stOpen">—</div><div class="lbl">Pending or expired</div></div>
+    <div class="stat"><div class="num" id="stCourses">—</div><div class="lbl">Online courses passed</div></div>
+  </div>
+
+  <section class="panel" aria-labelledby="recHead">
+    <div class="panel-head"><h2 id="recHead">Chapter training records</h2><span>Logged and verified by chapter officers</span></div>
+    <div id="records" class="empty">Loading&hellip;</div>
+  </section>
+
+  <section class="panel" aria-labelledby="crsHead">
+    <div class="panel-head"><h2 id="crsHead">Online course results</h2><span>From courses taken in the portal</span></div>
+    <div id="courses" class="empty">Loading&hellip;</div>
+  </section>
+</div></main>
+
+<footer>&copy; 2026&ndash;2027 Denton-Lewisville (TX) Alumni Chapter &mdash; Kappa Alpha Psi Fraternity, Inc.</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/supabase-client.js"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { var d = document.createElement("div"); d.textContent = s == null ? "" : String(s); return d.innerHTML; }
+  function fmtDate(v) {
+    if (!v) return "—";
+    var d = new Date(String(v).length <= 10 ? v + "T12:00:00" : v);
+    return isNaN(d) ? esc(v) : d.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+  }
+  function statusBadge(s) {
+    var k = String(s || "").toLowerCase();
+    var cls = k === "complete" || k === "completed" ? "ok" : (k === "expired" ? "bad" : "warn");
+    return '<span class="badge ' + cls + '">' + esc(s || "Pending") + "</span>";
+  }
+  function table(head, rows) {
+    return '<div class="scroll"><table><thead><tr>' + head.map(function (h) { return "<th>" + h + "</th>"; }).join("") +
+      "</tr></thead><tbody>" + rows.join("") + "</tbody></table></div>";
+  }
+
+  (async function () {
+    var sb;
+    try { sb = dlaSupabase; } catch (e) { $("records").outerHTML = '<div class="error">The portal could not load. Refresh the page.</div>'; return; }
+    var s = await sb.auth.getSession();
+    var session = s.data && s.data.session;
+    if (!session) { window.location.href = "/portal/login.html"; return; }
+    var user = session.user;
+
+    // Chapter-logged records: the database only returns this brother's own rows
+    var r = await sb.from("member_training").select("training_name,completed_date,status,verified_by,notes")
+      .eq("member_id", user.id).order("completed_date", { ascending: false, nullsFirst: false });
+    if (r.error) {
+      $("records").outerHTML = '<div class="error">Couldn\'t load your training records: ' + esc(r.error.message) + "</div>";
+    } else {
+      var recs = r.data || [];
+      var done = recs.filter(function (x) { return /^complete/i.test(x.status || ""); }).length;
+      $("stComplete").textContent = done;
+      $("stOpen").textContent = recs.length - done;
+      $("records").outerHTML = recs.length
+        ? table(["Training", "Completed", "Status", "Verified by"], recs.map(function (x) {
+            return "<tr><td>" + esc(x.training_name) + (x.notes ? '<div class="muted">' + esc(x.notes) + "</div>" : "") + "</td><td>" +
+              fmtDate(x.completed_date) + "</td><td>" + statusBadge(x.status) + "</td><td>" + esc(x.verified_by || "—") + "</td></tr>";
+          }))
+        : '<div class="empty">No chapter training records yet. Records appear here after an officer logs a session you attended.</div>';
+    }
+
+    // Online course results are matched by the email you signed in with
+    var c = await sb.from("training_completions").select("course_name,score,passed,certificate_number,completed_at")
+      .ilike("member_email", user.email || "").order("completed_at", { ascending: false, nullsFirst: false });
+    if (c.error) {
+      $("courses").outerHTML = '<div class="error">Couldn\'t load your course results: ' + esc(c.error.message) + "</div>";
+      $("stCourses").textContent = "—";
+    } else {
+      var crs = c.data || [];
+      $("stCourses").textContent = crs.filter(function (x) { return x.passed; }).length;
+      $("courses").outerHTML = crs.length
+        ? table(["Course", "Completed", "Score", "Result", "Certificate"], crs.map(function (x) {
+            return "<tr><td>" + esc(x.course_name) + "</td><td>" + fmtDate(x.completed_at) + "</td><td>" +
+              (x.score == null ? "—" : esc(x.score) + "%") + "</td><td>" +
+              (x.passed ? '<span class="badge ok">Passed</span>' : '<span class="badge warn">Not passed</span>') + "</td><td>" +
+              esc(x.certificate_number || "—") + "</td></tr>";
+          }))
+        : '<div class="empty">No online courses completed yet. <a href="/portal/training.html">Browse the training courses</a> to get started.</div>';
+    }
+  })();
+})();
+</script>
+</body>
+</html>
