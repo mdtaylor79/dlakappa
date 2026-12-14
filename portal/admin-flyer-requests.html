@@ -376,7 +376,7 @@ function applyFilters() {
 async function updateStatus(id, newStatus) {
   const { error } = await sb.from('flyer_requests').update({ status: newStatus }).eq('id', id);
   if (!error) {
-    const row = allRows.find(r => r.id === id);
+    const row = allRows.find(r => String(r.id) === String(id));
     if (row) row.status = newStatus;
     updateAnalytics(allRows);
     applyFilters();
@@ -392,7 +392,7 @@ function chipHtml(arr) {
 }
 
 function openModal(id) {
-  const r = allRows.find(r => r.id === id);
+  const r = allRows.find(r => String(r.id) === String(id)); // ids are numbers; onclick passes text
   if (!r) return;
   document.getElementById('modalTitle').textContent = r.event_name + ' — ' + (r.committee || '');
 
