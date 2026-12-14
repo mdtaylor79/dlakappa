@@ -2122,14 +2122,22 @@
 
   var _ourWrite = false; // flag so tbody MutationObserver knows we wrote it
 
-  // Direct REST helpers — no JS client library needed
+  // Direct REST helpers. Requests carry the signed-in admin's login, so the
+  // database's admin-only rules decide what this tab may read and change.
   var _SB_URL  = 'https://eithccduveikejdhvnmq.supabase.co';
   var _SB_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVpdGhjY2R1dmVpa2VqZGh2bm1xIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQyODU4MDYsImV4cCI6MjA5OTg2MTgwNn0.fuqE-f5TjxvN1xuxfJqstnlvVF22VdKkwRLdsGMQcoQ';
+
+  async function _authHeaders(extra) {
+    var s = await dlaSupabase.auth.getSession();
+    var token = s && s.data && s.data.session && s.data.session.access_token;
+    if (!token) throw new Error('Your session has expired. Sign in again.');
+    return Object.assign({ 'apikey': _SB_ANON, 'Authorization': 'Bearer ' + token }, extra || {});
+  }
 
   async function _sbGet(table, params) {
     var qs = Object.entries(params || {}).map(function(kv){ return kv[0]+'='+encodeURIComponent(kv[1]); }).join('&');
     var url = _SB_URL + '/rest/v1/' + table + (qs ? '?' + qs : '');
-    var res = await fetch(url, { headers: { 'apikey': _SB_ANON, 'Authorization': 'Bearer ' + _SB_ANON, 'Accept': 'application/json' } });
+    var res = await fetch(url, { headers: await _authHeaders({ 'Accept': 'application/json' }) });
     if (!res.ok) throw new Error(res.status + ' ' + await res.text());
     return res.json();
   }
@@ -2138,17 +2146,20 @@
     var url = _SB_URL + '/rest/v1/' + table + '?id=eq.' + encodeURIComponent(id);
     var res = await fetch(url, {
       method: 'PATCH',
-      headers: { 'apikey': _SB_ANON, 'Authorization': 'Bearer ' + _SB_ANON, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+      headers: await _authHeaders({ 'Content-Type': 'application/json', 'Prefer': 'return=representation' }),
       body: JSON.stringify(body)
     });
     if (!res.ok) throw new Error(res.status + ' ' + await res.text());
+    // A row the rules don't let you change comes back empty instead of an error
+    var rows = await res.json();
+    if (!rows.length) throw new Error('Not saved: your account is not allowed to change this member.');
   }
 
   async function _sbPost(table, body) {
     var url = _SB_URL + '/rest/v1/' + table;
     var res = await fetch(url, {
       method: 'POST',
-      headers: { 'apikey': _SB_ANON, 'Authorization': 'Bearer ' + _SB_ANON, 'Content-Type': 'application/json', 'Prefer': 'return=representation' },
+      headers: await _authHeaders({ 'Content-Type': 'application/json', 'Prefer': 'return=representation' }),
       body: JSON.stringify(body)
     });
     if (!res.ok) throw new Error(res.status + ' ' + await res.text());
@@ -2159,9 +2170,11 @@
     var url = _SB_URL + '/rest/v1/' + table + '?id=eq.' + encodeURIComponent(id);
     var res = await fetch(url, {
       method: 'DELETE',
-      headers: { 'apikey': _SB_ANON, 'Authorization': 'Bearer ' + _SB_ANON, 'Prefer': 'return=minimal' }
+      headers: await _authHeaders({ 'Prefer': 'return=representation' })
     });
     if (!res.ok) throw new Error(res.status + ' ' + await res.text());
+    var rows = await res.json();
+    if (!rows.length) throw new Error('Not deleted: your account is not allowed to remove this member.');
   }
 
   function _render(rows) {
