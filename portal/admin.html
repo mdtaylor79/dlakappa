@@ -114,10 +114,10 @@
         <button class="admin-tab-btn" data-panel="panel-community-service">Community Service</button>
         <button class="admin-tab-btn" data-panel="panel-volunteer">Volunteer (DLGRF)</button>
         <button class="admin-tab-btn" data-panel="panel-event-roster">Event Signup Roster</button>
+        <button class="admin-tab-btn" data-panel="panel-committee-reports">Committee Reports</button>
       </div>
       <div class="admin-tools-links" style="display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.75rem 0 1rem;font-size:.85rem;">
         <span style="font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.7rem;color:#888;">Other admin pages</span>
-        <a href="/portal/admin-committee-reports.html" style="padding:.35rem .8rem;border:1px solid #ddd;border-radius:4px;text-decoration:none;color:#70110c;font-weight:600;">Committee Reports &rarr;</a>
         <a href="/portal/admin-flyer-requests.html" style="padding:.35rem .8rem;border:1px solid #ddd;border-radius:4px;text-decoration:none;color:#70110c;font-weight:600;">Flyer Requests &rarr;</a>
       </div>
       <!-- ============ EVENTS PANEL ============ -->
@@ -158,6 +158,17 @@
             <div id="admin-events-list"><p class="empty-state">Loading…</p></div>
           </div>
         </div>
+      </div>
+
+      <!-- ============ COMMITTEE REPORTS PANEL ============ -->
+      <!-- Embeds /portal/admin-committee-reports.html so the tab and the full page stay one tracker -->
+      <div class="admin-panel" id="panel-committee-reports">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;margin-bottom:.6rem;">
+          <h3 style="margin:0;">Committee Reports</h3>
+          <a href="/portal/admin-committee-reports.html" target="_blank" rel="noopener" style="font-size:.82rem;font-weight:600;color:#70110c;">Open full page &#8599;</a>
+        </div>
+        <iframe id="committee-reports-frame" title="Committee Reports tracker"
+          style="display:block;width:100%;height:calc(100vh - 140px);min-height:720px;border:1px solid #e4dbd0;border-radius:6px;background:#f4efe7;"></iframe>
       </div>
 
       <!-- ============ MEMBERS PANEL ============ -->
@@ -2424,6 +2435,21 @@
       }
     }).observe(tbody, { childList: true });
   }
+})();
+</script>
+<script>
+/* ── Committee Reports tab: load the tracker the first time the tab opens ── */
+(function() {
+  var panel = document.getElementById('panel-committee-reports');
+  var frame = document.getElementById('committee-reports-frame');
+  if (!panel || !frame) return;
+  function load() {
+    if (panel.classList.contains('active') && !frame.getAttribute('src')) {
+      frame.setAttribute('src', '/portal/admin-committee-reports.html?embed=1');
+    }
+  }
+  new MutationObserver(load).observe(panel, { attributes: true, attributeFilter: ['class'] });
+  load();
 })();
 </script>
 <script>

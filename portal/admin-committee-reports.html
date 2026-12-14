@@ -89,6 +89,10 @@ tr.missing td{color:var(--ink-2)}
 .files li{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:14px;padding:6px 10px;border:1px solid var(--rule-soft);border-radius:3px}
 .err{color:var(--bad);font-size:13px;margin-top:10px}
 #gate{max-width:520px;margin:60px auto;text-align:center;color:var(--ink-2)}
+/* Embedded in the admin panel's Committee Reports tab */
+body.embed .topbar{display:none}
+body.embed main{padding-top:14px}
+body.embed #gate{margin-top:30px}
 </style>
 </head>
 <body>
@@ -180,6 +184,10 @@ tr.missing td{color:var(--ink-2)}
   var DR = window.DLAReports, sb = dlaSupabase;
   var $ = function(id){ return document.getElementById(id); };
   var meetings = [], reports = [], current = "", imgsPromise = null;
+  var EMBED = /(^|[?&])embed=1(&|$)/.test(location.search) && window.top !== window;
+  if (EMBED) document.body.classList.add("embed");
+  // Leaving the page (sign-in, no access) moves the whole admin window, not just the tab
+  function go(url){ try{ (EMBED ? window.top : window).location.href = url; }catch(e){ window.location.href = url; } }
 
   function toast(msg){
     var t = $("toast"); t.textContent = msg; t.classList.add("show");
@@ -215,9 +223,9 @@ tr.missing td{color:var(--ink-2)}
   (async function gate(){
     var s = await sb.auth.getSession();
     var session = s.data && s.data.session;
-    if(!session){ window.location.href = "/portal/login.html"; return; }
+    if(!session){ go("/portal/login.html"); return; }
     var m = await sb.from("members").select("is_admin").eq("id", session.user.id).maybeSingle();
-    if(!m.data || !m.data.is_admin){ window.location.href = "/portal/dashboard.html"; return; }
+    if(!m.data || !m.data.is_admin){ go("/portal/dashboard.html"); return; }
     $("gate").hidden = true; $("app").hidden = false;
     await loadMeetings();
     pickDefaultMeeting();
