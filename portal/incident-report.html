@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <link rel="icon" href="/favicon.png" type="image/png">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
@@ -253,27 +254,7 @@
 </head>
 <body>
 
-<header class="topbar">
-  <div class="brandline">
-    <div>
-      <h1>Denton-Lewisville (TX) Alumni Chapter</h1>
-      <p class="sub">Kappa Alpha Psi Fraternity, Inc.</p>
-      <p class="motto">Achievement in Every Field of Human Endeavor</p>
-    </div>
-  </div>
-  <a href="/portal/dashboard.html" class="portal-link">
-    <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M9 11L5 7l4-4" stroke="#D4AA35" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    Portal
-  </a>
-</header>
-
-<nav class="breadcrumb">
-  <a href="/portal/dashboard.html">Home</a>
-  <span class="sep">›</span>
-  <a href="/portal/dashboard.html">Portal</a>
-  <span class="sep">›</span>
-  Incident Report
-</nav>
+<script src="/assets/js/portal-header.js" data-page="Incident Report"></script>
 
 <div class="page-bar">
   <h2>Incident Report</h2>
@@ -435,7 +416,7 @@
   try {
     const { data: { session } } = await dlaSupabase.auth.getSession();
     const user = session?.user;
-    if (!user) return;
+    if (!user) { window.location.href = '/portal/login.html'; return; }
     const today = new Date().toISOString().split('T')[0];
     document.getElementById('reportDate').value = today;
     document.getElementById('signedDate').value = today;
@@ -446,7 +427,7 @@
       document.getElementById('reporterName').value = meta.full_name;
     } else {
       const { data: member } = await dlaSupabase
-        .from('members').select('first_name,last_name').eq('email', email).maybeSingle();
+        .from('members').select('first_name,last_name').eq('id', user.id).maybeSingle();
       if (member) {
         document.getElementById('reporterName').value =
           [member.first_name, member.last_name].filter(Boolean).join(' ');
@@ -485,23 +466,53 @@ document.getElementById('incidentForm').addEventListener('submit', async (e) => 
   msg.className = 'status-msg';
   msg.style.display = 'none';
 
+  const { data: { session } } = await dlaSupabase.auth.getSession();
+  if (!session) {
+    msg.textContent = 'Your session has expired. Sign in again, then resubmit.';
+    msg.className = 'status-msg error';
+    msg.style.display = 'block';
+    btn.disabled = false;
+    btn.textContent = 'Submit Report →';
+    return;
+  }
+
+  // Only the columns public.incident_reports actually has
   const payload = {
-    reporter_name:    document.getElementById('reporterName').value.trim() || null,
-    reporter_email:   document.getElementById('reporterEmail').value.trim() || null,
+    reporter_id:      session.user.id,
     reporter_phone:   document.getElementById('reporterPhone').value.trim() || null,
-    report_date:      document.getElementById('reportDate').value || null,
     category:         document.getElementById('category').value || null,
     incident_date:    document.getElementById('incidentDate').value || null,
     location:         document.getElementById('location').value.trim() || null,
     involved_members: document.getElementById('involvedMembers').value.trim() || null,
     description:      document.getElementById('description').value.trim() || null,
     signature:        document.getElementById('signature').value.trim() || null,
-    signed_date:      document.getElementById('signedDate').value || null,
-    fiscal_year:      '2026-2027',
-    notification_email: 'board@dlakappa.org'
+    signed_date:      document.getElementById('signedDate').value || null
   };
 
   const { error } = await dlaSupabase.from('incident_reports').insert([payload]);
+
+  // Notify the Polemarch, Vice Polemarch and KOR. The report is already saved,
+  // so an email problem doesn't undo the submission.
+  let emailOk = true;
+  if (!error) {
+    try {
+      const { error: fnErr } = await dlaSupabase.functions.invoke('send-incident-report-email', {
+        body: {
+          reporterName:    document.getElementById('reporterName').value.trim() || null,
+          reporterEmail:   document.getElementById('reporterEmail').value.trim() || null,
+          reporterPhone:   payload.reporter_phone,
+          category:        payload.category,
+          incidentDate:    payload.incident_date,
+          location:        payload.location,
+          description:     payload.description,
+          involvedMembers: payload.involved_members,
+          signature:       payload.signature,
+          signedDate:      payload.signed_date
+        }
+      });
+      if (fnErr) emailOk = false;
+    } catch (_) { emailOk = false; }
+  }
 
   if (error) {
     msg.textContent = 'Submission failed: ' + (error.message || 'Please try again.');
@@ -513,6 +524,12 @@ document.getElementById('incidentForm').addEventListener('submit', async (e) => 
   }
 
   document.getElementById('incidentForm').style.display = 'none';
+  if (!emailOk) {
+    const note = document.createElement('p');
+    note.textContent = 'Your report was saved, but the notification email did not go out. Please let the Polemarch or KOR know you submitted a report.';
+    note.style.cssText = 'color:#9B1C13;font-weight:600;margin-top:10px;';
+    document.getElementById('successScreen').appendChild(note);
+  }
   document.getElementById('successScreen').classList.add('show');
   window.scrollTo({ top: 0, behavior: 'smooth' });
 });
