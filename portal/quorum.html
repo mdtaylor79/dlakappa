@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Quorum Check — Denton-Lewisville Alumni Chapter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Oswald:wght@500;600&family=Poppins:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+  <style>
+    :root {
+      --crimson:#70110C; --gold:#D4AA35; --ground:#F4F0E8; --surface:#FFFFFF; --surface-2:#FBF8F2;
+      --ink:#1E1613; --ink-2:#5D4F49; --rule:#DFD5C6; --rule-soft:#EDE6DA;
+      --ok:#1E6B2A; --ok-bg:#E6F3E8; --warn:#8A5A00; --warn-bg:#FBF1DC; --bad:#9B1C13; --bad-bg:#FBEAE8;
+      --shadow:0 1px 2px rgba(30,22,19,.06), 0 12px 30px -18px rgba(30,22,19,.35);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --crimson:#D1584E; --gold:#E0BA55; --ground:#15100E; --surface:#1F1815; --surface-2:#261E1A;
+        --ink:#F4EDE3; --ink-2:#B4A296; --rule:#3B2E28; --rule-soft:#2E2320;
+        --ok:#9BD3A2; --ok-bg:#16301A; --warn:#E9C27A; --warn-bg:#352812; --bad:#F2A49B; --bad-bg:#3A1A17; }
+    }
+    *, *::before, *::after { box-sizing:border-box; }
+    body { margin:0; font-family:"Source Sans 3","Segoe UI",Arial,sans-serif; font-size:15px; line-height:1.5;
+      background:var(--ground); color:var(--ink); min-height:100vh; display:flex; flex-direction:column; }
+    .page-bar { background:var(--surface); border-bottom:1px solid var(--rule); padding:12px 24px; }
+    .page-bar .inner { max-width:1000px; margin:0 auto; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+    .page-bar h1 { margin:0; font:700 17px/1.2 Poppins,Arial,sans-serif; }
+    .page-bar a { color:var(--crimson); font-weight:600; font-size:14px; }
+    main { flex:1; padding:24px 16px 48px; }
+    .shell { max-width:1000px; margin:0 auto; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:20px; align-items:start; }
+    @media (max-width:780px) { .shell { grid-template-columns:1fr; } }
+    .panel { background:var(--surface); border:1px solid var(--rule); border-radius:4px; box-shadow:var(--shadow); overflow:hidden; }
+    .panel-head { padding:12px 18px; background:var(--crimson); }
+    .panel-head h2 { margin:0; font-family:'Cinzel','Trajan Pro',Georgia,serif; font-weight:700; font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); }
+    .panel-body { padding:18px; display:flex; flex-direction:column; gap:18px; }
+    .field label { display:block; font-weight:700; font-size:14px; }
+    .field .hint { color:var(--ink-2); font-size:13px; margin:2px 0 8px; }
+    .counter { display:flex; align-items:stretch; gap:8px; }
+    .counter input { flex:1; min-width:0; font:700 24px/1 Poppins,Arial,sans-serif; text-align:center; color:var(--ink);
+      background:var(--surface-2); border:1px solid var(--rule); border-radius:4px; padding:10px 8px; }
+    .counter input:focus { outline:2px solid var(--gold); outline-offset:1px; }
+    .counter button { width:52px; font:700 22px/1 Poppins,Arial,sans-serif; color:var(--crimson); background:var(--surface);
+      border:1px solid var(--rule); border-radius:4px; cursor:pointer; }
+    .counter button:hover { border-color:var(--crimson); }
+    .counter button:active { background:var(--surface-2); }
+    .rule-note { margin:0; font-size:13px; color:var(--ink-2); border-top:1px solid var(--rule-soft); padding-top:12px; }
+    .status { padding:18px; text-align:center; border-bottom:1px solid var(--rule); }
+    .status .big { font:700 26px/1.15 Poppins,Arial,sans-serif; }
+    .status .sub { margin-top:6px; font-size:14px; }
+    .status.ok { background:var(--ok-bg); color:var(--ok); }
+    .status.bad { background:var(--bad-bg); color:var(--bad); }
+    .status.warn { background:var(--warn-bg); color:var(--warn); }
+    .math { width:100%; border-collapse:collapse; }
+    .math td { padding:10px 18px; border-bottom:1px solid var(--rule-soft); font-size:14.5px; }
+    .math td:last-child { text-align:right; font:700 18px/1 Poppins,Arial,sans-serif; white-space:nowrap; }
+    .math tr.key td { background:var(--surface-2); }
+    .math tr.key td:first-child { font-weight:700; }
+    .math tr.key td:last-child { color:var(--crimson); }
+    .math .op { color:var(--ink-2); font-weight:600; margin-right:6px; }
+    .bar { margin:14px 18px 4px; height:12px; background:var(--rule-soft); border-radius:999px; position:relative; overflow:hidden; }
+    .bar span { display:block; height:100%; background:var(--crimson); border-radius:999px; transition:width .2s; }
+    .bar-legend { display:flex; justify-content:space-between; margin:0 18px 14px; font-size:12px; color:var(--ink-2); }
+    .actions { display:flex; gap:8px; flex-wrap:wrap; padding:0 18px 18px; }
+    .btn { font:600 14px/1 "Source Sans 3",Arial,sans-serif; padding:10px 14px; border-radius:4px; cursor:pointer;
+      border:1px solid var(--crimson); background:var(--crimson); color:#fff; }
+    .btn.ghost { background:transparent; color:var(--crimson); }
+    .copied { font-size:13px; color:var(--ok); align-self:center; }
+    .stamp { padding:0 18px 16px; font-size:12.5px; color:var(--ink-2); margin:0; }
+    footer { background:var(--surface); border-top:1px solid var(--rule); color:var(--ink-2); text-align:center;
+      font-family:Oswald,Arial,sans-serif; font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; padding:14px 24px; }
+  </style>
+</head>
+<body>
+<script src="/assets/js/portal-header.js" data-page="Quorum Check"></script>
+
+<div class="page-bar"><div class="inner">
+  <h1>Quorum Check</h1>
+  <a href="/portal/dashboard.html">&larr; Back to dashboard</a>
+</div></div>
+
+<main><div class="shell">
+  <section class="panel" aria-labelledby="inHead">
+    <div class="panel-head"><h2 id="inHead">Enter the counts</h2></div>
+    <div class="panel-body">
+      <div class="field">
+        <label for="total">Total chapter membership</label>
+        <p class="hint">Members on the chapter roll. Quorum is figured from this number.</p>
+        <div class="counter">
+          <button type="button" data-step="total:-1" aria-label="Subtract one member">&minus;</button>
+          <input id="total" type="number" inputmode="numeric" min="0" step="1" value="63">
+          <button type="button" data-step="total:1" aria-label="Add one member">+</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="room">Everyone in the room</label>
+        <p class="hint">Total headcount, members and non-members together. Tap + as people walk in.</p>
+        <div class="counter">
+          <button type="button" data-step="room:-1" aria-label="Subtract one person">&minus;</button>
+          <input id="room" type="number" inputmode="numeric" min="0" step="1" value="0">
+          <button type="button" data-step="room:1" aria-label="Add one person">+</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="guests">Non-members in the room</label>
+        <p class="hint">Guests, spouses, candidates, presenters and anyone else who is not a chapter member.</p>
+        <div class="counter">
+          <button type="button" data-step="guests:-1" aria-label="Subtract one non-member">&minus;</button>
+          <input id="guests" type="number" inputmode="numeric" min="0" step="1" value="0">
+          <button type="button" data-step="guests:1" aria-label="Add one non-member">+</button>
+        </div>
+      </div>
+      <p class="rule-note"><strong>Chapter bylaws:</strong> quorum is one-third (1/3) of the total membership. When one-third is not a whole number, it is rounded up to the next whole member.</p>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="outHead" aria-live="polite">
+    <div class="panel-head"><h2 id="outHead">Quorum result</h2></div>
+    <div id="status" class="status warn"><div class="big" id="bigMsg">Enter the counts</div><div class="sub" id="subMsg"></div></div>
+    <table class="math">
+      <tr><td>Everyone in the room</td><td id="oRoom">0</td></tr>
+      <tr><td><span class="op">&minus;</span>Non-members</td><td id="oGuests">0</td></tr>
+      <tr class="key"><td>Members in the meeting</td><td id="oMembers">0</td></tr>
+      <tr><td>Total chapter membership</td><td id="oTotal">0</td></tr>
+      <tr class="key"><td>Required quorum (1/3)</td><td id="oReq">0</td></tr>
+      <tr><td>Membership present</td><td id="oPct">0%</td></tr>
+    </table>
+    <div class="bar" aria-hidden="true"><span id="bar" style="width:0"></span></div>
+    <div class="bar-legend"><span id="legL">0 present</span><span id="legR">0 needed</span></div>
+    <div class="actions">
+      <button type="button" class="btn" id="copyBtn">Copy line for the minutes</button>
+      <button type="button" class="btn ghost" id="resetBtn">Reset room counts</button>
+      <span class="copied" id="copied" hidden>Copied</span>
+    </div>
+    <p class="stamp" id="stamp"></p>
+  </section>
+</div></main>
+
+<footer>&copy; 2026&ndash;2027 Denton-Lewisville (TX) Alumni Chapter &mdash; Kappa Alpha Psi Fraternity, Inc.</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/supabase-client.js"></script>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var KEY = "dla-quorum-v1";
+  var inputs = { total: $("total"), room: $("room"), guests: $("guests") };
+
+  // Members only: send anyone not signed in to the login page
+  (async function () {
+    try {
+      var s = await dlaSupabase.auth.getSession();
+      if (!(s.data && s.data.session)) window.location.href = "/portal/login.html";
+    } catch (e) { /* leave the calculator usable if the check itself fails */ }
+  })();
+
+  function num(el) { var n = Math.floor(Number(el.value)); return isFinite(n) && n > 0 ? n : 0; }
+
+  // Remember the counts on this device so a refresh mid-meeting doesn't lose them
+  try {
+    var saved = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (saved) Object.keys(inputs).forEach(function (k) { if (saved[k] != null) inputs[k].value = saved[k]; });
+  } catch (e) {}
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify({ total: num(inputs.total), room: num(inputs.room), guests: num(inputs.guests) })); } catch (e) {}
+  }
+
+  var line = "";
+  function render() {
+    var total = num(inputs.total), room = num(inputs.room), guests = num(inputs.guests);
+    var members = Math.max(room - guests, 0);
+    var req = Math.ceil(total / 3);
+    var pct = total ? Math.round(members / total * 100) : 0;
+
+    $("oRoom").textContent = room; $("oGuests").textContent = guests; $("oMembers").textContent = members;
+    $("oTotal").textContent = total; $("oReq").textContent = req; $("oPct").textContent = pct + "%";
+    $("bar").style.width = (req ? Math.min(members / req, 1) * 100 : 0) + "%";
+    $("legL").textContent = members + " present";
+    $("legR").textContent = req + " needed";
+
+    var st = $("status"), big = $("bigMsg"), sub = $("subMsg");
+    if (!total) {
+      st.className = "status warn"; big.textContent = "Enter the total membership"; sub.textContent = "Quorum is figured from the number of members on the roll."; line = "";
+    } else if (guests > room) {
+      st.className = "status warn"; big.textContent = "Check the counts";
+      sub.textContent = "There are more non-members (" + guests + ") than people in the room (" + room + ")."; line = "";
+    } else if (members > total) {
+      st.className = "status warn"; big.textContent = "Check the counts";
+      sub.textContent = "More members are in the room (" + members + ") than are on the roll (" + total + ")."; line = "";
+    } else if (members >= req) {
+      st.className = "status ok"; big.textContent = "Quorum met";
+      sub.textContent = members + " members present; " + req + " required" + (members > req ? " (" + (members - req) + " above quorum)." : ".");
+      line = "Quorum: Established, with " + members + " of the Chapter's " + total + " members present (" + req + " required).";
+    } else {
+      var need = req - members;
+      st.className = "status bad"; big.textContent = "No quorum yet";
+      sub.textContent = need + " more member" + (need === 1 ? "" : "s") + " needed (" + members + " of " + req + ").";
+      line = "Quorum: Not established, with " + members + " of the Chapter's " + total + " members present (" + req + " required).";
+    }
+    $("copyBtn").disabled = !line;
+    $("stamp").textContent = "Last updated " + new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+    save();
+  }
+
+  Object.keys(inputs).forEach(function (k) { inputs[k].addEventListener("input", render); });
+  document.querySelectorAll("[data-step]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var parts = b.getAttribute("data-step").split(":"), el = inputs[parts[0]];
+      el.value = Math.max(num(el) + Number(parts[1]), 0);
+      render();
+    });
+  });
+  $("resetBtn").addEventListener("click", function () {
+    if (!window.confirm("Set the room and non-member counts back to 0? The total membership stays.")) return;
+    inputs.room.value = 0; inputs.guests.value = 0; render();
+  });
+  $("copyBtn").addEventListener("click", function () {
+    if (!line) return;
+    var done = function () { var c = $("copied"); c.hidden = false; setTimeout(function () { c.hidden = true; }, 1800); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(line).then(done, function () { window.prompt("Copy this line:", line); });
+    else window.prompt("Copy this line:", line);
+  });
+  render();
+})();
+</script>
+</body>
+</html>
