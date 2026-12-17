@@ -1317,3 +1317,23 @@ footer .legal a:hover{color:#daa70f;}
 .skip-link:focus { left:8px; outline:2px solid #D4AA35; outline-offset:2px; }
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible { outline:2px solid #D4AA35; outline-offset:2px; }
 [tabindex="-1"]:focus { outline:none; }
+
+
+/* ── SUB-NAV: no scrollbar; tabs center and wrap on wide screens ─────────── */
+.sub-nav .wrap{justify-content:center;flex-wrap:wrap;overflow:visible;scrollbar-width:none;max-width:1240px;}
+@media(min-width:761px){.sub-nav a{padding:.7rem .75rem;letter-spacing:.06em;}}
+.sub-nav .wrap::-webkit-scrollbar{display:none;}
+@media(max-width:760px){
+  .sub-nav .wrap{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:0 1rem;
+    -webkit-mask-image:linear-gradient(to right,#000 88%,transparent);mask-image:linear-gradient(to right,#000 88%,transparent);}
+}
+
+/* ── FOOTER: three balanced, centered columns ─────────────────────────────── */
+footer .cols{grid-template-columns:repeat(3,minmax(0,1fr));justify-items:center;text-align:center;gap:48px;}
+footer .cols > div{width:100%;max-width:340px;}
+footer .links-col ul{padding:0;list-style:none;}
+footer .brand-col .crest{margin-left:auto;margin-right:auto;}
+footer .brand-col .social{justify-content:center;}
+footer .contact .portal-btn{margin-left:auto;margin-right:auto;}
+footer .legal{justify-content:center;text-align:center;gap:6px 16px;}
+@media(max-width:860px){footer .cols{grid-template-columns:1fr;gap:36px;}}

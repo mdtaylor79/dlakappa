@@ -79,6 +79,42 @@ a.chapter-card:hover,a.chapter-card:focus-visible{border-left-color:#70110c;box-
 .chapter-site{font-size:.82rem;color:#70110c;word-break:break-all;}
 .chapter-card.no-link .chapter-site{color:#8a7a72;}
 </style>
+<!-- CHAPTER APP -->
+<section aria-labelledby="app-title" style="background:#fff;padding:56px 0 72px;overflow:hidden;border-top:1px solid #e8e0d4;">
+  <div style="max-width:1200px;margin:0 auto;padding:0 2rem;display:flex;flex-direction:column;align-items:center;gap:2.5rem;">
+    <div style="text-align:center;max-width:640px;"><div style="font-size:.65rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#c69a3f;margin-bottom:.6rem;">Chapter Mobile App</div><h2 id="app-title" style="font-family:'Cinzel',serif;color:#70110c;font-size:clamp(1.5rem,3vw,2.1rem);margin:0 0 .6rem;">The DLA Kappas App</h2><p style="color:#5d4f49;line-height:1.7;margin:0;">Chapter updates, resources and announcements on your phone. Watch the walkthrough, then download the app.</p></div>
+
+    <!-- App image + video side by side -->
+    <div class="app-video-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;width:100%;max-width:1100px;align-items:center;">
+
+      <!-- App image -->
+      <a href="https://dlakappas.flipsideapps.com/" target="_blank" rel="noopener" style="display:block;width:100%;">
+        <img loading="lazy" decoding="async" src="/img/chapter_app.webp" alt="Denton-Lewisville Kappas Chapter App" style="width:100%;height:auto;display:block;border-radius:10px;box-shadow:0 16px 48px rgba(42,6,4,.15);">
+      </a>
+
+      <!-- YouTube video -->
+      <div style="border-radius:10px;overflow:hidden;box-shadow:0 16px 48px rgba(42,6,4,.15);line-height:0;">
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/LO3DDZnmeiw?si=Fj4anj6xSXV-VvMQ" title="DLA Kappas Chapter Mobile App walkthrough (YouTube)" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen style="width:100%;height:auto;aspect-ratio:560/315;display:block;"></iframe>
+      </div>
+
+    </div>
+
+    <!-- Download button -->
+    <a href="https://dlakappas.flipsideapps.com/" target="_blank" rel="noopener"
+       style="display:inline-flex;align-items:center;gap:.65rem;font-family:'Cinzel',serif;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:1rem 2.75rem;background:#70110c;color:#f2ebd7;text-decoration:none;transition:background .2s;border-radius:2px;"
+       onmouseover="this.style.background='#5a0e09';"
+       onmouseout="this.style.background='#70110c';">
+      Download Today
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </a>
+
+  </div>
+</section>
+<style>
+@media(max-width:700px){
+  .app-video-grid { grid-template-columns: 1fr !important; }
+}
+</style>
 <noscript><div style="background:#2a0604;color:#f2ebd7;padding:1rem;text-align:center;font:.85rem Arial,sans-serif;line-height:1.8;">Kappa Alpha Psi Fraternity, Inc. forbids hazing in any form. Report it: <a href="tel:18886684293" style="color:#fff;">1-888-NOT-HAZE</a> &middot; <a href="/docs/kapsi-membership-intake-policy.pdf" style="color:#fff;">Anti-Hazing Policy (PDF)</a><br><a href="/area-chapters.html" style="color:#fff;">Area Chapters</a> &middot; <a href="/resources.html" style="color:#fff;">Resources</a> &middot; <a href="/privacy.html" style="color:#fff;">Privacy Policy</a> &middot; <a href="/terms.html" style="color:#fff;">Terms of Use</a> &middot; <a href="mailto:info@dlakappa.org" style="color:#fff;">info@dlakappa.org</a></div></noscript><div id="site-footer-placeholder"></div>
 <script src="/js/nav.js"></script>
 </body>

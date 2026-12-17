@@ -71,6 +71,20 @@
 .ec-info h3{font-family:'Cinzel',serif;font-size:.9rem;font-weight:700;color:#f2ebd7;margin-bottom:.4rem;}
 .ec-info p{font-size:.82rem;color:rgba(242,235,215,.7);line-height:1.55;margin-bottom:.6rem;}
 .ec-tag{display:inline-block;font-size:.6rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#2a0604;background:#c69a3f;padding:.2rem .5rem;}
+/* Accessibility: readable text on the crimson panel (beats the light-card styles in styles.css) */
+.evt-panel .event-card{background:rgba(255,255,255,.08);border:1px solid rgba(242,235,215,.22);border-left:4px solid #c69a3f;margin:0;}
+.evt-panel .event-card:hover{background:rgba(255,255,255,.13);transform:none;box-shadow:none;}
+.evt-panel .event-card .ec-date .ecday{color:#e3bd5f;font-size:1.6rem;}
+.evt-panel .event-card .ec-date .ecmon{color:#f2ebd7;}
+.evt-panel .event-card .ec-divider{background:rgba(242,235,215,.3);}
+.evt-panel .event-card .ec-info h3{color:#fff;font-size:1rem;}
+.evt-panel .event-card .ec-info p{color:#f2ebd7;font-size:.9rem;}
+.evt-panel .event-card .ec-tag{color:#2a0604;background:#e3bd5f;border:0;}
+.mb-mon{color:#f2ebd7;}
+.mb-count{color:#f2ebd7;background:rgba(242,235,215,.2);}
+.evt-year-tab{color:#f2ebd7;border-color:rgba(242,235,215,.45);}
+.evt-panel-count{color:#f2ebd7;}
+.month-btn:focus-visible,.evt-year-tab:focus-visible,.cal-nav-btn:focus-visible{outline:2px solid #e3bd5f;outline-offset:-2px;}
 @media(max-width:720px){
   .evt-browser{grid-template-columns:1fr;}
   .evt-months{padding:1rem 0;}
@@ -103,9 +117,9 @@
           </div>
           <div class="cal-wrap" style="background:#fff;border:1px solid #e0d8cc;border-radius:2px;overflow:hidden;">
             <div class="cal-header" style="background:#2a0604;display:flex;align-items:center;justify-content:space-between;padding:.75rem 1.25rem;">
-              <button class="cal-nav-btn" id="calPrev" style="background:none;border:none;color:#f2ebd7;font-size:1.2rem;cursor:pointer;padding:.25rem .5rem;">&#8592;</button>
+              <button type="button" class="cal-nav-btn" id="calPrev" aria-label="Previous month" style="background:none;border:none;color:#f2ebd7;font-size:1.2rem;cursor:pointer;padding:.25rem .5rem;">&#8592;</button>
               <h3 id="calTitle" style="font-family:'Cinzel',serif;font-size:1rem;color:#f2ebd7;margin:0;letter-spacing:.06em;">Month Year</h3>
-              <button class="cal-nav-btn" id="calNext" style="background:none;border:none;color:#f2ebd7;font-size:1.2rem;cursor:pointer;padding:.25rem .5rem;">&#8594;</button>
+              <button type="button" class="cal-nav-btn" id="calNext" aria-label="Next month" style="background:none;border:none;color:#f2ebd7;font-size:1.2rem;cursor:pointer;padding:.25rem .5rem;">&#8594;</button>
             </div>
             <div class="cal-weekdays" style="display:grid;grid-template-columns:repeat(7,1fr);background:#f2ebd7;">
               <span style="text-align:center;font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#70110c;padding:.5rem 0;">Sun</span>
@@ -195,7 +209,7 @@
 
           <!-- LEFT: Month Picker -->
           <div class="evt-months">
-            <div class="evt-year-tab-row">
+            <div class="evt-year-tab-row" role="group" aria-label="Year">
               <button class="evt-year-tab active" onclick="setYear(this,2026)">2026</button>
               <button class="evt-year-tab" onclick="setYear(this,2027)">2027</button>
             </div>
@@ -437,6 +451,14 @@
       </div>
     </div>
   </div>
+<script>
+(function(){
+  var cards=document.getElementById('evtCards'); if(cards){cards.setAttribute('aria-live','polite');}
+  var title=document.getElementById('calTitle'); if(title){title.setAttribute('aria-live','polite');}
+  function sync(){document.querySelectorAll('.evt-year-tab,.month-btn').forEach(function(b){b.setAttribute('aria-pressed',b.classList.contains('active')?'true':'false');});}
+  sync(); new MutationObserver(sync).observe(document.querySelector('.evt-months')||document.body,{subtree:true,attributes:true,attributeFilter:['class']});
+})();
+</script>
 <noscript><div style="background:#2a0604;color:#f2ebd7;padding:1rem;text-align:center;font:.85rem Arial,sans-serif;line-height:1.8;">Kappa Alpha Psi Fraternity, Inc. forbids hazing in any form. Report it: <a href="tel:18886684293" style="color:#fff;">1-888-NOT-HAZE</a> &middot; <a href="/docs/kapsi-membership-intake-policy.pdf" style="color:#fff;">Anti-Hazing Policy (PDF)</a><br><a href="/area-chapters.html" style="color:#fff;">Area Chapters</a> &middot; <a href="/resources.html" style="color:#fff;">Resources</a> &middot; <a href="/privacy.html" style="color:#fff;">Privacy Policy</a> &middot; <a href="/terms.html" style="color:#fff;">Terms of Use</a> &middot; <a href="mailto:info@dlakappa.org" style="color:#fff;">info@dlakappa.org</a></div></noscript><div id="site-footer-placeholder"></div>
 <script src="/js/nav.js"></script>
 <script>
