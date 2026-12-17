@@ -529,6 +529,21 @@
       .hero-actions { gap: .4rem; }
       .btn-info { display: none; }
     }
+      /* Featured YouTube video */
+    .hero-video-placeholder.has-thumb .hero-placeholder-icon { display:none; }
+    .vcard-img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+    .vcard.has-video { cursor:pointer; }
+    .yt-modal { position:fixed; inset:0; z-index:10000; background:rgba(0,0,0,.86); display:flex; align-items:center; justify-content:center; padding:20px; }
+    .yt-modal[hidden] { display:none; }
+    .yt-box { width:min(1000px,100%); }
+    .yt-head { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:10px; color:#f2ebd7; }
+    .yt-title { font-weight:600; font-size:15px; }
+    .yt-close { background:none; border:1px solid rgba(242,235,215,.4); color:#f2ebd7; border-radius:50%; width:36px; height:36px; font-size:16px; cursor:pointer; flex-shrink:0; }
+    .yt-close:hover, .yt-close:focus-visible { background:#c69a3f; color:#0d0101; border-color:#c69a3f; }
+    .yt-frame { position:relative; aspect-ratio:16/9; background:#000; border-radius:6px; overflow:hidden; }
+    .yt-frame iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+    .yt-ext { display:inline-block; margin-top:10px; color:#c69a3f; font-size:13px; text-decoration:none; }
+    .yt-ext:hover { text-decoration:underline; }
   </style>
 </head>
 <body>
@@ -580,16 +595,16 @@
   <div class="hero-overlay-left"></div>
   <div class="hero-overlay-bottom"></div>
   <div class="hero-content">
-    <div class="hero-badge">Featured Event</div>
-    <h1 class="hero-title">2026 Founders Day Celebration</h1>
-    <p class="hero-desc">Relive the brotherhood, the tributes, and the moments from our annual Founders Day gathering honoring the legacy of Kappa Alpha Psi.</p>
+    <div class="hero-badge">Featured Video</div>
+    <h1 class="hero-title">How to Get Rich Doing What Nobody Else Wants to Do</h1>
+    <p class="hero-desc">Our featured video for brothers. Press Play to watch it right here.</p>
     <div class="hero-meta">
-      <span class="hero-year">2026</span>
-      <span class="hero-duration">1h 24m</span>
-      <span class="hero-tag">Chapter Event</span>
+      <span class="hero-year">YouTube</span>
+      <span class="hero-duration">Watch now</span>
+      <span class="hero-tag">Featured</span>
     </div>
     <div class="hero-actions">
-      <button class="btn-play">
+      <button class="btn-play" id="heroPlay" type="button">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="#0d0101"><polygon points="5 3 19 12 5 21 5 3"/></svg>
         Play
       </button>
@@ -604,6 +619,7 @@
     <div class="hero-dot" onclick="setSlide(1)"></div>
     <div class="hero-dot" onclick="setSlide(2)"></div>
     <div class="hero-dot" onclick="setSlide(3)"></div>
+    <div class="hero-dot" onclick="setSlide(4)"></div>
   </div>
 </section>
 
@@ -699,6 +715,7 @@ window.addEventListener('scroll', () => {
 
 // ── Hero slide data
 const heroSlides = [
+  { badge: 'Featured Video', title: 'How to Get Rich Doing What Nobody Else Wants to Do', desc: 'Our featured video for brothers. Press Play to watch it right here.', year: 'YouTube', dur: 'Watch now', tag: 'Featured', yt: 'fJzqZWPwoyU' },
   { badge: 'Featured Event', title: '2026 Founders Day Celebration', desc: 'Relive the brotherhood, the tributes, and the moments from our annual Founders Day gathering honoring the legacy of Kappa Alpha Psi.', year: '2026', dur: '1h 24m', tag: 'Chapter Event' },
   { badge: 'Brotherhood', title: 'Annual Golf Classic 2026', desc: 'A day of fellowship on the greens — highlights from the DLA annual charity golf tournament raising funds for Guide Right programs.', year: '2026', dur: '42m', tag: 'Fundraiser' },
   { badge: 'Community', title: 'AT&T Stadium Volunteer Kickoff', desc: 'See how our brothers and volunteers prepared for another successful season of DLGRF events at AT&T Stadium.', year: '2025', dur: '28m', tag: 'Guide Right' },
@@ -714,15 +731,23 @@ function setSlide(i) {
   document.querySelector('.hero-duration').textContent = s.dur;
   document.querySelector('.hero-tag').textContent = s.tag;
   document.querySelectorAll('.hero-dot').forEach((d,j) => d.classList.toggle('active', j===i));
+  const ph = document.querySelector('.hero-video-placeholder');
+  if (ph) {
+    ph.style.backgroundImage = s.yt ? `linear-gradient(rgba(13,1,1,.15),rgba(13,1,1,.15)), url(https://i.ytimg.com/vi/${s.yt}/hqdefault.jpg)` : '';
+    ph.style.backgroundSize = 'cover'; ph.style.backgroundPosition = 'center';
+    ph.classList.toggle('has-thumb', !!s.yt);
+  }
+  slideIdx = i;
 }
 
 // Auto-rotate hero
 let slideIdx = 0;
-setInterval(() => { slideIdx = (slideIdx+1) % heroSlides.length; setSlide(slideIdx); }, 6000);
+setSlide(0);   // the featured video stays on top; brothers can use the dots to see the others
 
 // ── Video card data
 const rowData = {
   row1: [
+    { title: 'How to Get Rich Doing What Nobody Else Wants to Do', meta: 'YouTube · Featured', tag: 'Featured', yt: 'fJzqZWPwoyU' },
     { title: 'Chapter Meeting Recap — June 2026', meta: '2026 · 18m', tag: 'Meeting' },
     { title: 'Mardi Gras Scholarship Ball', meta: '2026 · 1h 12m', tag: 'Gala' },
     { title: 'Spring Social Mixer', meta: '2026 · 34m', tag: 'Social' },
@@ -758,9 +783,10 @@ const rowData = {
 
 function makeCard(item, idx) {
   return `
-  <div class="vcard" tabindex="0">
+  <div class="vcard${item.yt ? ' has-video' : ''}" tabindex="0"${item.yt ? ` data-yt="${item.yt}" data-title="${item.title}" role="button" aria-label="Play ${item.title}"` : ''}>
     <div class="vcard-thumb">
-      <div class="vcard-placeholder">
+      ${item.yt ? `<img class="vcard-img" src="https://i.ytimg.com/vi/${item.yt}/mqdefault.jpg" alt="" loading="lazy">` : ''}
+      <div class="vcard-placeholder"${item.yt ? ' style="display:none"' : ''}>
         <div class="vcard-ph-icon">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="rgba(198,154,63,.7)"><polygon points="5 3 19 12 5 21 5 3"/></svg>
         </div>
@@ -813,6 +839,27 @@ function toggleSearch() {
   if (o.classList.contains('open')) document.getElementById('searchInput').focus();
 }
 document.addEventListener('keydown', e => { if (e.key === 'Escape') document.getElementById('searchOverlay').classList.remove('open'); });
+// ── Video player (YouTube, privacy-enhanced mode)
+const playerEl = document.createElement('div');
+playerEl.className = 'yt-modal'; playerEl.setAttribute('role','dialog'); playerEl.setAttribute('aria-modal','true'); playerEl.hidden = true;
+playerEl.innerHTML = '<div class="yt-box"><div class="yt-head"><span class="yt-title"></span><button type="button" class="yt-close" aria-label="Close video">✕</button></div><div class="yt-frame"></div><a class="yt-ext" target="_blank" rel="noopener">Open on YouTube ↗</a></div>';
+document.body.appendChild(playerEl);
+function openVideo(id, title) {
+  if (!/^[A-Za-z0-9_-]{6,20}$/.test(id)) return;
+  playerEl.querySelector('.yt-title').textContent = title || 'Video';
+  playerEl.querySelector('.yt-frame').innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0" title="' + (title || 'Video').replace(/"/g,'&quot;') + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+  playerEl.querySelector('.yt-ext').href = 'https://www.youtube.com/watch?v=' + id;
+  playerEl.hidden = false; document.body.style.overflow = 'hidden';
+  playerEl.querySelector('.yt-close').focus();
+}
+function closeVideo() {
+  playerEl.hidden = true; playerEl.querySelector('.yt-frame').innerHTML = ''; document.body.style.overflow = '';
+}
+playerEl.addEventListener('click', e => { if (e.target === playerEl || e.target.closest('.yt-close')) closeVideo(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !playerEl.hidden) closeVideo(); });
+document.getElementById('heroPlay').addEventListener('click', () => { const s = heroSlides[slideIdx]; if (s && s.yt) openVideo(s.yt, s.title); });
+document.addEventListener('click', e => { const c = e.target.closest('.vcard.has-video'); if (c) openVideo(c.dataset.yt, c.dataset.title); });
+document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('has-video')) { e.preventDefault(); openVideo(e.target.dataset.yt, e.target.dataset.title); } });
 </script>
 
 </body>

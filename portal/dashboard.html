@@ -884,6 +884,7 @@ body { font-family: 'Source Sans 3', sans-serif; background: #f4f2ef; color: #22
   line-height: 1.4;
 }
 .forms-group-label { font-size:.62rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#70110c; margin:1.4rem 0 .6rem; padding-bottom:.35rem; border-bottom:1px solid #efe7dc; }
+.my-subs-card { margin-bottom:.4rem; border-color:#d4aa35; background:#fffaf0; }
 .form-goes { display:block; margin-top:.35rem; font-size:.68rem; font-weight:600; color:#8a6d2f; letter-spacing:.02em; }
 .forms-grid {
   display: grid;
@@ -1895,6 +1896,16 @@ body { font-family: 'Source Sans 3', sans-serif; background: #f4f2ef; color: #22
           </a>
         </div>
 
+        <a class="form-card my-subs-card" href="/portal/my-submissions.html">
+          <div class="form-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#f2ebd7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </div>
+          <div class="form-text">
+            <h4>My Submissions</h4>
+            <p>See every request and form you&rsquo;ve sent and where it stands</p>
+          </div>
+          <div class="form-arrow">→</div>
+        </a>
         <div class="forms-group-label">Money &amp; Purchases</div>
         <div class="forms-grid">
           <a class="form-card" href="/portal/budget-request.html">
@@ -2384,6 +2395,10 @@ body { font-family: 'Source Sans 3', sans-serif; background: #f4f2ef; color: #22
 <script>
 const DASH_SECTIONS = ['dues','polemarch-address','app','training','guidelines','news','documents','assessments','calls','store','shop','video-library','business-directory','account'];
 
+window.addEventListener('load', function () {
+  var id = (location.hash || '').slice(1);
+  if (id && typeof DASH_SECTIONS !== 'undefined' && DASH_SECTIONS.indexOf(id) !== -1) showSection(id, null);
+});
 function showSection(id, clickedLink) {
   var wb = document.getElementById('welcome');
   if (wb) wb.style.display = 'none';
@@ -2982,6 +2997,8 @@ document.addEventListener('DOMContentLoaded', async function() {
   <div class="footer-center">Achievement in Every Field of Human Endeavor®</div>
   <div class="footer-right">
     <div class="footer-links">
+      <a href="/privacy.html">Privacy Policy</a>
+      <a href="/terms.html">Terms of Use</a>
       <a href="mailto:webmaster@dlakappa.org">Contact Us</a>
     </div>
     <div class="footer-social">

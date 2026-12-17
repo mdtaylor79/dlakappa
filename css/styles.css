@@ -1308,3 +1308,6 @@ html, body { overflow-x: hidden; }
 .audience-what{color:#5d4f49;font-size:.88rem;line-height:1.45;}
 @media (max-width:900px){.audience-grid{grid-template-columns:repeat(2,1fr);}}
 @media (max-width:520px){.audience-grid{grid-template-columns:1fr;}.audience{padding:1.8rem 1rem 2rem;}}
+
+footer .legal a{color:rgba(242,235,215,.75);text-decoration:underline;text-underline-offset:2px;}
+footer .legal a:hover{color:#daa70f;}

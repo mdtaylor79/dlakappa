@@ -16,10 +16,7 @@
         <a href="/about/overview.html" data-page="about">About</a>
         <div class="drop">
           <a href="/about/overview.html">Overview</a>
-          <a href="/about/our_founders.html">Our Founders</a>
-          <a href="/about/fraternity.history.html">Fraternity History</a>
-          <a href="/about/province.history.html">Province History</a>
-          <a href="/about/chapter_history.html">Chapter History</a>
+          <a href="/about/chapter_history.html">History</a>
           <a href="/about/chapter_leadership.html">Leadership</a>
           <a href="/about/chapter_committees.html">Committees</a>
           <a href="/area-chapters.html">Area Chapters</a>
@@ -209,7 +206,7 @@
   </div>
   <div class="legal">
     <span>&copy; 2026 Denton-Lewisville (TX) Alumni Chapter of Kappa Alpha Psi Fraternity, Inc.</span>
-    <span>All rights reserved.</span>
+    <span>All rights reserved. &middot; <a href="/privacy.html">Privacy Policy</a> &middot; <a href="/terms.html">Terms of Use</a></span>
   </div>
 </footer>`;
 

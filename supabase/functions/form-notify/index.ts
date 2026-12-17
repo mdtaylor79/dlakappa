@@ -65,7 +65,7 @@ const FORMS: Record<string, Form> = {
   },
   post_event_summaries: {
     title: "Post Event Summary", sender: "DLA Post Event Summary", ref: "DLA-PE",
-    to: ["kor@dlakappa.org"],
+    to: ["report@dlakappa.org", "kor@dlakappa.org"],
     subject: (r) => `[Post Event Summary] ${r.event_title ?? "Event"} — ${r.committee_name ?? ""}`.replace(/ — $/, ""),
   },
   business_directory: {
