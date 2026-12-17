@@ -1337,3 +1337,39 @@ footer .brand-col .social{justify-content:center;}
 footer .contact .portal-btn{margin-left:auto;margin-right:auto;}
 footer .legal{justify-content:center;text-align:center;gap:6px 16px;}
 @media(max-width:860px){footer .cols{grid-template-columns:1fr;gap:36px;}}
+
+/* ── Fold tabs (long pages) ── */
+.fold-tabs{display:flex;flex-direction:column;align-items:center;gap:.7rem;padding:1.4rem 1rem;background:#f2ebd7;border-top:1px solid #e4d9c3;border-bottom:1px solid #e4d9c3}
+.fold-title{font-family:'Cinzel',serif;font-size:.7rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#8a6a2a}
+.fold-tablist{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem;max-width:1100px}
+.fold-tab{font-family:'Cinzel',serif;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#70110c;background:#fff;border:1px solid #d9ccb4;padding:.65rem 1.1rem;min-height:44px;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.fold-tab:hover{border-color:#70110c}
+.fold-tab[aria-selected="true"]{background:#70110c;color:#f2ebd7;border-color:#70110c}
+.fold-tab:focus-visible{outline:3px solid #c69a3f;outline-offset:2px}
+.fold-inline .fold-tabs{background:none;border:0;padding:0;margin:2rem 0 1.75rem;align-items:flex-start}
+.fold-inline .fold-tablist{justify-content:flex-start}
+.fold-panel > .divider-wrap:last-child{display:none}
+@media(max-width:640px){.fold-tablist{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;max-width:100%;scrollbar-width:none;padding-bottom:2px}.fold-tablist::-webkit-scrollbar{display:none}.fold-tab{flex:none}}
+@media print{.fold-tabs{display:none}.fold-panel[hidden]{display:block!important;content-visibility:visible!important}}
+.read-more{margin-top:.25rem}
+.read-more>summary{display:inline-flex;align-items:center;gap:.5rem;cursor:pointer;font-family:'Cinzel',serif;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#70110c;padding:.55rem 0;min-height:44px;list-style:none}
+.read-more>summary::-webkit-details-marker{display:none}
+.read-more>summary::after{content:"+";font-size:1rem;line-height:1}
+.read-more[open]>summary::after{content:"\2212"}
+.read-more>summary:focus-visible{outline:3px solid #c69a3f;outline-offset:2px}
+@media print{.read-more>*{display:block!important}}
+/* Programs rail (homepage) */
+.programs{padding:60px 0}
+.programs .head{margin-bottom:36px}
+.programs .grid.is-rail{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:calc((100% - 48px)/3);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:8px 2px 12px}
+.programs .grid.is-rail::-webkit-scrollbar{display:none}
+.programs .grid.is-rail>.card{scroll-snap-align:start}
+.programs .grid.is-rail:focus-visible{outline:3px solid #c69a3f;outline-offset:4px}
+.rail-nav{display:flex;justify-content:center;gap:.6rem;margin-top:1.25rem}
+.rail-btn{width:44px;height:44px;border:1px solid #70110c;background:#fff;color:#70110c;font-size:1.6rem;line-height:1;cursor:pointer}
+.rail-btn:hover{background:#70110c;color:#f2ebd7}
+.rail-btn:focus-visible{outline:3px solid #c69a3f;outline-offset:2px}
+@media(max-width:980px){.programs .grid.is-rail{grid-auto-columns:calc((100% - 24px)/2)}}
+@media(max-width:600px){.programs .grid.is-rail{grid-auto-columns:85%}}
+.hero{min-height:82vh}
+.polemarch .message .eyebrow{justify-content:flex-start!important;text-align:left!important}

@@ -580,3 +580,84 @@
   // tidio.async = true;
   // document.body.appendChild(tidio);
 })();
+
+// ── Fold: turn long pages into tabs without removing any content ─────────────
+// Markup: <div data-fold [data-fold-title="..."] [data-fold-style="inline"]>
+//   children with data-fold-label="Tab name" start a tab; following unlabeled
+//   siblings join that tab; a child with data-fold-end (and what follows) stays
+//   visible. Without JavaScript everything simply shows in order.
+(function () {
+  function initFolds() {
+    document.querySelectorAll('[data-fold]').forEach(function (box, bi) {
+      if (box.__fold) return; box.__fold = true;
+      var groups = [], cur = null, ended = false;
+      [].slice.call(box.children).forEach(function (k) {
+        if (ended) return;
+        if (k.hasAttribute('data-fold-end')) { ended = true; return; }
+        if (k.hasAttribute('data-fold-label')) { cur = { label: k.getAttribute('data-fold-label'), els: [k] }; groups.push(cur); return; }
+        if (cur) cur.els.push(k);
+      });
+      if (groups.length < 2) return;
+      var base = box.id || ('fold' + bi);
+      var list = document.createElement('div');
+      list.className = 'fold-tabs';
+      var title = box.getAttribute('data-fold-title');
+      var tl = document.createElement('div');
+      tl.setAttribute('role', 'tablist');
+      tl.setAttribute('aria-label', title || 'Sections');
+      tl.className = 'fold-tablist';
+      if (title) { var h = document.createElement('div'); h.className = 'fold-title'; h.textContent = title; list.appendChild(h); }
+      list.appendChild(tl);
+      var tabs = [], panels = [];
+      groups.forEach(function (g, i) {
+        var p = document.createElement('div');
+        p.className = 'fold-panel'; p.id = base + '-panel-' + i; p.setAttribute('role', 'tabpanel');
+        box.insertBefore(p, g.els[0]);
+        g.els.forEach(function (e) { p.appendChild(e); });
+        var t = document.createElement('button');
+        t.type = 'button'; t.className = 'fold-tab'; t.id = base + '-tab-' + i;
+        t.setAttribute('role', 'tab'); t.setAttribute('aria-controls', p.id);
+        t.textContent = g.label;
+        p.setAttribute('aria-labelledby', t.id);
+        tl.appendChild(t); tabs.push(t); panels.push(p);
+      });
+      box.insertBefore(list, panels[0]);
+      if (box.getAttribute('data-fold-style') === 'inline') box.classList.add('fold-inline');
+      box.classList.add('fold-on');
+      function show(i, focus) {
+        tabs.forEach(function (t, j) {
+          var on = j === i;
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+          t.tabIndex = on ? 0 : -1;
+          if (on) panels[j].removeAttribute('hidden'); else panels[j].setAttribute('hidden', 'until-found');
+        });
+        if (focus) tabs[i].focus();
+      }
+      tabs.forEach(function (t, i) {
+        t.addEventListener('click', function () { show(i); });
+        t.addEventListener('keydown', function (e) {
+          var n = tabs.length, j = null;
+          if (e.key === 'ArrowRight') j = (i + 1) % n;
+          else if (e.key === 'ArrowLeft') j = (i - 1 + n) % n;
+          else if (e.key === 'Home') j = 0;
+          else if (e.key === 'End') j = n - 1;
+          if (j !== null) { e.preventDefault(); show(j, true); }
+        });
+      });
+      panels.forEach(function (p, i) { p.addEventListener('beforematch', function () { show(i); }); });
+      function fromHash() {
+        if (!location.hash) return -1;
+        var el = null; try { el = document.querySelector(decodeURIComponent(location.hash)); } catch (e) {}
+        if (!el) return -1;
+        for (var i = 0; i < panels.length; i++) if (panels[i].contains(el)) return i;
+        return -1;
+      }
+      var s = fromHash(); show(s < 0 ? 0 : s);
+      window.addEventListener('hashchange', function () {
+        var k = fromHash();
+        if (k >= 0) { show(k); var el = document.querySelector(decodeURIComponent(location.hash)); if (el) el.scrollIntoView(); }
+      });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initFolds); else initFolds();
+})();
