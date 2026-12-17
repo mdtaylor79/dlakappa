@@ -40,17 +40,22 @@ p{font-size:.9rem;color:rgba(242,235,215,.65);line-height:1.7;margin-bottom:2.5r
     <a href="/events.html" class="btn-outline">Events</a>
     <a href="/programs.html" class="btn-outline">Programs</a>
     <a href="/dla_guide_right.html" class="btn-outline">Guide Right</a>
-    <a href="/contact.html" class="btn-outline">Contact</a>
+    <a href="/membership.html" class="btn-outline">Membership</a>
+<a href="/contact.html" class="btn-outline">Contact</a>
+<a href="/portal/login.html" class="btn-outline" id="portal-link">Member Portal</a>
   </div>
-  <p class="redirect-note">Redirecting to the homepage in <span id="countdown">10</span>s…</p>
+  <p class="redirect-note">Redirecting to the <span id="dest-name">homepage</span> in <span id="countdown">10</span>s…</p>
 </div>
 <script>
-  var n = 10;
+  var inPortal = location.pathname.indexOf('/portal/') === 0;
+var dest = inPortal ? '/portal/dashboard.html' : '/';
+if (inPortal) { document.getElementById('dest-name').textContent = 'Member Portal'; }
+var n = 10;
   var el = document.getElementById('countdown');
   var t = setInterval(function() {
     n--;
     el.textContent = n;
-    if (n <= 0) { clearInterval(t); window.location.replace('/'); }
+    if (n <= 0) { clearInterval(t); window.location.replace(dest); }
   }, 1000);
 </script>
 </body>

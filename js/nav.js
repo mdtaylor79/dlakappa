@@ -22,6 +22,7 @@
           <a href="/about/chapter_history.html">Chapter History</a>
           <a href="/about/chapter_leadership.html">Leadership</a>
           <a href="/about/chapter_committees.html">Committees</a>
+          <a href="/area-chapters.html">Area Chapters</a>
         </div>
       </li>
       <li><a href="/membership.html" data-page="membership">Membership</a></li>
@@ -31,6 +32,8 @@
           <a href="/programs.html">All Programs</a>
           <a href="/volunteering.html">Volunteering &amp; Service</a>
           <a href="/dla_guide_right.html">Guide Right</a>
+          <a href="https://dlaguideright.org/kappa-league" target="_blank" rel="noopener">Kappa League &#8599;</a>
+          <a href="https://dlaguideright.org/#scholarships" target="_blank" rel="noopener">Scholarships &#8599;</a>
         </div>
       </li>
       <li class="has-drop">
@@ -179,28 +182,8 @@
           <li><a href="https://www.kappaalphapsi1911.com/" target="_blank" rel="noopener">Kappa Alpha Psi International Headquarters</a></li>
           <li><a href="https://southwesternprovince1911.org/" target="_blank" rel="noopener">Southwestern Province</a></li>
         </ul>
-        <h5>Alumni Chapters</h5>
         <ul>
-          <li><a href="https://www.agpkappas.com/" target="_blank" rel="noopener">Arlington - Grand Prairie (TX) Alumni Chapter</a></li>
-          <li><a href="https://cganupes.com/" target="_blank" rel="noopener">Commerce - Greenville (TX) Alumni Chapter</a></li>
-          <li><a href="https://www.dallasalumni.org/" target="_blank" rel="noopener">Dallas (TX) Alumni Chapter</a></li>
-          <li><a href="https://www.friscokappas.com/" target="_blank" rel="noopener">Frisco (TX) Alumni Chapter</a></li>
-          <li><a href="https://www.fortworthkappas.com/" target="_blank" rel="noopener">Fort Worth (TX) Alumni Chapter</a></li>
-          <li><a href="https://themacnupes.com/" target="_blank" rel="noopener">Mansfield - Cedar Hill (TX) Alumni Chapter</a></li>
-          <li><a href="https://www.rpakappas.com/" target="_blank" rel="noopener">Richardson - Plano (TX) Alumni Chapter</a></li>
-        </ul>
-      </div>
-      <div class="undergrad-col">
-        <h5>Undergraduate Chapters</h5>
-        <ul>
-          <li><a href="https://www.instagram.com/kx_nupes/" target="_blank" rel="noopener">Alpha Chi Chapter</a></li>
-          <li><a href="https://www.instagram.com/betabeta_nupes/" target="_blank" rel="noopener">Beta Beta Chapter</a></li>
-          <li><a href="https://www.instagram.com/etaphi_nupes/" target="_blank" rel="noopener">Eta Phi Chapter</a></li>
-          <li><a href="https://www.facebook.com/ianupes1977/" target="_blank" rel="noopener">Iota Alpha Chapter</a></li>
-          <li><a href="http://www.kenupes.com/" target="_blank" rel="noopener">Kappa Epsilon Chapter</a></li>
-          <li><a href="https://www.lambdalambdanupes.com/" target="_blank" rel="noopener">Lambda Lambda Chapter</a></li>
-          <li>Nu Beta Chapter</li>
-          <li><a href="https://untnupes.com/" target="_blank" rel="noopener">Zeta Upsilon Chapter</a></li>
+          <li><a href="/area-chapters.html">Area Alumni &amp; Undergraduate Chapters &rarr;</a></li>
         </ul>
       </div>
       <div class="brand-col">
