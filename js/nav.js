@@ -206,7 +206,7 @@
   </div>
   <div class="legal">
     <span>&copy; 2026 Denton-Lewisville (TX) Alumni Chapter of Kappa Alpha Psi Fraternity, Inc.</span>
-    <span>All rights reserved. &middot; <a href="/privacy.html">Privacy Policy</a> &middot; <a href="/terms.html">Terms of Use</a></span>
+    <span>All rights reserved. &middot; <a href="/privacy.html">Privacy Policy</a> &middot; <a href="/terms.html">Terms of Use</a> &middot; <a href="#anti-hazing">Anti-Hazing Policy</a></span>
   </div>
 </footer>`;
 
@@ -216,6 +216,157 @@
   // ── Inject nav ───────────────────────────────────────────────────────────────
   const navHolder = document.getElementById('site-nav-placeholder');
   if (navHolder) navHolder.outerHTML = NAV_HTML;
+
+  // ── Anti-hazing banner + policy pop-up (every public page) ──────────────────
+  (function () {
+    if (document.getElementById('ah-banner')) return;
+    const PDF = '/docs/kapsi-membership-intake-policy.pdf';
+    const css = `
+#ah-banner{background:#70110C;color:#fff;font-family:'Archivo',Arial,sans-serif;font-size:.86rem;line-height:1.4;border-bottom:3px solid #D4AA35;position:relative;z-index:10000}
+#ah-banner .ah-in{max-width:1200px;margin:0 auto;padding:.55rem 3rem .55rem 1.25rem;display:flex;align-items:center;justify-content:center;gap:.4rem 1rem;flex-wrap:wrap;text-align:center}
+#ah-banner strong{color:#F2D27A;letter-spacing:.02em}
+#ah-banner a.ah-tel{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+#ah-banner .ah-open{background:#D4AA35;color:#2a0604;border:0;border-radius:3px;padding:.38rem .85rem;font:700 .8rem/1 'Archivo',Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
+#ah-banner .ah-open:hover{background:#f0d060}
+#ah-banner .ah-x{position:absolute;right:.6rem;top:50%;transform:translateY(-50%);background:none;border:0;color:#fff;opacity:.75;font-size:1.25rem;line-height:1;cursor:pointer;padding:.35rem .5rem}
+#ah-banner .ah-x:hover{opacity:1}
+#ah-modal{position:fixed;inset:0;z-index:100000;display:none;align-items:center;justify-content:center;padding:1rem;background:rgba(20,8,6,.72)}
+#ah-modal.open{display:flex}
+#ah-modal .ah-box{background:#fff;color:#1E1613;max-width:760px;width:100%;max-height:92vh;overflow:auto;border-radius:6px;box-shadow:0 20px 60px rgba(0,0,0,.45);font-family:'Archivo',Arial,sans-serif;font-size:.95rem;line-height:1.6}
+#ah-modal .ah-head{background:#70110C;color:#fff;padding:1.25rem 3.25rem 1.1rem 1.5rem;position:sticky;top:0;border-bottom:3px solid #D4AA35}
+#ah-modal .ah-head p{margin:0;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:#F2D27A;font-weight:700}
+#ah-modal h2{margin:.25rem 0 0;font-family:'Cinzel',Georgia,serif;font-size:1.45rem;line-height:1.25;color:#fff}
+#ah-modal .ah-close{position:absolute;right:.8rem;top:.8rem;background:none;border:0;color:#fff;font-size:1.6rem;line-height:1;cursor:pointer;padding:.25rem .5rem}
+#ah-modal .ah-body{padding:1.25rem 1.5rem 1.5rem}
+#ah-modal .ah-body p{margin:0 0 .75rem}
+#ah-modal h3{font-family:'Cinzel',Georgia,serif;color:#70110C;font-size:1.02rem;margin:1.2rem 0 .4rem}
+#ah-modal ul{margin:.3rem 0 .6rem;padding-left:1.2rem}
+#ah-modal li{margin:.2rem 0}
+#ah-modal .ah-hot{display:flex;gap:1rem;align-items:center;flex-wrap:wrap;background:#FBF1DC;border:1px solid #E9D3A0;border-left:5px solid #D4AA35;border-radius:4px;padding:.9rem 1rem;margin:1rem 0}
+#ah-modal .ah-hot a.ah-num{font:800 1.45rem/1.1 'Archivo',Arial,sans-serif;color:#70110C;text-decoration:none;letter-spacing:.02em}
+#ah-modal .ah-hot span{font-size:.85rem;color:#5D4F49}
+#ah-modal .ah-btns{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.1rem}
+#ah-modal .ah-btn{display:inline-block;padding:.6rem 1rem;border-radius:3px;font-weight:700;font-size:.86rem;text-decoration:none;border:1px solid #70110C}
+#ah-modal .ah-btn.pri{background:#70110C;color:#fff}
+#ah-modal .ah-btn.sec{background:#fff;color:#70110C}
+#ah-modal .ah-flyer{margin-top:1rem;display:none}
+#ah-modal .ah-flyer.show{display:block}
+#ah-modal .ah-flyer img{width:100%;height:auto;border:1px solid #DFD5C6;border-radius:4px}
+#ah-modal .ah-src{margin-top:1.2rem;font-size:.78rem;color:#5D4F49;border-top:1px solid #EDE6DA;padding-top:.7rem}
+@media (max-width:600px){#ah-banner .ah-in{padding-right:2.6rem;font-size:.8rem}#ah-modal .ah-body{padding:1rem}#ah-modal h2{font-size:1.2rem}}
+@media print{#ah-banner,#ah-modal{display:none!important}}`;
+    document.head.insertAdjacentHTML('beforeend', '<style id="ah-style">' + css + '</style>');
+
+    const banner = document.createElement('div');
+    banner.id = 'ah-banner';
+    banner.setAttribute('role', 'region');
+    banner.setAttribute('aria-label', 'Anti-hazing notice');
+    banner.innerHTML =
+      '<div class="ah-in">' +
+        '<span><strong>Kappa Alpha Psi forbids hazing in any form.</strong> See something? Report it: ' +
+        '<a class="ah-tel" href="tel:18886684293">1-888-NOT-HAZE</a></span>' +
+        '<button type="button" class="ah-open" aria-haspopup="dialog" aria-controls="ah-modal">Read our anti-hazing policy</button>' +
+      '</div>' +
+      '<button type="button" class="ah-x" aria-label="Hide this notice">&times;</button>';
+
+    const modal = document.createElement('div');
+    modal.id = 'ah-modal';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-labelledby', 'ah-title');
+    modal.innerHTML =
+      '<div class="ah-box" tabindex="-1">' +
+        '<div class="ah-head"><p>Membership Intake Policy</p>' +
+          '<h2 id="ah-title">Kappa Alpha Psi Fraternity, Inc. Forbids Hazing</h2>' +
+          '<button type="button" class="ah-close" aria-label="Close">&times;</button></div>' +
+        '<div class="ah-body">' +
+          '<p>Kappa Alpha Psi has opposed hazing since its founding at Indiana University on January 5, 1911, and in 1949 declared that hazing in any form is illegal. The Fraternity has outlawed pledging. Its <strong>Membership Orientation and Intake Program (MOIP)</strong> is the only way to become a member.</p>' +
+          '<p>Hazing, horseplay, physical stunts and any unlawful act are never a condition of membership. Anyone who knowingly submits to pledging, or joins an \u201cinterest group,\u201d is barred from membership.</p>' +
+          '<h3>Prohibited acts include</h3>' +
+          '<ul>' +
+            '<li>Meeting with candidates without the chapter advisor or his designee</li>' +
+            '<li>Requiring candidates to drink alcohol or any other liquid, or to eat food</li>' +
+            '<li>Physical or emotional abuse, calisthenics, personal humiliation, or servant duties</li>' +
+            '<li>Shaved heads, painted faces, odd dress, carrying objects, or enforced silence</li>' +
+            '<li>Cutting candidates off from phones, family and friends, or leaving them stranded</li>' +
+            '<li>Interfering with a student\u2019s studies, or any departure from the MOIP</li>' +
+          '</ul>' +
+          '<p>No one who invites or demands that you do any of these things is acting for the Fraternity. Saying yes doesn\u2019t make it allowed: consenting to a prohibited act is itself a violation.</p>' +
+          '<h3>Report it</h3>' +
+          '<div class="ah-hot"><a class="ah-num" href="tel:18886684293">1-888-NOT-HAZE</a>' +
+            '<span>National Anti-Hazing Hotline (888-668-4293). You may stay anonymous. Email reports: <a href="https://www.fraternallaw.com" target="_blank" rel="noopener">fraternallaw.com</a> \u2197</span></div>' +
+          '<ul>' +
+            '<li>Kappa Alpha Psi International Headquarters: <a href="https://www.kappaalphapsi1911.com" target="_blank" rel="noopener">kappaalphapsi1911.com</a> \u2197</li>' +
+            '<li>The Southwestern Province Polemarch: <a href="https://southwesternprovince1911.org" target="_blank" rel="noopener">southwesternprovince1911.org</a> \u2197</li>' +
+            '<li>The college or university\u2019s student affairs office, and local law enforcement</li>' +
+            '<li>If someone is in danger, call <a href="tel:911">911</a> now.</li>' +
+          '</ul>' +
+          '<div class="ah-btns">' +
+            '<a class="ah-btn pri" href="' + PDF + '" target="_blank" rel="noopener">Read the full policy (PDF)</a>' +
+            '<button type="button" class="ah-btn sec ah-show-flyer" aria-expanded="false">View the hotline flyer</button>' +
+          '</div>' +
+          '<div class="ah-flyer"><img src="/img/anti-hazing-hotline.webp" alt="Kappa Alpha Psi flyer: See something? Do something, by reporting it. Call the National Anti-Hazing Hotline at 1-888-NOT-HAZE, operated by Fraternal Law Partners, a division of Manley Burke, LPA. Callers may remain anonymous." loading="lazy" width="1000" height="1200"></div>' +
+          '<p class="ah-src">Source: Kappa Alpha Psi Fraternity, Inc., <em>Membership Intake Policy Statement</em>, and the National Anti-Hazing Hotline flyer. Summarized by the Denton-Lewisville (TX) Alumni Chapter; the full policy governs.</p>' +
+        '</div>' +
+      '</div>';
+
+    let hidden = false;
+    try { hidden = sessionStorage.getItem('ah-hide') === '1'; } catch (e) {}
+    const nav = document.querySelector('.site-nav');
+    if (!hidden) {
+      if (nav) nav.parentNode.insertBefore(banner, nav);
+      else document.body.insertBefore(banner, document.body.firstChild);
+    }
+    document.body.appendChild(modal);
+
+    let lastFocus = null;
+    function open() {
+      lastFocus = document.activeElement;
+      modal.classList.add('open');
+      document.documentElement.style.overflow = 'hidden';
+      modal.querySelector('.ah-close').focus();
+    }
+    function close() {
+      modal.classList.remove('open');
+      document.documentElement.style.overflow = '';
+      if (location.hash === '#anti-hazing') history.replaceState(null, '', location.pathname + location.search);
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+    }
+    banner.querySelector('.ah-open').addEventListener('click', open);
+    banner.querySelector('.ah-x').addEventListener('click', () => {
+      banner.remove();
+      try { sessionStorage.setItem('ah-hide', '1'); } catch (e) {}
+    });
+    modal.querySelector('.ah-close').addEventListener('click', close);
+    modal.addEventListener('click', e => { if (e.target === modal) close(); });
+    const fb = modal.querySelector('.ah-show-flyer');
+    fb.addEventListener('click', () => {
+      const f = modal.querySelector('.ah-flyer');
+      const show = !f.classList.contains('show');
+      f.classList.toggle('show', show);
+      fb.setAttribute('aria-expanded', show ? 'true' : 'false');
+      fb.textContent = show ? 'Hide the hotline flyer' : 'View the hotline flyer';
+      if (show) f.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+    document.addEventListener('keydown', e => {
+      if (!modal.classList.contains('open')) return;
+      if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+      if (e.key === 'Tab') {
+        const f = [...modal.querySelectorAll('a[href],button')].filter(x => x.offsetParent !== null);
+        if (!f.length) return;
+        if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+        else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+      }
+    });
+    // Any link to #anti-hazing (footer, Membership page) opens the pop-up
+    function checkHash() { if (location.hash === '#anti-hazing') open(); }
+    window.addEventListener('hashchange', checkHash);
+    document.addEventListener('click', e => {
+      const a = e.target.closest && e.target.closest('a[href$="#anti-hazing"]');
+      if (a && (a.pathname === location.pathname || a.getAttribute('href') === '#anti-hazing')) { e.preventDefault(); open(); }
+    });
+    checkHash();
+  })();
 
   // ── Skip link: lets keyboard and screen-reader users jump past the menu ──
   (function () {
