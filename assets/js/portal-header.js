@@ -13,6 +13,8 @@
      data-crumbs  Extra breadcrumb steps before the page, "Label|/url;Label|/url"
                   e.g. data-crumbs="Admin|/portal/admin.html"
      data-back    Where the Portal button goes (default /portal/dashboard.html)
+     data-signout Show a "Sign out" link (id="signOutBtn", inside .nav-links) for
+                  pages whose own script signs the member out and adds admin links
 
    The chapter name links to the home page (dlakappa.org).
    It also adds the chapter favicon if the page doesn't have one.
@@ -69,6 +71,12 @@
         "border:1px solid transparent;color:var(--dlaph-gold);font-family:Oswald,Arial,sans-serif;font-size:11px;font-weight:500;" +
         "text-transform:uppercase;letter-spacing:.18em;text-decoration:none;border-radius:2px;transition:background .15s,color .15s;flex-shrink:0;}" +
       ".dlaph-portal:hover{background:var(--dlaph-crimson-lift);color:var(--dlaph-gold-lift);}" +
+      ".dlaph-right{display:flex;align-items:center;gap:16px;flex-wrap:wrap;}" +
+      ".dlaph-links{display:flex;align-items:center;gap:16px;flex-wrap:wrap;}" +
+      ".dlaph .dlaph-links a,.dlaph .dlaph-links button{background:none;border:0;padding:0;cursor:pointer;font:600 13px/1.2 'Source Sans 3',Arial,sans-serif;text-transform:none;letter-spacing:normal;color:var(--dlaph-crimson);text-decoration:none;}" +
+      ".dlaph .dlaph-links a:hover,.dlaph .dlaph-links button:hover{text-decoration:underline;}" +
+      ".dlaph .dlaph-links .signout{color:var(--dlaph-ink-2);}" +
+      ".dlaph .dlaph-links .signout:hover{color:var(--dlaph-crimson);}" +
       ".dlaph a:focus-visible{outline:2px solid var(--dlaph-crimson);outline-offset:2px;border-radius:2px;}" +
       ".dlaph-crumbs{padding:8px 24px;border-bottom:1px solid var(--dlaph-rule-soft);background:var(--dlaph-surface-2);" +
         "font-size:12px;color:var(--dlaph-ink-2);display:flex;align-items:center;gap:6px;flex-wrap:wrap;}" +
@@ -76,7 +84,10 @@
       ".dlaph-crumbs a:hover{text-decoration:underline;}" +
       ".dlaph-crumbs .dlaph-sep{opacity:.5;}" +
       "@media (max-width:480px){.dlaph-top,.dlaph-crumbs{padding-left:16px;padding-right:16px;}.dlaph-motto{letter-spacing:.12em;}}" +
-      "@media print{.dlaph{display:none;}}";
+      ".dlaph-skip{position:absolute;left:-9999px;top:8px;z-index:10000;background:#70110C;color:#fff;padding:10px 16px;border-radius:3px;font:600 14px/1 'Source Sans 3',Arial,sans-serif;text-decoration:none;}" +
+      ".dlaph-skip:focus{left:8px;outline:2px solid #D4AA35;outline-offset:2px;}" +
+      ":where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid #D4AA35;outline-offset:2px;}" +
+      "@media print{.dlaph,.dlaph-skip{display:none;}}";
     document.head.appendChild(st);
   }
 
@@ -101,12 +112,29 @@
           '<p class="dlaph-sub">Kappa Alpha Psi Fraternity, Inc.</p>' +
           '<p class="dlaph-motto">Achievement in Every Field of Human Endeavor</p>' +
         "</a>" +
+        '<div class="dlaph-right">' +
+        (d.signout !== undefined ? '<div class="nav-links dlaph-links"><a href="#" class="signout" id="signOutBtn">Sign out</a></div>' : "") +
         '<a class="dlaph-portal" href="' + esc(back) + '">' +
           '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M9 11L5 7l4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
           "Portal</a>" +
+        "</div>" +
       "</header>" +
       '<nav class="dlaph-crumbs" aria-label="Breadcrumb">' + trail + "</nav>" +
     "</div>";
 
   me.insertAdjacentHTML("beforebegin", html);
+
+  // ── Skip link: jump past the header to the page content ──
+  document.addEventListener("DOMContentLoaded", function () {
+    var hdr = document.querySelector(".dlaph");
+    if (!hdr || document.querySelector(".dlaph-skip")) return;
+    var target = document.querySelector("main");
+    if (!target) { var el = hdr.nextElementSibling; while (el && el.tagName === "SCRIPT") el = el.nextElementSibling; target = el; }
+    if (!target) return;
+    if (!target.id) target.id = "main-content";
+    if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+    var a = document.createElement("a");
+    a.className = "dlaph-skip"; a.href = "#" + target.id; a.textContent = "Skip to main content";
+    document.body.insertBefore(a, document.body.firstChild);
+  });
 })();

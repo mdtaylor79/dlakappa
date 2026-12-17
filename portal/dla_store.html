@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script src="/assets/js/portal-guard.js"></script>
 <meta name="robots" content="noindex,nofollow">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -223,7 +224,7 @@ body { font-family: 'Archivo', sans-serif; background: #f4f2ef; color: #222; min
 <!-- ── TOP NAV ── -->
 <nav class="portal-nav">
   <a class="brand" href="/" aria-label="Denton-Lewisville Alumni Chapter home page" style="text-decoration:none;color:inherit;">
-    <img src="/img/kappa-crest.png" alt="DLA Kappa Crest">
+    <img src="/img/kappa-crest.webp" alt="DLA Kappa Crest">
     <div class="brand-text">
       <div class="chapter-name">DLA Member Portal</div>
       <div class="frat-name">Kappa Alpha Psi Fraternity, Inc.</div>
@@ -241,7 +242,7 @@ body { font-family: 'Archivo', sans-serif; background: #f4f2ef; color: #222; min
 
 <!-- ── STORE HERO ── -->
 <div class="store-hero">
-  <img src="/img/hero_1_store.jpg" alt="DLA Chapter Store — Represent. Support. Stay Connected." style="width:100%;display:block;max-height:480px;object-fit:cover;object-position:center top;">
+  <img src="/img/hero_1_store.webp" alt="DLA Chapter Store — Represent. Support. Stay Connected." style="width:100%;display:block;max-height:480px;object-fit:cover;object-position:center top;">
 </div>
 
 <!-- ── COMING SOON BANNER ── -->
@@ -328,35 +329,35 @@ const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
 const PRODUCTS = [
   {
     id:1, name:'DLA Classic Hoodie', price:55, cat:'apparel',
-    img:'/img/classic_hoodie_2.jpg', bulkOrder:true,
+    img:'/img/classic_hoodie_2.webp', bulkOrder:true,
     desc:'Official DLA chapter hoodie in crimson and gold. Heavyweight fleece, embroidered chapter logo. Available for bulk orders — contact us for group pricing.'
   },
   {
     id:2, name:'DLA Classic Polo', price:45, cat:'apparel',
-    img:'/img/dla_polo_2_crimson.png', bulkOrder:false,
+    img:'/img/dla_polo_2_crimson.webp', bulkOrder:false,
     variants:[
-      { label:'Crimson', img:'/img/dla_polo_2_crimson.png' },
-      { label:'White',   img:'/img/dla_polo_2_white.png' },
-      { label:'Cream',   img:'/img/dla_polo_2_cream.png' },
-      { label:'All',     img:'/img/dla_polo_2_group.png' },
+      { label:'Crimson', img:'/img/dla_polo_2_crimson.webp' },
+      { label:'White',   img:'/img/dla_polo_2_white.webp' },
+      { label:'Cream',   img:'/img/dla_polo_2_cream.webp' },
+      { label:'All',     img:'/img/dla_polo_2_group.webp' },
     ],
     desc:'DLA Classic Polo featuring the DLA KAΨ chapter seal in a bold embroidered circular design. Available in White, Crimson, and Cream.'
   },
   {
     id:3, name:'DLA Chapter Polo', price:45, cat:'apparel',
-    img:'/img/dla_polo-cream.png', bulkOrder:false,
+    img:'/img/dla_polo-cream.webp', bulkOrder:false,
     variants:[
-      { label:'Cream',   img:'/img/dla_polo-cream.png' },
-      { label:'White',   img:'/img/dla_polo_white.png' },
-      { label:'Crimson', img:'/img/dla_polo_crimson.png' },
-      { label:'All',     img:'/img/dla_polo_group.png' },
+      { label:'Cream',   img:'/img/dla_polo-cream.webp' },
+      { label:'White',   img:'/img/dla_polo_white.webp' },
+      { label:'Crimson', img:'/img/dla_polo_crimson.webp' },
+      { label:'All',     img:'/img/dla_polo_group.webp' },
     ],
     desc:'Professional polo shirt with the DLA chapter crest — Denton · Lewisville in crimson and gold. Perfect for chapter events and Brotherhood functions. Available in White, Crimson, and Cream.'
   },
-  { id:4, name:'DLA Cufflinks', price:25, cat:'accessories', img:'/img/cufflikns_1.png',   bulkOrder:false, desc:'Gold-tone cufflinks featuring the DLA chapter seal. Presented in a gift box.' },
-  { id:7, name:'KAΨ SWP Cufflinks',  price:15, cat:'accessories', img:'/img/swp_cufflinks.png', bulkOrder:false, desc:'Gold-tone enamel cufflinks featuring the Kappa Alpha Psi Fraternity, Inc. crest with Southwestern Province detail. Est. 1930.' },
-  { id:5, name:'DLA Tumbler',         price:25, cat:'accessories', img:'/img/dla_tumbler_1.png', bulkOrder:false, desc:'Insulated stainless steel tumbler with DLA chapter branding. Keeps beverages hot or cold for hours.' },
-  { id:6, name:'Chapter Lapel Pin',   price:15, cat:'accessories', img:'/img/lapel_pin_1.png',   bulkOrder:false, desc:'Enamel lapel pin with the DLA chapter seal in crimson and gold. Perfect for suits, blazers, and formal wear.' },
+  { id:4, name:'DLA Cufflinks', price:25, cat:'accessories', img:'/img/cufflikns_1.webp',   bulkOrder:false, desc:'Gold-tone cufflinks featuring the DLA chapter seal. Presented in a gift box.' },
+  { id:7, name:'KAΨ SWP Cufflinks',  price:15, cat:'accessories', img:'/img/swp_cufflinks.webp', bulkOrder:false, desc:'Gold-tone enamel cufflinks featuring the Kappa Alpha Psi Fraternity, Inc. crest with Southwestern Province detail. Est. 1930.' },
+  { id:5, name:'DLA Tumbler',         price:25, cat:'accessories', img:'/img/dla_tumbler_1.webp', bulkOrder:false, desc:'Insulated stainless steel tumbler with DLA chapter branding. Keeps beverages hot or cold for hours.' },
+  { id:6, name:'Chapter Lapel Pin',   price:15, cat:'accessories', img:'/img/lapel_pin_1.webp',   bulkOrder:false, desc:'Enamel lapel pin with the DLA chapter seal in crimson and gold. Perfect for suits, blazers, and formal wear.' },
 ];
 
 let cart = [];

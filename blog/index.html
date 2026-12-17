@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="/favicon.png" type="image/png">
-<title>DLA News — DLA Kappa Alpha Psi</title>
+<title>DLA News — Denton-Lewisville Alumni Chapter, Kappa Alpha Psi</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
@@ -235,7 +235,7 @@ function renderCard(post) {
 
   const imgHtml = post.cover_image
     ? `<img src="${wixImgUrl(post.cover_image)}" alt="${post.title}" loading="lazy">`
-    : `<div class="img-placeholder"><img src="/img/kappa-crest.png" alt=""></div>`;
+    : `<div class="img-placeholder"><img src="/img/kappa-crest.webp" alt=""></div>`;
 
   return `
     <div class="blog-card" onclick="window.location.href='${slug}'">

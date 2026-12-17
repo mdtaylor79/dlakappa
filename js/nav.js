@@ -3,13 +3,13 @@
 <nav class="site-nav">
   <div class="nav-inner">
     <a class="nav-logo" href="/">
-      <img src="/img/kappa-crest.png" alt="Kappa Alpha Psi crest" class="nav-logo-crest">
+      <img src="/img/kappa-crest.webp" alt="Kappa Alpha Psi crest" class="nav-logo-crest">
       <span class="nav-logo-text">
         <span class="nav-logo-chapter">Denton-Lewisville (TX) Alumni Chapter</span>
         <span class="nav-logo-frat">Kappa Alpha Psi Fraternity, Inc.</span>
       </span>
     </a>
-    <button class="nav-toggle" id="hamburger"><span></span><span></span><span></span></button>
+    <button class="nav-toggle" id="hamburger" type="button" aria-label="Open menu" aria-controls="main-menu" aria-expanded="false"><span></span><span></span><span></span></button>
     <ul id="main-menu">
       <li><a href="/" data-page="home">Home</a></li>
       <li class="has-drop">
@@ -184,7 +184,7 @@
         </ul>
       </div>
       <div class="brand-col">
-        <img class="crest" src="/img/kappa-crest.png" alt="Denton-Lewisville (TX) Alumni Chapter crest">
+        <img class="crest" src="/img/kappa-crest.webp" alt="Denton-Lewisville (TX) Alumni Chapter crest">
         <div class="name">Denton-Lewisville Alumni Chapter</div>
         <div class="frat">Kappa Alpha Psi Fraternity, Inc.</div>
         <div class="addr">1501 S. Loop 288, Suite 104, PMB 190<br>Denton, TX 76205</div>
@@ -216,6 +216,24 @@
   // ── Inject nav ───────────────────────────────────────────────────────────────
   const navHolder = document.getElementById('site-nav-placeholder');
   if (navHolder) navHolder.outerHTML = NAV_HTML;
+
+  // ── Skip link: lets keyboard and screen-reader users jump past the menu ──
+  (function () {
+    const nav = document.querySelector('.site-nav');
+    if (!nav || document.querySelector('.skip-link')) return;
+    let target = document.querySelector('main') || document.getElementById('main-content');
+    if (!target) {
+      let el = nav.nextElementSibling;
+      while (el && (el.id === 'nav-search-overlay' || el.tagName === 'SCRIPT')) el = el.nextElementSibling;
+      target = el;
+    }
+    if (!target) return;
+    if (!target.id) target.id = 'main-content';
+    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+    const skip = document.createElement('a');
+    skip.className = 'skip-link'; skip.href = '#' + target.id; skip.textContent = 'Skip to main content';
+    document.body.insertBefore(skip, document.body.firstChild);
+  })();
 
   // ── Inject footer ────────────────────────────────────────────────────────────
   const footerHolder = document.getElementById('site-footer-placeholder');
@@ -268,7 +286,11 @@
     const burger = document.getElementById('hamburger');
     const menu   = document.getElementById('main-menu');
     if (burger && menu) {
-      burger.addEventListener('click', () => menu.classList.toggle('open'));
+      burger.addEventListener('click', () => {
+        const open = menu.classList.toggle('open');
+        burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+        burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      });
       // Close on outside tap
       document.addEventListener('click', e => {
         if (menu.classList.contains('open') && !menu.contains(e.target) && e.target !== burger && !burger.contains(e.target)) {

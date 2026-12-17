@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" href="/favicon.png" type="image/png">
-<title>Loading… — DLA Kappa Alpha Psi</title>
+<title>Loading… — Denton-Lewisville Alumni Chapter, Kappa Alpha Psi</title>
 <!-- SEO / Open Graph — filled dynamically once post loads -->
 <meta name="description" content="">
 <meta property="og:type" content="article">
@@ -222,7 +222,7 @@ async function loadPost() {
   }
 
   // ── SEO meta injection ─────────────────────────────────────────────
-  const pageTitle  = (post.seo_title || post.title) + ' — DLA Kappa Alpha Psi';
+  const pageTitle  = (post.seo_title || post.title) + ' — Denton-Lewisville Alumni Chapter, Kappa Alpha Psi';
   const pageDesc   = post.excerpt || '';
   const pageImage  = wixImgUrl(post.cover_image) || 'https://dlakappa.org/img/kappa-crest.png';
   const pageUrl    = post.canonical_url || window.location.href;
@@ -264,7 +264,7 @@ async function loadPost() {
   const imgAlt = post.cover_alt || post.title;
   const coverHtml = post.cover_image
     ? `<div class="post-cover"><img src="${wixImgUrl(post.cover_image)}" alt="${imgAlt}"></div>`
-    : `<div class="post-cover"><div class="cover-placeholder"><img src="/img/kappa-crest.png" alt=""></div></div>`;
+    : `<div class="post-cover"><div class="cover-placeholder"><img src="/img/kappa-crest.webp" alt=""></div></div>`;
 
   const membersTag = post.is_members_only
     ? `<span class="members-badge">&#128274; Members Only</span>` : '';

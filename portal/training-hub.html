@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script src="/assets/js/portal-guard.js"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
@@ -45,7 +46,7 @@
     }
     .hub-hero-bg {
       position: absolute; inset: 0;
-      background-image: url('/img/500_0296.jpg');
+      background-image: url('/img/500_0296.webp');
       background-size: cover; background-position: center top;
       filter: brightness(.45);
     }
@@ -196,7 +197,7 @@
       border-radius: 12px; overflow: hidden;
       position: relative; min-height: 380px;
       display: flex; align-items: flex-end;
-      background-image: url('/img/500_0253.jpg');
+      background-image: url('/img/500_0253.webp');
       background-size: cover; background-position: center;
     }
     .mission-visual-overlay {
@@ -232,7 +233,7 @@
     }
     .cta-bg-img {
       position: absolute; inset: 0;
-      background-image: url('/img/500_0291.jpg');
+      background-image: url('/img/500_0291.webp');
       background-size: cover; background-position: center;
       opacity: .28;
     }
@@ -302,20 +303,7 @@
 <body>
 
 <!-- PORTAL NAV -->
-<nav class="portal-nav">
-  <a class="brand" href="/" aria-label="Denton-Lewisville Alumni Chapter home page">
-    <img src="/portal/assets/dla-logo.png" alt="DLA" onerror="this.style.display='none'">
-    <div class="brand-text">
-      Denton-Lewisville
-      <span>Alumni Chapter · ΚΑΨ</span>
-    </div>
-  </a>
-  <div class="nav-links" id="hubNavLinks">
-    <a href="/portal/dashboard.html">Dashboard</a>
-    <a href="/portal/training.html">Courses</a>
-    <button class="signout" id="signOutBtn">Sign Out</button>
-  </div>
-</nav>
+<script src="/assets/js/portal-header.js" data-page="Member Training" data-signout></script>
 
 <!-- HERO -->
 <section class="hub-hero">
@@ -370,7 +358,7 @@
 
   <!-- 1: My Training (photo bg) -->
   <div class="hl-card">
-    <div class="hl-card-bg" style="background-image:url('/img/500_0253.jpg');"></div>
+    <div class="hl-card-bg" style="background-image:url('/img/500_0253.webp');"></div>
     <div class="hl-card-overlay"></div>
     <div class="hl-card-content">
       <div class="hl-title">My Training</div>
@@ -381,7 +369,7 @@
 
   <!-- 2: Chapter Training (photo bg) -->
   <div class="hl-card">
-    <div class="hl-card-bg" style="background-image:url('/img/chapter_training.jpg');"></div>
+    <div class="hl-card-bg" style="background-image:url('/img/chapter_training.webp');"></div>
     <div class="hl-card-overlay"></div>
     <div class="hl-card-content">
       <div class="hl-title">Chapter Training</div>
@@ -392,7 +380,7 @@
 
   <!-- 3: Continuous Fraternal Learning (photo bg) -->
   <div class="hl-card">
-    <div class="hl-card-bg" style="background-image:url('/img/presentationa_training.jpg');"></div>
+    <div class="hl-card-bg" style="background-image:url('/img/presentationa_training.webp');"></div>
     <div class="hl-card-overlay"></div>
     <div class="hl-card-content">
       <div class="hl-title">Continuous Fraternal Learning</div>
@@ -403,7 +391,7 @@
 
   <!-- 4: Kappa League Development (photo bg) -->
   <div class="hl-card">
-    <div class="hl-card-bg" style="background-image:url('/img/KL_learning.jpg');"></div>
+    <div class="hl-card-bg" style="background-image:url('/img/KL_learning.webp');"></div>
     <div class="hl-card-overlay"></div>
     <div class="hl-card-content">
       <div class="hl-title">Kappa League Development</div>
@@ -529,7 +517,7 @@
       <!-- Post 1 -->
       <article style="border-radius:10px;overflow:hidden;border:1px solid #eee;">
         <div style="position:relative;height:220px;background:linear-gradient(135deg,#70110c 0%,#2a0604 100%);overflow:hidden;">
-          <img src="/img/500_0296.jpg" alt="Portal Launch" style="width:100%;height:100%;object-fit:cover;opacity:.55;">
+          <img src="/img/500_0296.webp" alt="Portal Launch" style="width:100%;height:100%;object-fit:cover;opacity:.55;">
           <span style="position:absolute;top:1rem;left:1rem;background:#fff;color:#333;font-size:.7rem;font-weight:600;padding:.3rem .7rem;border-radius:20px;font-family:'Archivo',sans-serif;">chapter update</span>
         </div>
         <div style="padding:1.4rem 1.5rem 1.5rem;">
@@ -541,7 +529,7 @@
       <!-- Post 2 -->
       <article style="border-radius:10px;overflow:hidden;border:1px solid #eee;">
         <div style="position:relative;height:220px;background:linear-gradient(135deg,#70110c 0%,#2a0604 100%);overflow:hidden;">
-          <img src="/img/KL_learning.jpg" alt="Kappa League" style="width:100%;height:100%;object-fit:cover;opacity:.55;">
+          <img loading="lazy" decoding="async" src="/img/KL_learning.webp" alt="Kappa League" style="width:100%;height:100%;object-fit:cover;opacity:.55;">
           <span style="position:absolute;top:1rem;left:1rem;background:#c69a3f;color:#fff;font-size:.7rem;font-weight:600;padding:.3rem .7rem;border-radius:20px;font-family:'Archivo',sans-serif;">new course</span>
         </div>
         <div style="padding:1.4rem 1.5rem 1.5rem;">
@@ -553,7 +541,7 @@
       <!-- Post 3 -->
       <article style="border-radius:10px;overflow:hidden;border:1px solid #eee;">
         <div style="position:relative;height:220px;background:linear-gradient(135deg,#70110c 0%,#2a0604 100%);overflow:hidden;">
-          <img src="/img/presentationa_training.jpg" alt="Professional Skills" style="width:100%;height:100%;object-fit:cover;opacity:.55;">
+          <img loading="lazy" decoding="async" src="/img/presentationa_training.webp" alt="Professional Skills" style="width:100%;height:100%;object-fit:cover;opacity:.55;">
           <span style="position:absolute;top:1rem;left:1rem;background:#2a6049;color:#fff;font-size:.7rem;font-weight:600;padding:.3rem .7rem;border-radius:20px;font-family:'Archivo',sans-serif;">career development</span>
         </div>
         <div style="padding:1.4rem 1.5rem 1.5rem;">
@@ -581,7 +569,7 @@
       </div>
     </div>
     <div class="cta-img-panel">
-      <img src="/img/500_0291.jpg" alt="DLA Chapter Training">
+      <img loading="lazy" decoding="async" src="/img/500_0291.webp" alt="DLA Chapter Training">
     </div>
   </div>
 </section>

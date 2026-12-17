@@ -16,7 +16,7 @@ body {
   display: flex;
   align-items: stretch;
   overflow: hidden;
-  background: url('/img/log-on_page_background.jpg') center/cover no-repeat fixed;
+  background: url('/img/log-on_page_background.webp') center/cover no-repeat fixed;
 }
 
 /* ── Left panel ── */
@@ -385,7 +385,7 @@ body {
 <!-- Login card (overlaps both panels) -->
 <div class="card-wrap">
   <div class="card">
-    <img class="crest" src="/img/kappa-crest.png" alt="DLA Kappa Crest">
+    <img class="crest" src="/img/kappa-crest.webp" alt="DLA Kappa Crest">
     <div class="portal-label">Member Portal</div>
     <div class="gold-diamond"></div>
     <h1>Welcome Back</h1>
@@ -436,9 +436,15 @@ const SUPABASE_URL  = 'https://eithccduveikejdhvnmq.supabase.co';
 const SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVpdGhjY2R1dmVpa2VqZGh2bm1xIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQyODU4MDYsImV4cCI6MjA5OTg2MTgwNn0.fuqE-f5TjxvN1xuxfJqstnlvVF22VdKkwRLdsGMQcoQ';
 const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
 
+// After sign-in, return to the portal page the member was trying to open (portal pages only)
+function nextPage() {
+  const n = new URLSearchParams(window.location.search).get('next') || '';
+  return /^\/portal\/[^\/][^\s]*$/.test(n) && !/login\.html/.test(n) && !/^\/\//.test(n) ? n : '/portal/dashboard.html';
+}
+
 (async () => {
   const { data: { session } } = await sb.auth.getSession();
-  if (session) window.location.href = '/portal/dashboard.html';
+  if (session) window.location.href = nextPage();
 })();
 
 async function handleLogin(e) {
@@ -460,7 +466,7 @@ async function handleLogin(e) {
     btn.disabled = false;
     btn.innerHTML = 'Sign In <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>';
   } else {
-    window.location.href = '/portal/dashboard.html';
+    window.location.href = nextPage();
   }
 }
 </script>
