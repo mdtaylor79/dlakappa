@@ -31,6 +31,7 @@
           <a href="/dla_guide_right.html">Guide Right</a>
           <a href="https://dlaguideright.org/kappa-league" target="_blank" rel="noopener">Kappa League &#8599;</a>
           <a href="https://dlaguideright.org/#scholarships" target="_blank" rel="noopener">Scholarships &#8599;</a>
+          <a href="/resources.html">Resources</a>
         </div>
       </li>
       <li class="has-drop">
@@ -181,6 +182,7 @@
         </ul>
         <ul>
           <li><a href="/area-chapters.html">Area Alumni &amp; Undergraduate Chapters &rarr;</a></li>
+          <li><a href="/resources.html">Resources &amp; Helpful Links &rarr;</a></li>
         </ul>
       </div>
       <div class="brand-col">
@@ -323,12 +325,12 @@
     function open() {
       lastFocus = document.activeElement;
       modal.classList.add('open');
-      document.documentElement.style.overflow = 'hidden';
+      document.documentElement.style.overflow = 'hidden'; document.body.style.overflow = 'hidden';
       modal.querySelector('.ah-close').focus();
     }
     function close() {
       modal.classList.remove('open');
-      document.documentElement.style.overflow = '';
+      document.documentElement.style.overflow = ''; document.body.style.overflow = '';
       if (location.hash === '#anti-hazing') history.replaceState(null, '', location.pathname + location.search);
       if (lastFocus && lastFocus.focus) lastFocus.focus();
     }
@@ -366,6 +368,33 @@
       if (a && (a.pathname === location.pathname || a.getAttribute('href') === '#anti-hazing')) { e.preventDefault(); open(); }
     });
     checkHash();
+  })();
+
+  // ── Return to top (appears after scrolling down a screen) ───────────────────
+  (function () {
+    if (document.getElementById('to-top')) return;
+    document.head.insertAdjacentHTML('beforeend', '<style id="to-top-style">' +
+      '#to-top{position:fixed;right:18px;bottom:18px;z-index:9990;display:flex;align-items:center;gap:.4rem;padding:.6rem .9rem;border:1px solid #D4AA35;border-radius:999px;' +
+      'background:#70110C;color:#fff;font:700 .78rem/1 "Archivo",Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;' +
+      'box-shadow:0 6px 18px rgba(42,6,4,.3);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s}' +
+      '#to-top.show{opacity:1;visibility:visible;transform:none}#to-top:hover{background:#8E1912}' +
+      '@media (max-width:600px){#to-top{right:12px;bottom:12px;padding:.65rem}#to-top .tt-label{display:none}}' +
+      '@media print{#to-top{display:none}}</style>');
+    const b = document.createElement('button');
+    b.id = 'to-top'; b.type = 'button'; b.setAttribute('aria-label', 'Return to top of page');
+    b.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg><span class="tt-label">Top</span>';
+    document.body.appendChild(b);
+    // Some pages scroll the <body> instead of the window, so watch both
+    const pos = () => Math.max(window.scrollY || 0, document.body.scrollTop || 0, document.documentElement.scrollTop || 0);
+    const onScroll = () => b.classList.toggle('show', pos() > window.innerHeight * 0.8);
+    document.addEventListener('scroll', onScroll, { passive: true, capture: true }); onScroll();
+    b.addEventListener('click', () => {
+      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const opt = { top: 0, behavior: reduce ? 'auto' : 'smooth' };
+      window.scrollTo(opt); document.body.scrollTo(opt); document.documentElement.scrollTo(opt);
+      const skip = document.querySelector('.skip-link'); const nav = document.querySelector('.site-nav a');
+      setTimeout(() => (nav || skip) && (nav || skip).focus({ preventScroll: true }), reduce ? 0 : 400);
+    });
   })();
 
   // ── Skip link: lets keyboard and screen-reader users jump past the menu ──
