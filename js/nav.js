@@ -40,6 +40,8 @@
           <a href="/events.html">Events &amp; Calendar</a>
           <a href="/events/our_community.html">Our Community</a>
           <a href="/blog/">DLA News</a>
+          <a href="/videos.html">Video Library</a>
+          <a href="/newsletter.html">The DLA Chronicle (Newsletter)</a>
         </div>
       </li>
       <li><a href="/contact.html" data-page="contact">Contact</a></li>
@@ -183,6 +185,7 @@
         <ul>
           <li><a href="/area-chapters.html">Area Alumni &amp; Undergraduate Chapters &rarr;</a></li>
           <li><a href="/resources.html">Resources &amp; Helpful Links &rarr;</a></li>
+          <li><a href="/newsletter.html">Get The DLA Chronicle newsletter &rarr;</a></li>
         </ul>
       </div>
       <div class="brand-col">
@@ -224,13 +227,13 @@
     if (document.getElementById('ah-banner')) return;
     const PDF = '/docs/kapsi-membership-intake-policy.pdf';
     const css = `
-#ah-banner{background:#70110C;color:#fff;font-family:'Archivo',Arial,sans-serif;font-size:.86rem;line-height:1.4;border-bottom:3px solid #D4AA35;position:relative;z-index:10000}
+#ah-banner{background:#fff;color:#70110C;font-family:'Archivo',Arial,sans-serif;font-size:.86rem;line-height:1.4;border-bottom:3px solid #D4AA35;position:relative;z-index:10000}
 #ah-banner .ah-in{max-width:1200px;margin:0 auto;padding:.55rem 3rem .55rem 1.25rem;display:flex;align-items:center;justify-content:center;gap:.4rem 1rem;flex-wrap:wrap;text-align:center}
-#ah-banner strong{color:#F2D27A;letter-spacing:.02em}
-#ah-banner a.ah-tel{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+#ah-banner strong{color:#70110C;letter-spacing:.02em}
+#ah-banner a.ah-tel{color:#70110C;font-weight:700;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
 #ah-banner .ah-open{background:#D4AA35;color:#2a0604;border:0;border-radius:3px;padding:.38rem .85rem;font:700 .8rem/1 'Archivo',Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
 #ah-banner .ah-open:hover{background:#f0d060}
-#ah-banner .ah-x{position:absolute;right:.6rem;top:50%;transform:translateY(-50%);background:none;border:0;color:#fff;opacity:.75;font-size:1.25rem;line-height:1;cursor:pointer;padding:.35rem .5rem}
+#ah-banner .ah-x{position:absolute;right:.6rem;top:50%;transform:translateY(-50%);background:none;border:0;color:#70110C;opacity:.85;font-size:1.25rem;line-height:1;cursor:pointer;padding:.35rem .5rem}
 #ah-banner .ah-x:hover{opacity:1}
 #ah-modal{position:fixed;inset:0;z-index:100000;display:none;align-items:center;justify-content:center;padding:1rem;background:rgba(20,8,6,.72)}
 #ah-modal.open{display:flex}

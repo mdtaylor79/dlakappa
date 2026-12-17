@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <link rel="icon" href="/favicon.png" type="image/png">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Chapter Video Library — DLA Kappa</title>
+  <title>Chapter Video Library — Denton-Lewisville Alumni Chapter, Kappa Alpha Psi</title>
 <meta name="description" content="Videos from the Denton-Lewisville (TX) Alumni Chapter of Kappa Alpha Psi: Founders Day, Guide Right, Kappa League and community service.">
 <link rel="canonical" href="https://dlakappa.org/videos.html">
 <meta property="og:type" content="website">
@@ -18,6 +19,7 @@
 <meta name="twitter:title" content="Chapter Video Library — DLA Kappa">
 <meta name="twitter:description" content="Videos from the Denton-Lewisville (TX) Alumni Chapter of Kappa Alpha Psi: Founders Day, Guide Right, Kappa League and community service.">
 <meta name="twitter:image" content="https://dlakappa.org/img/og-share.jpg">
+<link rel="stylesheet" href="/css/styles.css">
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -51,20 +53,6 @@
       transition: background .3s;
     }
     .topnav.scrolled { background: rgba(13,1,1,.96); box-shadow: 0 2px 20px rgba(0,0,0,.5); }
-    .nav-logo {
-      font-family: 'Cinzel', serif;
-      font-size: 1.1rem; font-weight: 700;
-      letter-spacing: .08em; text-transform: uppercase;
-      color: var(--gold); text-decoration: none;
-      white-space: nowrap; flex-shrink: 0;
-    }
-    .nav-logo span { color: rgba(242,235,215,.55); font-size: .65rem; display: block; letter-spacing: .18em; margin-top: .1rem; }
-    .nav-links { display: flex; gap: 1.5rem; flex: 1; }
-    .nav-links a {
-      font-size: .8rem; font-weight: 500; color: rgba(255,255,255,.75);
-      text-decoration: none; transition: color .2s; letter-spacing: .02em;
-    }
-    .nav-links a:hover, .nav-links a.active { color: #fff; }
     .nav-right { display: flex; align-items: center; gap: 1.25rem; margin-left: auto; }
     .nav-search-btn {
       background: none; border: none; cursor: pointer; color: rgba(255,255,255,.7);
@@ -472,7 +460,6 @@
     @media (max-width: 768px) {
       /* Nav */
       .topnav { padding: .75rem 1.25rem; gap: .75rem; }
-      .nav-links { display: none; }
       .hamburger { display: flex; }
       .nav-portal-btn { display: none; }
 
@@ -519,8 +506,6 @@
     /* ── SMALL MOBILE (≤ 480px) ── */
     @media (max-width: 480px) {
       .topnav { padding: .65rem 1rem; }
-      .nav-logo { font-size: .85rem; }
-      .nav-logo span { display: none; }
 
       .hero { height: 78vw; min-height: 300px; }
       .hero-content { padding: 0 1rem 2rem; }
@@ -542,44 +527,41 @@
       .hero-actions { gap: .4rem; }
       .btn-info { display: none; }
     }
+      /* Featured YouTube video */
+    .hero-video-placeholder.has-thumb .hero-placeholder-icon { display:none; }
+    .vcard-img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+    .vcard.has-video { cursor:pointer; }
+    .yt-modal { position:fixed; inset:0; z-index:10000; background:rgba(0,0,0,.86); display:flex; align-items:center; justify-content:center; padding:20px; }
+    .yt-modal[hidden] { display:none; }
+    .yt-box { width:min(1000px,100%); }
+    .yt-head { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:10px; color:#f2ebd7; }
+    .yt-title { font-weight:600; font-size:15px; }
+    .yt-close { background:none; border:1px solid rgba(242,235,215,.4); color:#f2ebd7; border-radius:50%; width:36px; height:36px; font-size:16px; cursor:pointer; flex-shrink:0; }
+    .yt-close:hover, .yt-close:focus-visible { background:#c69a3f; color:#0d0101; border-color:#c69a3f; }
+    .yt-frame { position:relative; aspect-ratio:16/9; background:#000; border-radius:6px; overflow:hidden; }
+    .yt-frame iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+    .yt-ext { display:inline-block; margin-top:10px; color:#c69a3f; font-size:13px; text-decoration:none; }
+    .yt-ext:hover { text-decoration:underline; }
   </style>
+<style id="public-video-fixes">
+  body{background:#0d0101!important;color:#fff}
+  /* Public site: the menu sits above the hero, so the hero sizes to its content */
+  .hero{height:auto!important;min-height:0!important;max-height:none!important;padding-top:3.5rem}
+  .hero-content{padding-bottom:5.5rem}
+  .hero-title{font-size:clamp(2rem,4.6vw,3.6rem)!important;line-height:1.06!important}
+  .hero-video-placeholder::after{content:none!important}
+  .library{margin-top:-36px}
+  @media (max-width:768px){.hero{padding-top:2.25rem}.hero-content{padding:0 1.25rem 4rem!important}.library{margin-top:-24px}}
+</style>
 </head>
-<body>
+<body data-page="events">
 
 <!-- ── TOP NAV ── -->
-<nav class="topnav" id="topnav">
-  <a href="/portal/dashboard.html" class="nav-logo">
-    DLA Kappa
-    <span>Denton-Lewisville Alumni Chapter</span>
-  </a>
-  <div class="nav-links">
-    <a href="#" class="active">Home</a>
-    <a href="#">Chapter Events</a>
-    <a href="#">Brotherhood</a>
-    <a href="#">Guide Right</a>
-    <a href="#">Archives</a>
-  </div>
-  <div class="nav-right">
-    <button class="nav-search-btn" onclick="toggleSearch()">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-    </button>
-    <a href="/portal/dashboard.html" class="nav-portal-btn">← Portal</a>
-    <button class="hamburger" onclick="toggleMobileMenu()" aria-label="Menu">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-</nav>
+<div id="site-nav-placeholder"></div><noscript><nav aria-label="Site menu" style="background:#70110C;padding:.7rem 1rem;text-align:center;font:600 .9rem Arial,sans-serif;line-height:1.9;"><a href="/" style="color:#F2D27A;font-weight:700;margin-right:.5rem;">Denton-Lewisville (TX) Alumni Chapter</a> <a href="/" style="color:#fff;">Home</a> &middot; <a href="/about/overview.html" style="color:#fff;">About</a> &middot; <a href="/about/chapter_history.html" style="color:#fff;">History</a> &middot; <a href="/about/chapter_leadership.html" style="color:#fff;">Leadership</a> &middot; <a href="/membership.html" style="color:#fff;">Membership</a> &middot; <a href="/programs.html" style="color:#fff;">Programs</a> &middot; <a href="/events.html" style="color:#fff;">Events</a> &middot; <a href="/blog/" style="color:#fff;">News</a> &middot; <a href="/resources.html" style="color:#fff;">Resources</a> &middot; <a href="/contact.html" style="color:#fff;">Contact</a> &middot; <a href="/portal/login.html" style="color:#fff;">Member Login</a></nav></noscript>
+<div id="topnav" hidden></div>
 
 <!-- ── MOBILE MENU ── -->
-<div class="mobile-menu" id="mobileMenu">
-  <button class="mobile-menu-close" onclick="toggleMobileMenu()">✕</button>
-  <a href="#" onclick="toggleMobileMenu()">Home</a>
-  <a href="#" onclick="toggleMobileMenu()">Chapter Events</a>
-  <a href="#" onclick="toggleMobileMenu()">Brotherhood</a>
-  <a href="#" onclick="toggleMobileMenu()">Guide Right</a>
-  <a href="#" onclick="toggleMobileMenu()">Archives</a>
-  <a href="/portal/dashboard.html" style="margin-top:1rem;color:var(--gold);">← Back to Portal</a>
-</div>
+<div id="mobileMenu" hidden></div>
 
 <!-- ── HERO ── -->
 <section class="hero">
@@ -593,16 +575,16 @@
   <div class="hero-overlay-left"></div>
   <div class="hero-overlay-bottom"></div>
   <div class="hero-content">
-    <div class="hero-badge">Featured Event</div>
-    <h1 class="hero-title">2026 Founders Day Celebration</h1>
-    <p class="hero-desc">Relive the brotherhood, the tributes, and the moments from our annual Founders Day gathering honoring the legacy of Kappa Alpha Psi.</p>
+    <div class="hero-badge">Featured Video</div>
+    <h1 class="hero-title">How to Get Rich Doing What Nobody Else Wants to Do</h1>
+    <p class="hero-desc">Our featured video. Press Play to watch it right here.</p>
     <div class="hero-meta">
-      <span class="hero-year">2026</span>
-      <span class="hero-duration">1h 24m</span>
-      <span class="hero-tag">Chapter Event</span>
+      <span class="hero-year">YouTube</span>
+      <span class="hero-duration">Watch now</span>
+      <span class="hero-tag">Featured</span>
     </div>
     <div class="hero-actions">
-      <button class="btn-play">
+      <button class="btn-play" id="heroPlay" type="button">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="#0d0101"><polygon points="5 3 19 12 5 21 5 3"/></svg>
         Play
       </button>
@@ -617,6 +599,7 @@
     <div class="hero-dot" onclick="setSlide(1)"></div>
     <div class="hero-dot" onclick="setSlide(2)"></div>
     <div class="hero-dot" onclick="setSlide(3)"></div>
+    <div class="hero-dot" onclick="setSlide(4)"></div>
   </div>
 </section>
 
@@ -627,7 +610,7 @@
   <div class="row">
     <div class="row-header">
       <span class="row-title">Recent Chapter Events</span>
-      <a href="#" class="row-see-all">See All →</a>
+      
     </div>
     <div class="row-track-wrap">
       <button class="scroll-arrow left" onclick="scrollRow(this,-1)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg></button>
@@ -642,7 +625,7 @@
   <div class="row">
     <div class="row-header">
       <span class="row-title">Brotherhood &amp; Social</span>
-      <a href="#" class="row-see-all">See All →</a>
+      
     </div>
     <div class="row-track-wrap">
       <button class="scroll-arrow left" onclick="scrollRow(this,-1)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg></button>
@@ -669,7 +652,7 @@
   <div class="row">
     <div class="row-header">
       <span class="row-title">Chapter Milestones</span>
-      <a href="#" class="row-see-all">See All →</a>
+      
     </div>
     <div class="row-track-wrap">
       <button class="scroll-arrow left" onclick="scrollRow(this,-1)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg></button>
@@ -682,7 +665,7 @@
   <div class="row">
     <div class="row-header">
       <span class="row-title">Chapter Archives</span>
-      <a href="#" class="row-see-all">See All →</a>
+      
     </div>
     <div class="row-track-wrap">
       <button class="scroll-arrow left" onclick="scrollRow(this,-1)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg></button>
@@ -694,9 +677,6 @@
 </div>
 
 <!-- ── FOOTER ── -->
-<footer class="page-footer">
-  &copy; 2026–2027 <span>Denton-Lewisville (TX) Alumni Chapter — Kappa Alpha Psi Fraternity, Inc.</span> — All Rights Reserved
-</footer>
 
 <!-- ── SEARCH OVERLAY ── -->
 <div class="search-overlay" id="searchOverlay">
@@ -712,11 +692,15 @@ window.addEventListener('scroll', () => {
 
 // ── Hero slide data
 const heroSlides = [
+  { badge: 'Featured Video', title: 'How to Get Rich Doing What Nobody Else Wants to Do', desc: 'Our featured video. Press Play to watch it right here.', year: 'YouTube', dur: 'Watch now', tag: 'Featured', yt: 'fJzqZWPwoyU' },
   { badge: 'Featured Event', title: '2026 Founders Day Celebration', desc: 'Relive the brotherhood, the tributes, and the moments from our annual Founders Day gathering honoring the legacy of Kappa Alpha Psi.', year: '2026', dur: '1h 24m', tag: 'Chapter Event' },
   { badge: 'Brotherhood', title: 'Annual Golf Classic 2026', desc: 'A day of fellowship on the greens — highlights from the DLA annual charity golf tournament raising funds for Guide Right programs.', year: '2026', dur: '42m', tag: 'Fundraiser' },
   { badge: 'Community', title: 'AT&T Stadium Volunteer Kickoff', desc: 'See how our brothers and volunteers prepared for another successful season of DLGRF events at AT&T Stadium.', year: '2025', dur: '28m', tag: 'Guide Right' },
   { badge: 'Chapter History', title: 'DLA Chapter Charter Anniversary', desc: 'A special tribute video commemorating years of achievement, service, and brotherhood in Denton-Lewisville.', year: '2025', dur: '55m', tag: 'Milestone' },
 ];
+// Public site: only show videos that are posted (no placeholders)
+for (let k = heroSlides.length - 1; k >= 0; k--) if (!heroSlides[k].yt) heroSlides.splice(k, 1);
+document.querySelectorAll('.hero-dot').forEach((d, k) => { if (k >= heroSlides.length || heroSlides.length < 2) d.remove(); });
 
 function setSlide(i) {
   const s = heroSlides[i];
@@ -727,15 +711,23 @@ function setSlide(i) {
   document.querySelector('.hero-duration').textContent = s.dur;
   document.querySelector('.hero-tag').textContent = s.tag;
   document.querySelectorAll('.hero-dot').forEach((d,j) => d.classList.toggle('active', j===i));
+  const ph = document.querySelector('.hero-video-placeholder');
+  if (ph) {
+    ph.style.backgroundImage = s.yt ? `linear-gradient(rgba(13,1,1,.15),rgba(13,1,1,.15)), url(https://i.ytimg.com/vi/${s.yt}/hqdefault.jpg)` : '';
+    ph.style.backgroundSize = 'cover'; ph.style.backgroundPosition = 'center';
+    ph.classList.toggle('has-thumb', !!s.yt);
+  }
+  slideIdx = i;
 }
 
 // Auto-rotate hero
 let slideIdx = 0;
-setInterval(() => { slideIdx = (slideIdx+1) % heroSlides.length; setSlide(slideIdx); }, 6000);
+setSlide(0);   // the featured video stays on top; brothers can use the dots to see the others
 
 // ── Video card data
 const rowData = {
   row1: [
+    { title: 'How to Get Rich Doing What Nobody Else Wants to Do', meta: 'YouTube · Featured', tag: 'Featured', yt: 'fJzqZWPwoyU' },
     { title: 'Chapter Meeting Recap — June 2026', meta: '2026 · 18m', tag: 'Meeting' },
     { title: 'Mardi Gras Scholarship Ball', meta: '2026 · 1h 12m', tag: 'Gala' },
     { title: 'Spring Social Mixer', meta: '2026 · 34m', tag: 'Social' },
@@ -771,9 +763,10 @@ const rowData = {
 
 function makeCard(item, idx) {
   return `
-  <div class="vcard" tabindex="0">
+  <div class="vcard${item.yt ? ' has-video' : ''}" tabindex="0"${item.yt ? ` data-yt="${item.yt}" data-title="${item.title}" role="button" aria-label="Play ${item.title}"` : ''}>
     <div class="vcard-thumb">
-      <div class="vcard-placeholder">
+      ${item.yt ? `<img class="vcard-img" src="https://i.ytimg.com/vi/${item.yt}/mqdefault.jpg" alt="" loading="lazy">` : ''}
+      <div class="vcard-placeholder"${item.yt ? ' style="display:none"' : ''}>
         <div class="vcard-ph-icon">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="rgba(198,154,63,.7)"><polygon points="5 3 19 12 5 21 5 3"/></svg>
         </div>
@@ -801,6 +794,9 @@ function makeCard(item, idx) {
   </div>`;
 }
 
+// Public site: drop placeholder cards and hide rows with no posted videos
+Object.keys(rowData).forEach(k => { rowData[k] = rowData[k].filter(v => v.yt); });
+['row1','row2','row3','row4'].forEach(id => { const el = document.getElementById(id); if (el && !(rowData[id] || []).length) { const r = el.closest('.row'); if (r) r.hidden = true; } });
 // Populate rows
 Object.entries(rowData).forEach(([rowId, items]) => {
   const el = document.getElementById(rowId);
@@ -826,7 +822,30 @@ function toggleSearch() {
   if (o.classList.contains('open')) document.getElementById('searchInput').focus();
 }
 document.addEventListener('keydown', e => { if (e.key === 'Escape') document.getElementById('searchOverlay').classList.remove('open'); });
+// ── Video player (YouTube, privacy-enhanced mode)
+const playerEl = document.createElement('div');
+playerEl.className = 'yt-modal'; playerEl.setAttribute('role','dialog'); playerEl.setAttribute('aria-modal','true'); playerEl.hidden = true;
+playerEl.innerHTML = '<div class="yt-box"><div class="yt-head"><span class="yt-title"></span><button type="button" class="yt-close" aria-label="Close video">✕</button></div><div class="yt-frame"></div><a class="yt-ext" target="_blank" rel="noopener">Open on YouTube ↗</a></div>';
+document.body.appendChild(playerEl);
+function openVideo(id, title) {
+  if (!/^[A-Za-z0-9_-]{6,20}$/.test(id)) return;
+  playerEl.querySelector('.yt-title').textContent = title || 'Video';
+  playerEl.querySelector('.yt-frame').innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0" title="' + (title || 'Video').replace(/"/g,'&quot;') + '" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
+  playerEl.querySelector('.yt-ext').href = 'https://www.youtube.com/watch?v=' + id;
+  playerEl.hidden = false; document.body.style.overflow = 'hidden';
+  playerEl.querySelector('.yt-close').focus();
+}
+function closeVideo() {
+  playerEl.hidden = true; playerEl.querySelector('.yt-frame').innerHTML = ''; document.body.style.overflow = '';
+}
+playerEl.addEventListener('click', e => { if (e.target === playerEl || e.target.closest('.yt-close')) closeVideo(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !playerEl.hidden) closeVideo(); });
+document.getElementById('heroPlay').addEventListener('click', () => { const s = heroSlides[slideIdx]; if (s && s.yt) openVideo(s.yt, s.title); });
+document.addEventListener('click', e => { const c = e.target.closest('.vcard.has-video'); if (c) openVideo(c.dataset.yt, c.dataset.title); });
+document.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('has-video')) { e.preventDefault(); openVideo(e.target.dataset.yt, e.target.dataset.title); } });
 </script>
 
+<noscript><div style="background:#2a0604;color:#f2ebd7;padding:1rem;text-align:center;font:.85rem Arial,sans-serif;line-height:1.8;">Kappa Alpha Psi Fraternity, Inc. forbids hazing in any form. Report it: <a href="tel:18886684293" style="color:#fff;">1-888-NOT-HAZE</a> &middot; <a href="/docs/kapsi-membership-intake-policy.pdf" style="color:#fff;">Anti-Hazing Policy (PDF)</a><br><a href="/area-chapters.html" style="color:#fff;">Area Chapters</a> &middot; <a href="/resources.html" style="color:#fff;">Resources</a> &middot; <a href="/privacy.html" style="color:#fff;">Privacy Policy</a> &middot; <a href="/terms.html" style="color:#fff;">Terms of Use</a> &middot; <a href="mailto:info@dlakappa.org" style="color:#fff;">info@dlakappa.org</a></div></noscript><div id="site-footer-placeholder"></div>
+<script src="/js/nav.js"></script>
 </body>
 </html>
