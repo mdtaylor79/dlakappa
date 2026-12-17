@@ -1373,3 +1373,35 @@ footer .legal{justify-content:center;text-align:center;gap:6px 16px;}
 @media(max-width:600px){.programs .grid.is-rail{grid-auto-columns:85%}}
 .hero{min-height:82vh}
 .polemarch .message .eyebrow{justify-content:flex-start!important;text-align:left!important}
+.poll-opt{display:flex;align-items:center;gap:.7rem;padding:.75rem .9rem;margin:.45rem 0;border:1px solid #e4d9c3;cursor:pointer;font-size:.97rem;color:#2a1a16;min-height:44px}
+.poll-opt:hover{border-color:#70110c}
+.poll-opt input{accent-color:#70110c;width:18px;height:18px}
+.poll-opt:has(input:checked){border-color:#70110c;background:#fbf7ee}
+.poll-btn{margin-top:1rem;font-family:'Cinzel',serif;font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:.9rem 1.6rem;background:#70110c;color:#f2ebd7;border:0;cursor:pointer;min-height:44px}
+.poll-btn:hover{background:#5a0e09}
+.poll-btn:focus-visible,.poll-opt:focus-within{outline:3px solid #c69a3f;outline-offset:2px}
+/* One banner size on every inner page */
+@media(min-width:768px){.page-hero{min-height:366px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center}.page-hero>.wrap{width:100%}}
+.page-hero p{max-width:720px}
+/* Phones: tighter homepage */
+@media(max-width:600px){
+  .hero{min-height:72vh}
+  .audience-grid{grid-template-columns:1fr 1fr!important;gap:.6rem}
+  .audience-card{padding:.8rem .8rem}
+  .audience-what{font-size:.8rem}
+  .our-chapter{padding-top:40px!important}
+  .our-chapter-grid > div:first-child > div:last-child{display:grid!important;grid-template-columns:1fr 1fr;gap:1rem!important}
+  .our-chapter-grid > div:first-child > div:last-child > div{flex-direction:column;gap:.5rem!important}
+  .our-chapter img[alt="Alumni Chapter Award"]{height:190px!important}
+  .our-chapter .collage-bottom-row img{height:110px!important}
+  .our-chapter > div:last-child{margin-top:1.75rem!important;padding:1.25rem 1rem!important}
+  .our-chapter > div:last-child > div{display:grid!important;grid-template-columns:1fr 1fr;gap:1.1rem .75rem!important}
+  .our-chapter > div:last-child > div > div[style*="width:1px"]{display:none}
+  .our-chapter > div:last-child > div > div svg{display:none}
+  footer .cols{gap:24px!important;padding-bottom:28px!important}
+}
+@media(max-width:600px){
+  img[alt="St. Jude Donation QR Code"]{display:none!important}
+  img[alt="St. Jude Children's Research Hospital"]{height:96px!important;margin:0 auto}
+  img[alt="St. Jude Children's Research Hospital"]+*{margin:0}
+}

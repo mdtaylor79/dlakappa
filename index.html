@@ -226,7 +226,7 @@
         <div style="display:grid;grid-template-rows:auto auto;gap:.5rem;position:relative;">
           <!-- Top large image -->
           <div style="overflow:hidden;clip-path:polygon(0 0,100% 0,85% 100%,0 100%);">
-            <img loading="lazy" decoding="async" src="/img/alumni_chapter_award.webp" alt="Alumni Chapter Award" style="width:100%;height:270px;object-fit:cover;display:block;">
+            <img loading="lazy" decoding="async" src="/img/alumni_chapter_award.webp" alt="Alumni Chapter Award" style="width:100%;height:270px;object-fit:cover;object-position:center 25%;display:block;">
           </div>
           <!-- Bottom row: two images + crest overlay -->
           <div class="collage-bottom-row">
@@ -559,8 +559,37 @@ document.querySelectorAll('.rail-btn').forEach(function(b){b.addEventListener('c
   </div>
 
 </section>
+
+  <section class="home-poll" data-fold-label="Quick Poll" aria-labelledby="poll-title" style="background:#f2ebd7;padding:72px 1.5rem;">
+    <div style="max-width:620px;margin:0 auto;background:#fff;border:1px solid #e4d9c3;border-top:3px solid #70110c;padding:2rem 1.75rem;">
+      <div style="font-size:.68rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#a07a2c;">Community Poll</div>
+      <h2 id="poll-title" style="font-family:'Cinzel',serif;color:#70110c;font-size:clamp(1.3rem,3vw,1.75rem);margin:.5rem 0 1rem;line-height:1.25;">What should the chapter do more of in 2027?</h2>
+      <form id="homePoll" action="https://formspree.io/f/mdaqlbjz" method="POST">
+        <input type="hidden" name="_subject" value="Homepage poll response">
+        <input type="hidden" name="form" value="Homepage poll: What should the chapter do more of in 2027?">
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;">
+        <fieldset style="border:0;padding:0;margin:0;">
+          <legend class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">Choose one</legend>
+          <label class="poll-opt"><input type="radio" name="choice" value="Community service projects" required> Community service projects</label>
+          <label class="poll-opt"><input type="radio" name="choice" value="Kappa League mentoring"> Kappa League mentoring</label>
+          <label class="poll-opt"><input type="radio" name="choice" value="Scholarship and college-prep workshops"> Scholarship and college-prep workshops</label>
+          <label class="poll-opt"><input type="radio" name="choice" value="Family and community socials"> Family and community socials</label>
+        </fieldset>
+        <button type="submit" class="poll-btn">Submit my vote</button>
+        <p id="pollMsg" role="status" aria-live="polite" style="margin:.9rem 0 0;font-size:.9rem;color:#3a2e28;"></p>
+      </form>
+    </div>
+  </section>
 </div><!-- /fold -->
 
+<script>
+(function(){var f=document.getElementById('homePoll');if(!f)return;var m=document.getElementById('pollMsg');
+try{if(localStorage.getItem('dla-poll-2027')){m.textContent='Thanks, your vote is in.';}}catch(e){}
+f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button');b.disabled=true;m.textContent='Sending...';
+fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}}).then(function(r){if(!r.ok)throw 0;
+m.textContent='Thank you! Your vote has been recorded.';f.querySelector('fieldset').disabled=true;try{localStorage.setItem('dla-poll-2027','1')}catch(e){}})
+.catch(function(){b.disabled=false;m.textContent='Sorry, that did not go through. Please try again.';});});})();
+</script>
 <noscript><div style="background:#2a0604;color:#f2ebd7;padding:1rem;text-align:center;font:.85rem Arial,sans-serif;line-height:1.8;">Kappa Alpha Psi Fraternity, Inc. forbids hazing in any form. Report it: <a href="tel:18886684293" style="color:#fff;">1-888-NOT-HAZE</a> &middot; <a href="/docs/kapsi-membership-intake-policy.pdf" style="color:#fff;">Anti-Hazing Policy (PDF)</a><br><a href="/area-chapters.html" style="color:#fff;">Area Chapters</a> &middot; <a href="/resources.html" style="color:#fff;">Resources</a> &middot; <a href="/privacy.html" style="color:#fff;">Privacy Policy</a> &middot; <a href="/terms.html" style="color:#fff;">Terms of Use</a> &middot; <a href="mailto:info@dlakappa.org" style="color:#fff;">info@dlakappa.org</a></div></noscript><div id="site-footer-placeholder"></div>
 <script src="/js/nav.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
