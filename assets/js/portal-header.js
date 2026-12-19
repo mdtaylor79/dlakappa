@@ -138,3 +138,6 @@
     document.body.insertBefore(a, document.body.firstChild);
   });
 })();
+
+/* Site analytics (see /js/track.js) */
+(function(){if(window.__dlaTrackLoaded)return;window.__dlaTrackLoaded=1;var s=document.createElement('script');s.src='/js/track.js';s.async=true;(document.head||document.documentElement).appendChild(s);})();

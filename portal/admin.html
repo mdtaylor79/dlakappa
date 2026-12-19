@@ -118,6 +118,7 @@
         <button class="admin-tab-btn" data-panel="panel-committee-reports">Committee Reports</button>
         <button class="admin-tab-btn" data-panel="panel-announcements">Announcements &amp; Flyers</button>
         <button class="admin-tab-btn" data-panel="panel-social">Social Media</button>
+        <button class="admin-tab-btn" data-panel="panel-analytics">Site Analytics</button>
       </div>
       <div class="admin-tools-links" style="display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.75rem 0 1rem;font-size:.85rem;">
         <span style="font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.7rem;color:#888;">Other admin pages</span>
@@ -292,6 +293,134 @@
             <h2>Links on the site</h2>
             <div id="socList"><p class="ann-empty">Loading...</p></div>
           </div>
+        </div>
+      </div>
+
+      <!-- ============ SITE ANALYTICS PANEL ============ -->
+      <div class="admin-panel" id="panel-analytics">
+        <style>
+#panel-analytics{padding:1rem 0 2rem;font-family:'Archivo',sans-serif;color:#1a1a1a}
+#panel-analytics .an-subs{display:flex;gap:.4rem;border-bottom:2px solid #e4d9c3;margin-bottom:1rem}
+#panel-analytics .an-sub{font-family:'Cinzel',serif;font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.7rem 1.1rem;border:1px solid #e4d9c3;border-bottom:0;background:#fff;color:#70110c;cursor:pointer;margin-bottom:-2px}
+#panel-analytics .an-sub[aria-selected=true]{background:#70110c;color:#f2ebd7;border-color:#70110c}
+#panel-analytics .an-bar{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1rem}
+#panel-analytics .an-bar select,#panel-analytics .an-bar button{padding:.5rem .7rem;border:1px solid #d9ccb4;background:#fff;font:inherit;font-size:.85rem;color:#1a1a1a}
+#panel-analytics .an-bar button{color:#70110c;font-weight:700;cursor:pointer}
+#panel-analytics #anStatus{font-size:.8rem;color:#666;margin-left:auto}
+#panel-analytics .an-kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.6rem;margin-bottom:1rem}
+#panel-analytics .an-kpi{background:#fff;border:1px solid #e4d9c3;border-top:3px solid #70110c;padding:.8rem .9rem}
+#panel-analytics .an-kv{font-family:'Cinzel',serif;font-size:1.35rem;font-weight:700;color:#70110c}
+#panel-analytics .an-kl{font-size:.72rem;color:#555;text-transform:uppercase;letter-spacing:.05em;margin-top:.2rem}
+#panel-analytics .an-grid{display:grid;grid-template-columns:2fr 1fr;gap:1rem;margin-bottom:1rem}
+#panel-analytics .an-grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+#panel-analytics .an-box{background:#fff;border:1px solid #e4d9c3;padding:1rem;min-width:0}
+#panel-analytics .an-box h3{font-family:'Cinzel',serif;font-size:.85rem;color:#70110c;margin:0 0 .6rem;letter-spacing:.05em}
+#panel-analytics .an-help{font-size:.78rem;color:#666;margin:-.3rem 0 .6rem}
+#panel-analytics .an-cv{position:relative;height:260px}
+#panel-analytics .an-tw{overflow-x:auto}
+#panel-analytics .an-t{width:100%;border-collapse:collapse;font-size:.82rem;margin-bottom:.6rem}
+#panel-analytics .an-t th{text-align:left;font-size:.68rem;text-transform:uppercase;letter-spacing:.05em;color:#666;border-bottom:1px solid #e4d9c3;padding:.4rem .5rem;white-space:nowrap}
+#panel-analytics .an-t td{border-bottom:1px solid #f0ebe0;padding:.45rem .5rem;vertical-align:top}
+#panel-analytics .an-t a{color:#70110c;font-weight:600}
+#panel-analytics .an-sub-t{font-size:.72rem;color:#888}
+#panel-analytics .an-click{cursor:pointer}
+#panel-analytics .an-click:hover td{background:#fbf7ee}
+#panel-analytics .an-tag{display:inline-block;font-size:.68rem;font-weight:700;padding:.12rem .45rem;white-space:nowrap}
+#panel-analytics .an-m{background:#70110c;color:#fff}
+#panel-analytics .an-p{background:#f2ebd7;color:#70110c}
+#panel-analytics .an-empty{font-size:.85rem;color:#777}
+#panel-analytics .an-h4{font-family:'Cinzel',serif;color:#70110c;font-size:.85rem;margin:1rem 0 .4rem}
+#panel-analytics .an-heat{display:grid;grid-template-columns:36px repeat(24,1fr);gap:2px;font-size:.62rem;color:#666}
+#panel-analytics .an-hc{height:20px}
+#panel-analytics .an-hd{display:flex;align-items:center}
+#panel-analytics .an-hh{text-align:center}
+#panel-analytics .an-ext label{display:block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#555;margin:.8rem 0 .3rem}
+#panel-analytics .an-ext input{width:100%;box-sizing:border-box;padding:.55rem .65rem;border:1px solid #d9ccb4;font:inherit;font-size:.9rem}
+#panel-analytics .an-ext ol{font-size:.85rem;line-height:1.6;padding-left:1.2rem;margin:.4rem 0}
+#panel-analytics .an-btn{display:inline-block;margin:.3rem .4rem .3rem 0;padding:.6rem 1rem;background:#70110c;color:#f2ebd7;text-decoration:none;font-family:'Cinzel',serif;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border:0;cursor:pointer}
+#panel-analytics #anLookerFrame iframe{width:100%;height:720px;border:1px solid #e4d9c3}
+@media(max-width:900px){#panel-analytics .an-grid,#panel-analytics .an-grid2{grid-template-columns:1fr}}
+        </style>
+        <div class="an-subs" role="tablist" aria-label="Analytics views">
+          <button type="button" class="an-sub" role="tab" aria-selected="true" data-pane="an-pane-own">Our Analytics</button>
+          <button type="button" class="an-sub" role="tab" aria-selected="false" data-pane="an-pane-ext">Google &amp; Clarity</button>
+        </div>
+        <div class="an-pane" id="an-pane-own">
+          <div class="an-bar">
+            <select id="anRange" aria-label="Date range"><option value="today">Today</option><option value="7">Last 7 days</option><option value="30" selected>Last 30 days</option><option value="90">Last 90 days</option><option value="365">Last 12 months</option></select>
+            <select id="anAud" aria-label="Audience"><option value="all">Everyone</option><option value="member">Members only</option><option value="public">Public only</option></select>
+            <select id="anArea" aria-label="Area"><option value="all">Whole site</option><option value="public">Public website</option><option value="portal">Member portal</option></select>
+            <button type="button" id="anRefresh">Refresh</button>
+            <button type="button" id="anCsv">Download CSV</button>
+            <span id="anStatus"></span>
+          </div>
+          <div class="an-kpis" id="anKpis"></div>
+          <div class="an-grid">
+            <div class="an-box"><h3>Page views per day</h3><div class="an-cv"><canvas id="anDaily"></canvas></div></div>
+            <div class="an-box"><h3>Devices</h3><div class="an-cv"><canvas id="anDevices"></canvas></div></div>
+          </div>
+          <div class="an-grid2">
+            <div class="an-box"><h3>How people find us</h3><div class="an-cv"><canvas id="anSources"></canvas></div></div>
+            <div class="an-box"><h3>Busiest days and hours</h3><p class="an-help">Darker means more page views (Central time).</p><div id="anHeat"></div></div>
+          </div>
+          <div class="an-box" style="margin-bottom:1rem"><h3>Pages</h3><p class="an-help">Avg scroll shows how far down the page people get. Members shows the share of views by signed-in brothers.</p><div id="anPages"></div></div>
+          <div class="an-grid2">
+            <div class="an-box"><h3>Where people spend the most time</h3><div id="anTimePages"></div></div>
+            <div class="an-box"><h3>Sources and campaigns</h3><div id="anSrcT"></div><div id="anCamp"></div></div>
+          </div>
+          <div class="an-grid2">
+            <div class="an-box"><h3>Landing pages</h3><div id="anEntry"></div></div>
+            <div class="an-box"><h3>Exit pages</h3><div id="anExit"></div></div>
+          </div>
+          <div class="an-box" style="margin-bottom:1rem"><h3>Brothers on the site</h3><p class="an-help">Brothers are identified when they are signed in to the portal on that browser. Click a name to see the pages he viewed.</p><div id="anMembers"></div><div id="anMemberDetail"></div></div>
+          <div class="an-box" style="margin-bottom:1rem"><h3>What people click</h3><p class="an-help">Tickets, phone numbers, emails, downloads, social icons, buttons and forms.</p><div id="anClicks"></div></div>
+          <div class="an-grid2">
+            <div class="an-box"><h3>Recent visits</h3><div id="anRecent"></div></div>
+            <div class="an-box"><h3>Browsers, systems and time zones</h3><div id="anTech"></div></div>
+          </div>
+        </div>
+        <div class="an-pane an-ext" id="an-pane-ext" hidden>
+          <div class="an-grid2">
+            <form class="an-box" id="anExtForm">
+              <h3>Connect Google Analytics and Microsoft Clarity</h3>
+              <p class="an-help">Paste the IDs here and every page loads them automatically. No code edits. Visitors are labeled "member" or "public" in both tools (names are never sent to Google or Microsoft).</p>
+              <label for="anGa">Google Analytics 4 Measurement ID</label>
+              <input id="anGa" placeholder="G-XXXXXXXXXX" autocomplete="off">
+              <div style="font-size:.8rem;margin-top:.3rem">Status: <span id="anGaState"></span></div>
+              <label for="anClarity">Microsoft Clarity project ID</label>
+              <input id="anClarity" placeholder="e.g. abcd1234ef" autocomplete="off">
+              <div style="font-size:.8rem;margin-top:.3rem">Status: <span id="anClState"></span></div>
+              <label for="anLooker">Looker Studio report embed link (optional)</label>
+              <input id="anLooker" placeholder="https://lookerstudio.google.com/embed/reporting/..." autocomplete="off">
+              <button type="submit" class="an-btn" style="margin-top:1rem">Save</button>
+              <p id="anExtMsg" role="status" aria-live="polite" style="font-size:.85rem;margin:.5rem 0 0"></p>
+            </form>
+            <div class="an-box">
+              <h3>Open the dashboards</h3>
+              <a class="an-btn" href="https://analytics.google.com/" target="_blank" rel="noopener">Google Analytics</a>
+              <a class="an-btn" href="https://clarity.microsoft.com/projects" target="_blank" rel="noopener">Microsoft Clarity</a>
+              <a class="an-btn" href="https://lookerstudio.google.com/" target="_blank" rel="noopener">Looker Studio</a>
+              <h3 style="margin-top:1rem">Setting up Google Analytics</h3>
+              <ol>
+                <li>Go to analytics.google.com and sign in with the chapter's Google account.</li>
+                <li>Create a property named "DLA Kappas website" and choose a Web data stream for https://dlakappa.org.</li>
+                <li>Copy the Measurement ID (starts with G-) and paste it on the left.</li>
+              </ol>
+              <h3>Setting up Microsoft Clarity (heatmaps and recordings)</h3>
+              <ol>
+                <li>Go to clarity.microsoft.com and sign in.</li>
+                <li>Add a new project for https://dlakappa.org.</li>
+                <li>Under Settings, Setup, copy the project ID (the short code) and paste it on the left.</li>
+              </ol>
+              <h3>Showing Google Analytics here</h3>
+              <ol>
+                <li>In Looker Studio, create a report from your Google Analytics property.</li>
+                <li>Choose File, Embed report, turn on embedding and copy the embed URL.</li>
+                <li>Paste it on the left. The report appears below for any admin signed in to Google.</li>
+              </ol>
+            </div>
+          </div>
+          <div class="an-box"><h3>Google Analytics report</h3><div id="anLookerFrame"></div></div>
         </div>
       </div>
 
@@ -2211,6 +2340,7 @@
 <script src="../assets/js/admin-budget.js"></script>
 <script src="../assets/js/admin-announcements.js"></script>
 <script src="../assets/js/admin-social.js"></script>
+<script src="../assets/js/admin-analytics.js"></script>
 <script src="../assets/js/admin-blog.js"></script>
 <script src="../assets/js/admin-community-service.js"></script>
 <script src="../assets/js/admin-volunteer.js"></script>
