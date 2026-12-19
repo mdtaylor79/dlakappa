@@ -1515,3 +1515,6 @@ a.ann-strip-pic:hover img{transform:scale(1.06)}
 #followRow img{width:44px;height:44px;object-fit:contain;border-radius:10px;display:block}
 .follow-band .follow-more{display:inline-block;margin-top:1rem;color:#c69a3f;font-weight:700;font-size:.85rem;letter-spacing:.06em;text-decoration:none}
 .follow-band .follow-more:hover{text-decoration:underline}
+/* Flyers keep their own shape (portrait or wide) */
+.flyer-img img{aspect-ratio:auto;height:auto;max-height:440px;object-fit:contain;margin:0 auto}
+.flyer-img{display:flex;justify-content:center}
