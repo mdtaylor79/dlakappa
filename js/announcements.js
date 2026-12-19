@@ -13,25 +13,56 @@
     return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', timeZone: 'America/Chicago' }) +
       ' \u00b7 ' + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/Chicago' });
   }
-  var hidden = []; try { hidden = JSON.parse(sessionStorage.getItem('dla-ann-hide') || '[]'); } catch (e) {}
   fetch(URL, { headers: { apikey: KEY, Authorization: 'Bearer ' + KEY } })
     .then(function (r) { return r.ok ? r.json() : []; })
     .then(function (rows) {
       if (!Array.isArray(rows)) return;
       if (strip) {
-        var a = rows.filter(function (r) { return r.show_on_home && hidden.indexOf(r.id) < 0; });
+        var a = rows.filter(function (r) { return r.show_on_home; });
         if (a.length) {
-          strip.innerHTML = '<div class="ann-strip-in"><span class="ann-strip-tag">Announcement</span><div class="ann-strip-items">' +
-            a.map(function (r) {
-              var u = safeUrl(r.link_url);
-              return '<p class="ann-strip-item"><strong>' + esc(r.title) + '</strong>' + (r.body ? ' <span>' + esc(r.body) + '</span>' : '') +
-                (u ? ' <a href="' + esc(u) + '"' + ext(u) + '>' + esc(r.link_label || 'Details') + ' &rarr;</a>' : '') + '</p>';
-            }).join('') + '</div><button type="button" class="ann-strip-x" aria-label="Dismiss announcement">&times;</button></div>';
+          var slides = a.map(function (r, i) {
+            var u = safeUrl(r.link_url), im = safeUrl(r.image_url);
+            var pic = im ? (u ? '<a class="ann-strip-pic" href="' + esc(u) + '"' + ext(u) + ' tabindex="-1" aria-hidden="true">' : '<span class="ann-strip-pic">') +
+              '<img src="' + esc(im) + '" alt="" decoding="async">' + (u ? '</a>' : '</span>') : '';
+            var date = r.event_date ? '<span class="ann-strip-date">' + esc(when(r.event_date)) + '</span> ' : '';
+            return '<div class="ann-strip-row' + (im ? ' has-pic' : '') + '" role="group" aria-roledescription="slide" aria-label="' + (i + 1) + ' of ' + a.length + '"' + (i ? ' hidden' : '') + '>' + pic +
+              '<p class="ann-strip-item">' + date + '<strong>' + esc(r.title) + '</strong>' + (r.body && r.kind !== 'flyer' ? ' <span>' + esc(r.body) + '</span>' : '') +
+              (r.location ? ' <span class="ann-strip-loc">' + esc(r.location) + '</span>' : '') +
+              (u ? ' <a href="' + esc(u) + '"' + ext(u) + '>' + esc(r.link_label || 'Details') + ' &rarr;</a>' : '') + '</p></div>';
+          }).join('');
+          var many = a.length > 1;
+          strip.innerHTML = '<div class="ann-strip-in"><span class="ann-strip-tag">' + (many ? 'Upcoming' : 'Announcement') + '</span>' +
+            '<div class="ann-strip-items" aria-live="off">' + slides + '</div>' +
+            (many ? '<div class="ann-strip-nav"><button type="button" class="ann-strip-btn" data-d="-1" aria-label="Previous announcement">&#8249;</button>' +
+              '<span class="ann-strip-count" aria-hidden="true">1 / ' + a.length + '</span>' +
+              '<button type="button" class="ann-strip-btn" data-d="1" aria-label="Next announcement">&#8250;</button>' +
+              '<button type="button" class="ann-strip-btn ann-strip-pause" aria-label="Pause rotation">&#10074;&#10074;</button></div>' : '') + '</div>';
+          if (many) strip.setAttribute('aria-roledescription', 'carousel');
           strip.hidden = false;
-          strip.querySelector('.ann-strip-x').addEventListener('click', function () {
-            try { sessionStorage.setItem('dla-ann-hide', JSON.stringify(hidden.concat(a.map(function (r) { return r.id; })))); } catch (e) {}
-            strip.hidden = true;
-          });
+          if (many) {
+            var rowsEl = strip.querySelectorAll('.ann-strip-row'), cur = 0, timer = null, paused = false, hover = false;
+            var count = strip.querySelector('.ann-strip-count'), pauseBtn = strip.querySelector('.ann-strip-pause');
+            var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+            function go(n) {
+              rowsEl[cur].hidden = true; cur = (n + rowsEl.length) % rowsEl.length; rowsEl[cur].hidden = false;
+              rowsEl[cur].classList.remove('ann-in'); void rowsEl[cur].offsetWidth; rowsEl[cur].classList.add('ann-in');
+              count.textContent = (cur + 1) + ' / ' + rowsEl.length;
+            }
+            function tick() { clearInterval(timer); timer = null; if (!paused && !hover) timer = setInterval(function () { go(cur + 1); }, 6000); }
+            strip.querySelectorAll('.ann-strip-btn[data-d]').forEach(function (b) {
+              b.addEventListener('click', function () { go(cur + (+b.getAttribute('data-d'))); tick(); });
+            });
+            pauseBtn.addEventListener('click', function () {
+              paused = !paused; pauseBtn.innerHTML = paused ? '&#9654;' : '&#10074;&#10074;';
+              pauseBtn.setAttribute('aria-label', paused ? 'Play rotation' : 'Pause rotation'); tick();
+            });
+            strip.addEventListener('mouseenter', function () { hover = true; tick(); });
+            strip.addEventListener('mouseleave', function () { hover = false; tick(); });
+            strip.addEventListener('focusin', function () { hover = true; tick(); });
+            strip.addEventListener('focusout', function () { hover = false; tick(); });
+            if (reduce) { paused = true; pauseBtn.innerHTML = '&#9654;'; pauseBtn.setAttribute('aria-label', 'Play rotation'); }
+            tick();
+          }
         }
       }
       if (flyers) {

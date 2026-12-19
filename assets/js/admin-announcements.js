@@ -27,7 +27,7 @@
     $('annSave').textContent = 'Publish'; $('annCancel').style.display = 'none';
     var now = new Date(); $('annStart').value = toLocal(now.toISOString());
     var end = new Date(now.getTime() + 14 * 864e5); $('annEnd').value = toLocal(end.toISOString());
-    $('annPreview').innerHTML = ''; $('annImageUrl').value = ''; $('annPublished').checked = true;
+    $('annPreview').innerHTML = ''; $('annImageUrl').value = ''; $('annClearImg').style.display = 'none'; $('annPublished').checked = true;
     $('annHome').checked = true; $('annEvents').checked = true; syncKind();
   }
   function fill(r) {
@@ -37,7 +37,7 @@
     $('annEventDate').value = toLocal(r.event_date); $('annLocation').value = r.location || ''; $('annHost').value = r.host || '';
     $('annStart').value = toLocal(r.starts_at); $('annEnd').value = toLocal(r.ends_at);
     $('annHome').checked = r.show_on_home; $('annEvents').checked = r.show_on_events; $('annPublished').checked = r.published;
-    $('annImageUrl').value = r.image_url || ''; $('annPreview').innerHTML = r.image_url ? '<img src="' + esc(r.image_url) + '" alt="">' : '';
+    $('annImageUrl').value = r.image_url || ''; $('annPreview').innerHTML = r.image_url ? '<img src="' + esc(r.image_url) + '" alt="">' : ''; $('annClearImg').style.display = r.image_url ? '' : 'none';
     syncKind(); root.scrollIntoView({ behavior: 'smooth' });
   }
   function render() {
@@ -71,8 +71,9 @@
   $('annKind').addEventListener('change', syncKind);
   $('annFile').addEventListener('change', function () {
     var f = this.files[0]; if (!f) return;
-    $('annPreview').innerHTML = '<img src="' + URL.createObjectURL(f) + '" alt="">';
+    $('annPreview').innerHTML = '<img src="' + URL.createObjectURL(f) + '" alt="">'; $('annClearImg').style.display = '';
   });
+  $('annClearImg').addEventListener('click', function () { $('annFile').value = ''; $('annImageUrl').value = ''; $('annPreview').innerHTML = ''; this.style.display = 'none'; });
   $('annCancel').addEventListener('click', resetForm);
   $('annList').addEventListener('click', async function (e) {
     var id = e.target.getAttribute('data-edit');

@@ -210,11 +210,12 @@
             <input type="text" id="annTitle" maxlength="160" required placeholder="e.g. Chapter meeting moved to January 10">
             <label for="annBody">Details <span style="text-transform:none;font-weight:400">(optional)</span></label>
             <textarea id="annBody" maxlength="600" placeholder="Short description"></textarea>
+            <label for="annFile">Image <span style="text-transform:none;font-weight:400">(required for flyers, optional eye-catcher for announcements; JPG, PNG or WebP under 8 MB)</span></label>
+            <input type="file" id="annFile" accept="image/jpeg,image/png,image/webp">
+            <input type="hidden" id="annImageUrl">
+            <div id="annPreview"></div>
+            <button type="button" id="annClearImg" style="display:none;margin-top:.4rem;font-size:.75rem;padding:.3rem .6rem;border:1px solid #d9ccb4;background:#fff;color:#a11;cursor:pointer">Remove image</button>
             <div class="ann-flyer-only">
-              <label for="annFile">Flyer image (JPG, PNG or WebP, under 8 MB)</label>
-              <input type="file" id="annFile" accept="image/jpeg,image/png,image/webp">
-              <input type="hidden" id="annImageUrl">
-              <div id="annPreview"></div>
               <label for="annEventDate">Event date and time</label>
               <input type="datetime-local" id="annEventDate">
               <label for="annLocation">Location</label>
