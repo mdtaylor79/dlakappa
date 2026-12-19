@@ -117,6 +117,7 @@
         <button class="admin-tab-btn" data-panel="panel-event-roster">Event Signup Roster</button>
         <button class="admin-tab-btn" data-panel="panel-committee-reports">Committee Reports</button>
         <button class="admin-tab-btn" data-panel="panel-announcements">Announcements &amp; Flyers</button>
+        <button class="admin-tab-btn" data-panel="panel-social">Social Media</button>
       </div>
       <div class="admin-tools-links" style="display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:.75rem 0 1rem;font-size:.85rem;">
         <span style="font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.7rem;color:#888;">Other admin pages</span>
@@ -168,37 +169,37 @@
       <!-- ============ ANNOUNCEMENTS & FLYERS PANEL ============ -->
       <div class="admin-panel" id="panel-announcements">
         <style>
-#panel-announcements{padding:1rem 0 2rem;font-family:'Archivo',sans-serif;color:#1a1a1a}
-#panel-announcements .ann-wrap{display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:1.5rem;align-items:start}
-#panel-announcements .ann-card{background:#fff;border:1px solid #e4d9c3;border-top:3px solid #70110c;padding:1.25rem}
-#panel-announcements h2{font-family:'Cinzel',serif;color:#70110c;font-size:1rem;margin:0 0 .3rem}
-#panel-announcements .ann-help{font-size:.82rem;color:#555;margin:0 0 1rem;line-height:1.5}
-#panel-announcements label{display:block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#555;margin:.8rem 0 .3rem}
-#panel-announcements input[type=text],#panel-announcements input[type=url],#panel-announcements input[type=datetime-local],#panel-announcements select,#panel-announcements textarea{width:100%;box-sizing:border-box;padding:.55rem .65rem;border:1px solid #d9ccb4;font:inherit;font-size:.9rem;background:#fff}
-#panel-announcements textarea{min-height:70px;resize:vertical}
-#panel-announcements .ann-2{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
-#panel-announcements .ann-2>div{min-width:0}
-#panel-announcements input[type=datetime-local]{font-size:.8rem;padding:.5rem .4rem}
-#panel-announcements .ann-checks{display:flex;flex-wrap:wrap;gap:.4rem 1rem;margin-top:.9rem}
-#panel-announcements .ann-checks label{display:flex;align-items:center;gap:.4rem;margin:0;text-transform:none;letter-spacing:0;font-size:.88rem;font-weight:600;color:#1a1a1a}
-#panel-announcements #annPreview img{max-width:100%;max-height:160px;margin-top:.5rem;border:1px solid #e4d9c3}
-#panel-announcements .ann-btns{display:flex;gap:.5rem;margin-top:1.1rem}
-#panel-announcements .ann-btns button{font-family:'Cinzel',serif;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.75rem 1.2rem;border:1px solid #70110c;cursor:pointer;min-height:42px}
-#panel-announcements #annSave{background:#70110c;color:#f2ebd7}
-#panel-announcements #annCancel{background:#fff;color:#70110c}
-#panel-announcements #annMsg{font-size:.85rem;margin:.7rem 0 0;min-height:1.2em}
-#panel-announcements .ann-row{display:flex;gap:.9rem;align-items:center;padding:.8rem 0;border-bottom:1px solid #eee}
-#panel-announcements .ann-thumb{width:96px;height:54px;object-fit:cover;flex:none;border:1px solid #e4d9c3}
-#panel-announcements .ann-thumb-txt{display:flex;align-items:center;justify-content:center;background:#f2ebd7;color:#70110c;font-size:.7rem;font-weight:700;text-transform:uppercase}
-#panel-announcements .ann-info{flex:1;min-width:0}
-#panel-announcements .ann-title{font-weight:700;font-size:.92rem}
-#panel-announcements .ann-meta{font-size:.78rem;color:#666;margin-top:.2rem}
-#panel-announcements .ann-badge{display:inline-block;color:#fff;font-size:.62rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.15rem .45rem;margin-left:.3rem;vertical-align:middle}
-#panel-announcements .ann-actions{display:flex;gap:.4rem;flex:none}
-#panel-announcements .ann-actions button{font-size:.75rem;font-weight:600;padding:.4rem .7rem;border:1px solid #d9ccb4;background:#fff;color:#70110c;cursor:pointer}
-#panel-announcements .ann-actions .ann-del{color:#a11}
-#panel-announcements .ann-empty{color:#666;font-size:.9rem}
-@media(max-width:860px){#panel-announcements .ann-wrap{grid-template-columns:1fr}}
+:is(#panel-announcements,#panel-social){padding:1rem 0 2rem;font-family:'Archivo',sans-serif;color:#1a1a1a}
+:is(#panel-announcements,#panel-social) .ann-wrap{display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:1.5rem;align-items:start}
+:is(#panel-announcements,#panel-social) .ann-card{background:#fff;border:1px solid #e4d9c3;border-top:3px solid #70110c;padding:1.25rem}
+:is(#panel-announcements,#panel-social) h2{font-family:'Cinzel',serif;color:#70110c;font-size:1rem;margin:0 0 .3rem}
+:is(#panel-announcements,#panel-social) .ann-help{font-size:.82rem;color:#555;margin:0 0 1rem;line-height:1.5}
+:is(#panel-announcements,#panel-social) label{display:block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#555;margin:.8rem 0 .3rem}
+:is(#panel-announcements,#panel-social) input[type=text],:is(#panel-announcements,#panel-social) input[type=url],:is(#panel-announcements,#panel-social) input[type=datetime-local],:is(#panel-announcements,#panel-social) select,:is(#panel-announcements,#panel-social) textarea{width:100%;box-sizing:border-box;padding:.55rem .65rem;border:1px solid #d9ccb4;font:inherit;font-size:.9rem;background:#fff}
+:is(#panel-announcements,#panel-social) textarea{min-height:70px;resize:vertical}
+:is(#panel-announcements,#panel-social) .ann-2{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+:is(#panel-announcements,#panel-social) .ann-2>div{min-width:0}
+:is(#panel-announcements,#panel-social) input[type=datetime-local]{font-size:.8rem;padding:.5rem .4rem}
+:is(#panel-announcements,#panel-social) .ann-checks{display:flex;flex-wrap:wrap;gap:.4rem 1rem;margin-top:.9rem}
+:is(#panel-announcements,#panel-social) .ann-checks label{display:flex;align-items:center;gap:.4rem;margin:0;text-transform:none;letter-spacing:0;font-size:.88rem;font-weight:600;color:#1a1a1a}
+:is(#panel-announcements,#panel-social) #annPreview img{max-width:100%;max-height:160px;margin-top:.5rem;border:1px solid #e4d9c3}
+:is(#panel-announcements,#panel-social) .ann-btns{display:flex;gap:.5rem;margin-top:1.1rem}
+:is(#panel-announcements,#panel-social) .ann-btns button{font-family:'Cinzel',serif;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.75rem 1.2rem;border:1px solid #70110c;cursor:pointer;min-height:42px}
+:is(#panel-announcements,#panel-social) #annSave{background:#70110c;color:#f2ebd7}
+:is(#panel-announcements,#panel-social) #annCancel{background:#fff;color:#70110c}
+:is(#panel-announcements,#panel-social) #annMsg{font-size:.85rem;margin:.7rem 0 0;min-height:1.2em}
+:is(#panel-announcements,#panel-social) .ann-row{display:flex;gap:.9rem;align-items:center;padding:.8rem 0;border-bottom:1px solid #eee}
+:is(#panel-announcements,#panel-social) .ann-thumb{width:96px;height:54px;object-fit:cover;flex:none;border:1px solid #e4d9c3}
+:is(#panel-announcements,#panel-social) .ann-thumb-txt{display:flex;align-items:center;justify-content:center;background:#f2ebd7;color:#70110c;font-size:.7rem;font-weight:700;text-transform:uppercase}
+:is(#panel-announcements,#panel-social) .ann-info{flex:1;min-width:0}
+:is(#panel-announcements,#panel-social) .ann-title{font-weight:700;font-size:.92rem}
+:is(#panel-announcements,#panel-social) .ann-meta{font-size:.78rem;color:#666;margin-top:.2rem}
+:is(#panel-announcements,#panel-social) .ann-badge{display:inline-block;color:#fff;font-size:.62rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.15rem .45rem;margin-left:.3rem;vertical-align:middle}
+:is(#panel-announcements,#panel-social) .ann-actions{display:flex;gap:.4rem;flex:none}
+:is(#panel-announcements,#panel-social) .ann-actions button{font-size:.75rem;font-weight:600;padding:.4rem .7rem;border:1px solid #d9ccb4;background:#fff;color:#70110c;cursor:pointer}
+:is(#panel-announcements,#panel-social) .ann-actions .ann-del{color:#a11}
+:is(#panel-announcements,#panel-social) .ann-empty{color:#666;font-size:.9rem}
+@media(max-width:860px){:is(#panel-announcements,#panel-social) .ann-wrap{grid-template-columns:1fr}}
         </style>
         <div class="ann-wrap">
           <form class="ann-card" id="annForm" novalidate>
@@ -243,6 +244,53 @@
             <h2>Posted items</h2>
             <p class="ann-help">Live items are on the website now. Expired items stay here so you can reuse them; edit the dates to bring one back.</p>
             <div id="annList"><p class="ann-empty">Loading...</p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ============ SOCIAL MEDIA PANEL ============ -->
+      <div class="admin-panel" id="panel-social">
+        <style>
+#panel-social{padding:1rem 0 2rem;font-family:'Archivo',sans-serif;color:#1a1a1a}
+#panel-social .soc-tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.7rem;margin-bottom:1.5rem}
+#panel-social .soc-tool{display:flex;flex-direction:column;gap:.25rem;padding:.9rem 1rem;background:#fff;border:1px solid #e4d9c3;border-left:4px solid #70110c;text-decoration:none;color:#1a1a1a}
+#panel-social .soc-tool:hover{border-color:#70110c}
+#panel-social .soc-tool strong{color:#70110c}
+#panel-social .soc-tool span{font-size:.8rem;color:#555}
+#panel-social .soc-h{font-family:'Cinzel',serif;font-size:.85rem;color:#70110c;margin:1rem 0 .2rem;letter-spacing:.06em}
+#panel-social .ann-meta a{color:#70110c;word-break:break-all}
+        </style>
+        <div class="ann-card" style="margin-bottom:1.25rem">
+          <h2>Post to social media</h2>
+          <p class="ann-help">Write once, post everywhere: use Meta Business Suite for Facebook and Instagram together, and Buffer for the rest. Each opens in a new tab and uses the chapter's own logins.</p>
+          <div class="soc-tools"><a class="soc-tool" href="https://business.facebook.com/latest/composer" target="_blank" rel="noopener"><strong>Meta Business Suite</strong><span>Post and schedule to Facebook and Instagram together</span></a><a class="soc-tool" href="https://publish.buffer.com/" target="_blank" rel="noopener"><strong>Buffer</strong><span>Post to X, TikTok, LinkedIn and YouTube Shorts from one screen</span></a><a class="soc-tool" href="https://studio.youtube.com/" target="_blank" rel="noopener"><strong>YouTube Studio</strong><span>Upload chapter and Kappa League videos</span></a><a class="soc-tool" href="https://www.tiktok.com/tiktokstudio/upload" target="_blank" rel="noopener"><strong>TikTok Studio</strong><span>Upload and schedule TikTok videos</span></a><a class="soc-tool" href="https://www.canva.com/" target="_blank" rel="noopener"><strong>Canva</strong><span>Design flyers and social graphics</span></a><a class="soc-tool" href="/social.html" target="_blank" rel="noopener"><strong>Follow Us page</strong><span>See what visitors see</span></a></div>
+        </div>
+        <div class="ann-wrap">
+          <form class="ann-card" id="socForm" novalidate>
+            <h2 id="socFormTitle">Add a link</h2>
+            <p class="ann-help">Links show on the <a href="/social.html" target="_blank" rel="noopener">Follow Us</a> page. Tick <strong>Homepage icon</strong> to also show the icon in the homepage "Follow DLA Kappas" row. Lower order numbers show first.</p>
+            <label for="socSection">Section</label>
+            <select id="socSection"><option value="chapter">The Chapter</option><option value="kappa-league">Kappa League</option><option value="link">Quick Links</option></select>
+            <div class="ann-2">
+              <div><label for="socPlatform">Platform</label><select id="socPlatform"><option value="facebook">Facebook</option><option value="instagram">Instagram</option><option value="tiktok">TikTok</option><option value="youtube">YouTube</option><option value="x">X</option><option value="linkedin">LinkedIn</option><option value="threads">Threads</option><option value="website">Website / other link</option></select></div>
+              <div><label for="socOrder">Order</label><input type="text" id="socOrder" inputmode="numeric" value="0"></div>
+            </div>
+            <label for="socLabel">Name shown</label>
+            <input type="text" id="socLabel" maxlength="80" required placeholder="e.g. Instagram">
+            <label for="socHandle">Handle <span style="text-transform:none;font-weight:400">(optional)</span></label>
+            <input type="text" id="socHandle" maxlength="60" placeholder="@dlanupes">
+            <label for="socUrl">Link</label>
+            <input type="url" id="socUrl" required placeholder="https://www.instagram.com/...">
+            <div class="ann-checks">
+              <label><input type="checkbox" id="socFooter"> Homepage icon</label>
+              <label><input type="checkbox" id="socActive" checked> Show on site</label>
+            </div>
+            <div class="ann-btns"><button type="submit" id="socSave" style="background:#70110c;color:#f2ebd7;font-family:'Cinzel',serif;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.75rem 1.2rem;border:1px solid #70110c;cursor:pointer">Add link</button><button type="button" id="socCancel" style="display:none;background:#fff;color:#70110c;font-family:'Cinzel',serif;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.75rem 1.2rem;border:1px solid #70110c;cursor:pointer">Cancel edit</button></div>
+            <p id="socMsg" role="status" aria-live="polite" style="font-size:.85rem;margin:.7rem 0 0;min-height:1.2em"></p>
+          </form>
+          <div class="ann-card">
+            <h2>Links on the site</h2>
+            <div id="socList"><p class="ann-empty">Loading...</p></div>
           </div>
         </div>
       </div>
@@ -2162,6 +2210,7 @@
 <script src="../assets/js/admin-training-report.js"></script>
 <script src="../assets/js/admin-budget.js"></script>
 <script src="../assets/js/admin-announcements.js"></script>
+<script src="../assets/js/admin-social.js"></script>
 <script src="../assets/js/admin-blog.js"></script>
 <script src="../assets/js/admin-community-service.js"></script>
 <script src="../assets/js/admin-volunteer.js"></script>

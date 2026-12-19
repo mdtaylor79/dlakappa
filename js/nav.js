@@ -41,6 +41,7 @@
           <a href="/events/our_community.html">Our Community</a>
           <a href="/blog/">DLA News</a>
           <a href="/videos.html">Video Library</a>
+          <a href="/social.html">Social Media</a>
           <a href="/newsletter.html">The DLA Chronicle (Newsletter)</a>
         </div>
       </li>
@@ -186,6 +187,7 @@
           <li><a href="/area-chapters.html">Area Alumni &amp; Undergraduate Chapters &rarr;</a></li>
           <li><a href="/resources.html">Resources &amp; Helpful Links &rarr;</a></li>
           <li><a href="/newsletter.html">Get The DLA Chronicle newsletter &rarr;</a></li>
+          <li><a href="/social.html">Follow us on social media &rarr;</a></li>
         </ul>
       </div>
       <div class="brand-col">
@@ -196,6 +198,7 @@
           <a href="https://www.facebook.com/dlanupes/" target="_blank" rel="noopener" aria-label="Facebook"><img src="/img/facebook_icon.png" alt="Facebook" style="width:28px;height:28px;object-fit:contain;display:block;"></a>
           <a href="https://www.instagram.com/dlanupes/" target="_blank" rel="noopener" aria-label="Instagram"><img src="/img/Instagram_icon.png" alt="Instagram" style="width:28px;height:28px;object-fit:contain;display:block;"></a>
           <a href="https://www.youtube.com/@DLAKappas" target="_blank" rel="noopener" aria-label="YouTube"><img src="/img/youtube_icon.png" alt="YouTube" style="width:28px;height:28px;object-fit:contain;display:block;"></a>
+          <a href="https://www.tiktok.com/@dlakappas" target="_blank" rel="noopener" aria-label="TikTok"><img src="/img/tiktok_icon.svg" alt="TikTok" style="width:28px;height:28px;object-fit:contain;display:block;"></a>
           <a href="https://x.com/DNupes" target="_blank" rel="noopener" aria-label="X (Twitter)"><img src="/img/x_icon.svg" alt="X" style="width:28px;height:28px;object-fit:contain;display:block;"></a>
         </div>
       </div>
