@@ -1405,3 +1405,38 @@ footer .legal{justify-content:center;text-align:center;gap:6px 16px;}
   img[alt="St. Jude Children's Research Hospital"]{height:96px!important;margin:0 auto}
   img[alt="St. Jude Children's Research Hospital"]+*{margin:0}
 }
+/* Announcement strip (homepage) */
+.ann-strip{background:#f2ebd7;border-bottom:1px solid #e4d9c3;border-top:3px solid #c69a3f}
+.ann-strip-in{max-width:1180px;margin:0 auto;padding:.9rem 1.5rem;display:flex;align-items:center;gap:1rem}
+.ann-strip-tag{flex:none;font-family:'Cinzel',serif;font-size:.64rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#f2ebd7;background:#70110c;padding:.35rem .6rem}
+.ann-strip-items{flex:1;min-width:0}
+.ann-strip-item{margin:0;color:#2a1a16;font-size:.95rem;line-height:1.5}
+.ann-strip-item+.ann-strip-item{margin-top:.3rem}
+.ann-strip-item strong{color:#70110c}
+.ann-strip-item a{color:#70110c;font-weight:700;white-space:nowrap}
+.ann-strip-x{flex:none;width:40px;height:40px;border:0;background:none;color:#70110c;font-size:1.5rem;cursor:pointer}
+.ann-strip-x:focus-visible,.ann-strip-item a:focus-visible{outline:3px solid #c69a3f;outline-offset:2px}
+@media(max-width:600px){.ann-strip-in{align-items:flex-start;padding:.75rem 1rem;gap:.6rem}.ann-strip-tag{display:none}.ann-strip-item{font-size:.88rem}}
+/* Flyers (events page) */
+.flyer-sec{background:#f9f5ee;padding:56px 0 64px;border-bottom:1px solid #e4d9c3}
+.flyer-sec .wrap{max-width:1180px;margin:0 auto;padding:0 2rem}
+.flyer-head{text-align:center;margin-bottom:2rem}
+.flyer-head h2{font-family:'Cinzel',serif;color:#70110c;font-size:clamp(1.4rem,3vw,2rem);margin:.4rem 0}
+.flyer-head p{color:#555;max-width:640px;margin:.5rem auto 0;font-size:.95rem}
+.flyer-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.5rem}
+.flyer-card{background:#fff;border:1px solid #e4d9c3;display:flex;flex-direction:column}
+.flyer-img{display:block;background:#111}
+.flyer-img img{display:block;width:100%;aspect-ratio:2/1;object-fit:cover}
+.flyer-img:focus-visible{outline:3px solid #c69a3f;outline-offset:2px}
+.flyer-body{padding:1.1rem 1.2rem 1.3rem;display:flex;flex-direction:column;gap:.35rem;flex:1}
+.flyer-date{font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#a07a2c}
+.flyer-body h3{font-family:'Cinzel',serif;color:#70110c;font-size:1.1rem;margin:0;line-height:1.3}
+.flyer-body p{margin:0;color:#3a2e28;font-size:.9rem;line-height:1.55}
+.flyer-body .flyer-loc{font-weight:600}
+.flyer-body .flyer-host{font-size:.8rem;color:#777}
+.flyer-btn{align-self:flex-start;margin-top:auto;padding:.7rem 1.2rem;background:#70110c;color:#f2ebd7;font-family:'Cinzel',serif;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.flyer-btn:hover{background:#5a0e09}
+.flyer-btn:focus-visible{outline:3px solid #c69a3f;outline-offset:2px}
+.flyer-note{text-align:center;font-size:.78rem;color:#777;margin-top:1.5rem}
+@media(max-width:600px){.flyer-sec .wrap{padding:0 1rem}.flyer-grid{grid-template-columns:1fr}}
+.flyer-sec{scroll-margin-top:110px}
