@@ -43,7 +43,16 @@
             var rowsEl = strip.querySelectorAll('.ann-strip-row'), cur = 0, timer = null, paused = false, hover = false;
             var count = strip.querySelector('.ann-strip-count'), pauseBtn = strip.querySelector('.ann-strip-pause');
             var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+            var box = strip.querySelector('.ann-strip-items');
+            var phone = window.matchMedia && matchMedia('(max-width: 600px)');
+            function isPhone() { return phone && phone.matches; }
             function go(n) {
+              if (isPhone()) {
+                cur = (n + rowsEl.length) % rowsEl.length;
+                box.scrollTo({ left: rowsEl[cur].offsetLeft - box.offsetLeft, behavior: reduce ? 'auto' : 'smooth' });
+                count.textContent = (cur + 1) + ' / ' + rowsEl.length;
+                return;
+              }
               rowsEl[cur].hidden = true; cur = (n + rowsEl.length) % rowsEl.length; rowsEl[cur].hidden = false;
               rowsEl[cur].classList.remove('ann-in'); void rowsEl[cur].offsetWidth; rowsEl[cur].classList.add('ann-in');
               count.textContent = (cur + 1) + ' / ' + rowsEl.length;
@@ -60,6 +69,13 @@
             strip.addEventListener('mouseleave', function () { hover = false; tick(); });
             strip.addEventListener('focusin', function () { hover = true; tick(); });
             strip.addEventListener('focusout', function () { hover = false; tick(); });
+            box.addEventListener('scroll', function () {
+              if (!isPhone()) return;
+              var i = Math.round(box.scrollLeft / (rowsEl[0].offsetWidth + 12));
+              if (i !== cur && i >= 0 && i < rowsEl.length) { cur = i; count.textContent = (cur + 1) + ' / ' + rowsEl.length; }
+            }, { passive: true });
+            box.addEventListener('touchstart', function () { hover = true; tick(); }, { passive: true });
+            box.addEventListener('touchend', function () { setTimeout(function () { hover = false; tick(); }, 4000); }, { passive: true });
             if (reduce) { paused = true; pauseBtn.innerHTML = '&#9654;'; pauseBtn.setAttribute('aria-label', 'Play rotation'); }
             tick();
           }

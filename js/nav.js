@@ -271,7 +271,7 @@
         '<a class="ah-tel" href="tel:18886684293">1-888-NOT-HAZE</a></span>' +
         '<button type="button" class="ah-open" aria-haspopup="dialog" aria-controls="ah-modal">Read our anti-hazing policy</button>' +
       '</div>' +
-      '<button type="button" class="ah-x" aria-label="Hide this notice">&times;</button>';
+      '';
 
     const modal = document.createElement('div');
     modal.id = 'ah-modal';
@@ -314,13 +314,9 @@
         '</div>' +
       '</div>';
 
-    let hidden = false;
-    try { hidden = sessionStorage.getItem('ah-hide') === '1'; } catch (e) {}
     const nav = document.querySelector('.site-nav');
-    if (!hidden) {
-      if (nav) nav.parentNode.insertBefore(banner, nav);
-      else document.body.insertBefore(banner, document.body.firstChild);
-    }
+    if (nav) nav.parentNode.insertBefore(banner, nav);
+    else document.body.insertBefore(banner, document.body.firstChild);
     document.body.appendChild(modal);
 
     let lastFocus = null;
@@ -337,10 +333,6 @@
       if (lastFocus && lastFocus.focus) lastFocus.focus();
     }
     banner.querySelector('.ah-open').addEventListener('click', open);
-    banner.querySelector('.ah-x').addEventListener('click', () => {
-      banner.remove();
-      try { sessionStorage.setItem('ah-hide', '1'); } catch (e) {}
-    });
     modal.querySelector('.ah-close').addEventListener('click', close);
     modal.addEventListener('click', e => { if (e.target === modal) close(); });
     const fb = modal.querySelector('.ah-show-flyer');

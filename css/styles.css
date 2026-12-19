@@ -1466,3 +1466,20 @@ a.ann-strip-pic:hover img{transform:scale(1.06)}
 .ann-strip-row[hidden]{display:none!important}
 .ann-strip-items{min-height:84px;display:flex;flex-direction:column;justify-content:center}
 @media(max-width:600px){.ann-strip-items{min-height:0}}
+/* Phones: swipeable event cards in the strip */
+@media(max-width:600px){
+  .ann-strip-in{flex-direction:column;align-items:stretch;gap:.5rem;padding:.75rem 0 .6rem}
+  .ann-strip-in .ann-strip-tag{display:inline-block;align-self:flex-start;margin-left:1rem}
+  .ann-strip-items{flex-direction:row!important;justify-content:flex-start!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding:0 1rem 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .ann-strip-items::-webkit-scrollbar{display:none}
+  .ann-strip-row,.ann-strip-row[hidden]{display:flex!important;flex:0 0 86%;scroll-snap-align:center;flex-direction:column;align-items:stretch;gap:.5rem;background:#fff;border:1px solid #e4d9c3;padding:.6rem;margin:0!important}
+  .ann-strip-row:only-child{flex-basis:100%}
+  .ann-strip-row.ann-in{animation:none}
+  .ann-strip-row .ann-strip-pic{width:100%}
+  .ann-strip-row.has-pic .ann-strip-item,.ann-strip-item{font-size:.88rem}
+  .ann-strip-nav{padding:0 1rem;justify-content:space-between}
+  .ann-strip-nav .ann-strip-btn[data-d],.ann-strip-nav .ann-strip-pause{display:none}
+  .ann-strip-nav .ann-strip-count::after{content:"  \00b7  Swipe for more \2192";font-weight:600;color:#8a6a2a}
+  .ann-strip-count{text-align:left;min-width:0}
+}
+@media(max-width:600px){#siteAnnounce{overflow:hidden;max-width:100vw}.ann-strip-in,.ann-strip-items{min-width:0;max-width:100%;width:100%;box-sizing:border-box}}
